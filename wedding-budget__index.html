@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK Wedding Budget &amp; Split Calculator · Onilab</title>
+<meta name="description" content="Split a UK wedding budget across eight categories, share the cost with your partner and family, set a monthly saving target and date the three payments. Free.">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBFAF7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Onilab Tools">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="UK Wedding Budget &amp; Split Calculator">
+<meta property="og:description" content="Split a UK wedding budget across eight categories, share the cost between partners and family, set a monthly saving target, and date the deposit, second payment and final balance.">
+<meta property="og:url" content="https://onilab-tools.github.io/wedding-budget/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="UK Wedding Budget &amp; Split Calculator">
+<meta name="twitter:description" content="Split a UK wedding budget across eight categories, share the cost between partners and family, set a monthly saving target, and date the deposit, second payment and final balance.">
+<link rel="canonical" href="https://onilab-tools.github.io/wedding-budget/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23171715'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23FBFAF7' stroke-width='4'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"UK Wedding Budget & Split Calculator","url":"https://onilab-tools.github.io/wedding-budget/","description":"Free browser calculator for UK wedding budgets: split a total budget across eight categories, share the cost between partners and family, set a monthly saving target, and date the deposit, second payment and final balance.","applicationCategory":"FinanceApplication","applicationSubCategory":"Budget calculator","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en-GB","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"featureList":["Wedding budget split across eight categories, editable by share or by pound","Day guests and evening guests priced separately, with an implied cost per head","Three UK presets: UK Regional Average, London & South East, Intimate Micro Wedding","Contingency buffer held in Extras & Contingency","Cost split 50:50, by income or in custom amounts, after a family contribution","Monthly saving target per person from today to the wedding date","Deposit, second payment and final balance dated from the wedding day","Excel-ready CSV download made in the browser"],"publisher":{"@type":"Organization","name":"Onilab","url":"https://onilab-tools.github.io/"},"dateModified":"2026-12-29"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en-GB","mainEntity":[{"@type":"Question","name":"How much does a wedding cost in the UK?","acceptedAnswer":{"@type":"Answer","text":"The two largest UK wedding surveys published in 2026 put the average at £20,604 (Bridebook, about 7,000 couples) and £22,133 (Hitched, more than 3,000 couples who married in 2026). Both exclude the engagement ring and the honeymoon. Location moves the total most: Bridebook puts London at £26,986, the South East at £22,637 and the North West at £17,342."}},{"@type":"Question","name":"How much should I budget per wedding guest?","acceptedAnswer":{"@type":"Answer","text":"Hitched's 2027 report puts spend at £272 per guest across the whole wedding, not food alone. Bridebook's 2026 average guest list is 74 at the ceremony plus 21 extra evening guests. Guests are the biggest lever in a budget: every extra day guest adds a meal, drinks and a seat, while fixed costs such as photography and venue hire do not shrink when the list does."}},{"@type":"Question","name":"How do I split wedding costs with my partner and family?","acceptedAnswer":{"@type":"Answer","text":"Take off any family contribution first, then split what is left. This page offers 50:50, a split in proportion to the two incomes, or the amounts you agree between you. Divide the total by the number of monthly payments until the wedding to get a monthly saving target for each of you."}},{"@type":"Question","name":"When are wedding deposits and balances due in the UK?","acceptedAnswer":{"@type":"Answer","text":"It depends on each contract. A common pattern is a booking deposit of around 20% at 12 months out, a second payment of about 30% at 6 months, and the balance about 6 weeks before the day. Some venues ask for the balance a month before; some photographers take 50% on booking. The timeline in this tool applies that 20/30/50 pattern to your wedding date so you can see the dates."}},{"@type":"Question","name":"How much does giving notice and the registrar cost?","acceptedAnswer":{"@type":"Answer","text":"For England and Wales you give notice in person at your local register office at least 29 days before the ceremony, and the ceremony must be within 12 months of giving notice. The statutory notice fee is £35 a person (£47 if subject to immigration control). A registrar costs £62 at a register office or £114.50 at a registered religious building, and approved premises such as hotels set their own fee. A certified copy of the marriage certificate is £12.50 from the General Register Office, or £38.50 for the priority service."}},{"@type":"Question","name":"How big should the contingency buffer be?","acceptedAnswer":{"@type":"Answer","text":"This tool starts at 10% of the total budget, held in Extras & Contingency. On a £20,000 wedding that is £2,000 for price rises, guest changes and the extras that turn up late. You can move it from 0% to 40%; changing it recalculates the split from the preset."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Onilab Tools","item":"https://onilab-tools.github.io/"},{"@type":"ListItem","position":2,"name":"UK Wedding Budget & Split Calculator","item":"https://onilab-tools.github.io/wedding-budget/"}]}
+</script>
+<!--
+  Onilab · UK Wedding Budget & Split Calculator.
+  One offline HTML file. No external requests: no fonts, scripts, images or analytics.
+  Benchmark figures, GOV.UK fees and product details checked on 29 December 2026 (sources in the footer).
+  Live product links only. Prices: UK Wedding Planner Spreadsheet $6.99 (30-day refund), free notice & deposit checklist $0.
+-->
+<style>
+:root{
+  --paper:#FBFAF7;
+  --ink:#171715;
+  --text:#2E2D28;
+  --muted:#62605A;
+  --rule:#D6D2C6;
+  --rule-soft:#E6E3DA;
+  --accent:#1D4437;
+  --accent-soft:#E8EEE9;
+  --tint:#F2F0E9;
+  --alert:#8C2F1E;
+  --alert-soft:#F6E4DF;
+  --alert-ink:#6E2214;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Liberation Serif","Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --wrap:1120px;
+  --pad:20px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--text);
+  font-family:var(--sans);font-size:15px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;font-kerning:normal;
+}
+img{max-width:100%}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+::selection{background:var(--accent);color:var(--paper)}
+[hidden]{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:10px 16px;z-index:20}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- Masthead (mobile first) ---------- */
+.masthead{padding-top:20px}
+.masthead__row{display:flex;align-items:baseline;gap:10px 22px;flex-wrap:wrap;padding-bottom:13px}
+.masthead__brand{margin:0;font-family:var(--serif);font-weight:700;font-size:28px;line-height:1;letter-spacing:.005em;color:var(--ink);text-decoration:none}
+.masthead__strip{flex:1 1 100%;order:3;margin:0;font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
+.masthead__nav{display:flex;gap:14px 18px;flex-wrap:wrap}
+.masthead__nav a{font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ink);padding-bottom:3px;border-bottom:1px solid transparent}
+.masthead__nav a:hover{border-bottom-color:var(--ink)}
+.rule-double{height:4px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+
+/* ---------- Hero ---------- */
+.hero{display:grid;grid-template-columns:1fr;row-gap:28px;align-items:end;padding:36px 0 10px}
+.kicker{margin:0 0 16px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.hero__title{margin:0 0 20px;font-family:var(--serif);font-weight:400;font-size:clamp(34px,9vw,64px);line-height:1.04;letter-spacing:-.016em;color:var(--ink);max-width:17ch;text-wrap:balance}
+.hero__lead{margin:0 0 14px;font-size:17px;line-height:1.6;color:var(--text);max-width:54ch}
+.hero__note{margin:20px 0 0;font-size:12px;letter-spacing:.03em;color:var(--muted);max-width:60ch}
+.hero__facts{border-top:1px solid var(--ink);margin:0;padding:0}
+.hero__facts div{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-bottom:1px solid var(--rule-soft);font-size:13.5px}
+.hero__facts dt{color:var(--muted);margin:0}
+.hero__facts dd{margin:0;font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+
+/* ---------- Section heads ---------- */
+.block{padding-top:52px}
+.block__head{display:grid;grid-template-columns:1fr;row-gap:7px;align-items:end;border-top:1px solid var(--ink);padding-top:16px;margin-bottom:28px}
+.block__eyebrow{grid-column:1/-1;margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.block__title{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(26px,6.4vw,42px);line-height:1.05;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.block__note{margin:0;font-size:13px;line-height:1.45;color:var(--muted);max-width:52ch}
+
+/* ---------- Calculator layout ---------- */
+.calc{display:grid;grid-template-columns:1fr;row-gap:30px;align-items:start}
+.form{margin:0;padding:0;border:0;min-width:0}
+.form__row{margin:0 0 18px}
+.form__dates{display:grid;grid-template-columns:1fr;row-gap:0}
+.form label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.form input[type="number"],
+.form input[type="date"]{
+  width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;
+  border:1px solid var(--rule);border-radius:0;padding:11px 12px;font-variant-numeric:tabular-nums;
+}
+.form input[type="date"]{min-height:46px;appearance:none;-webkit-appearance:none}
+.form input[type="number"]:focus,
+.form input[type="date"]:focus{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.form select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:0;padding:11px 10px;min-height:46px}
+.form select:focus{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.form__hint{margin:5px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.form__foot{margin:18px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.form__rule{margin:0 0 18px;padding:16px 0 0;border:0;border-top:1px solid var(--rule-soft);min-width:0}
+.form fieldset{margin:0 0 18px;padding:16px 0 0;border:0;border-top:1px solid var(--rule-soft);min-width:0}
+.form legend{padding:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.range{display:block;width:100%;margin:8px 0 0;accent-color:var(--accent);height:30px}
+.range:focus-visible{outline-offset:6px}
+.choices{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 14px}
+.form label.choice{display:flex;align-items:center;gap:8px;margin:0;padding:11px 10px;border:1px solid var(--rule);background:#fff;font-size:14px;line-height:1.25;color:var(--ink);letter-spacing:0;text-transform:none;cursor:pointer}
+.form label.choice input{width:18px;height:18px;margin:0;accent-color:var(--accent);flex:0 0 auto}
+.form label.choice:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+
+/* ---------- Result panels ---------- */
+.result{background:#fff;border:1px solid var(--rule);padding:22px 18px 20px;min-width:0}
+.result__kicker{margin:0 0 10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.verdict-flag{margin:0 0 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.result[data-state="over"] .verdict-flag{color:var(--alert)}
+.result__big{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(38px,10vw,58px);line-height:1.03;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.result__sub{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--muted);max-width:62ch}
+.allocbar{height:10px;background:var(--rule-soft);margin:18px 0 0;position:relative;overflow:hidden}
+.allocbar span{display:block;height:100%;width:100%;background:var(--accent)}
+.result[data-state="over"] .allocbar span{background:var(--alert)}
+.warnbar{margin:14px 0 0;padding:11px 13px;background:var(--alert-soft);border-left:3px solid var(--alert);font-size:13.5px;line-height:1.45;color:var(--alert-ink);font-weight:600}
+.lines{margin:20px 0 0;padding:0}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline;padding:8px 0;border-top:1px solid var(--rule-soft)}
+.line dt{margin:0;font-size:13.5px;color:var(--text)}
+.line dd{margin:0;font-size:14.5px;font-variant-numeric:tabular-nums;color:var(--ink);text-align:right;white-space:nowrap}
+.line--group dt{font-weight:700;color:var(--ink)}
+.line--group dd{font-weight:700}
+.line--sub dt{font-size:12.5px;color:var(--muted);padding-left:12px}
+.line--sub dd{font-size:13.5px;color:var(--text)}
+.line--total dt{font-weight:700;color:var(--ink);border-top:1px solid var(--ink)}
+.line--total{padding-top:10px}
+.line--total dd{font-weight:700;font-size:16px}
+.line__tag{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-left:6px;font-variant-numeric:tabular-nums;font-weight:400}
+.below-note{margin:16px 0 0;padding:12px 14px;background:var(--tint);border-top:1px solid var(--ink);font-size:13.5px;line-height:1.5;color:var(--text)}
+
+/* ---------- Categories ---------- */
+.cats-head{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;align-items:baseline;margin:44px 0 0;padding-top:16px;border-top:1px solid var(--ink)}
+.cats-head h3{margin:0;font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.2;color:var(--ink)}
+.cats-head p{margin:0;font-size:12.5px;color:var(--muted)}
+.cats{list-style:none;margin:10px 0 0;padding:0}
+.cat{display:grid;grid-template-columns:1fr;row-gap:8px;padding:14px 0;border-top:1px solid var(--rule-soft)}
+.cat__name{margin:0;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.2;color:var(--ink)}
+.cat__note{margin:2px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted);max-width:58ch}
+.cat__extra{margin:4px 0 0;font-size:12.5px;line-height:1.45;color:var(--accent);font-variant-numeric:tabular-nums}
+.cat__bar{height:5px;background:var(--rule-soft);margin-top:8px;max-width:420px}
+.cat__bar span{display:block;height:100%;background:var(--accent);width:0}
+.cat__fields{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:end}
+.cat__field{display:block}
+.cat__field span{display:block;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cat__field input{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:0;padding:8px 10px;text-align:right;font-variant-numeric:tabular-nums}
+.cat__field input:focus{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.cats-foot{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:22px;align-items:baseline;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:12px 0;font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.cats-foot span:nth-child(2),.cats-foot span:nth-child(3){text-align:right}
+
+/* ---------- Milestone table (mobile cards first) ---------- */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.tbl th{text-align:left;font-weight:400;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding:0 10px 8px 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+.tbl--miles,.tbl--miles tbody,.tbl--miles tr,.tbl--miles td{display:block;width:auto}
+.tbl--miles thead{display:none}
+.tbl--miles tr{border-bottom:1px solid var(--rule);padding:10px 0 8px}
+.tbl--miles td{border:0;padding:1px 0;vertical-align:top}
+.tbl--miles td:nth-child(1){font-size:15px;font-weight:600;color:var(--ink)}
+.tbl--miles td:nth-child(2),.tbl--miles td:nth-child(3),.tbl--miles td:nth-child(4){font-size:13.5px;color:var(--text)}
+.tbl--miles td[data-label]::before{content:attr(data-label) ": ";color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.tbl--miles .m-sub{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:.03em}
+.tbl--miles .m-pct{color:var(--muted);font-size:12px;margin-left:6px}
+.tbl--miles tr.is-past .m-status{color:var(--muted)}
+.tbl--miles tr:last-child{border-bottom:1px solid var(--rule-soft)}
+
+/* ---------- CSV box ---------- */
+.csvbox{display:grid;grid-template-columns:1fr;row-gap:16px;align-items:center;margin:34px 0 0;padding:22px 18px;background:var(--tint);border-top:1px solid var(--ink)}
+.csvbox__title{margin:0 0 6px;font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.2;color:var(--ink)}
+.csvbox__text{margin:0;font-size:13.5px;line-height:1.55;color:var(--text);max-width:60ch}
+.btn{display:inline-block;appearance:none;border:0;border-radius:0;background:var(--accent);color:var(--paper);font:inherit;font-size:12px;letter-spacing:.15em;text-transform:uppercase;padding:14px 20px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--ink)}
+.btn:active{transform:translateY(1px)}
+
+/* ---------- Workbook band ---------- */
+.band{background:var(--accent);color:var(--paper);padding:36px 0 34px;margin-top:58px}
+.band .wrap{display:grid;grid-template-columns:1fr;row-gap:28px;align-items:start}
+.band__eyebrow{margin:0 0 12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#B8CFC2}
+.band h2{margin:0 0 14px;font-family:var(--serif);font-weight:400;font-size:clamp(26px,6.4vw,40px);line-height:1.08;letter-spacing:-.01em;color:var(--paper)}
+.band p{margin:0 0 12px;font-size:15px;line-height:1.6;color:#E7EFEA}
+.band a{color:var(--paper)}
+.band__links{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px 28px}
+.band .tlink{color:var(--paper);border-bottom-color:var(--paper)}
+.band__side{border-top:1px solid rgba(251,250,247,.5);padding-top:14px}
+.band__side p{margin:0 0 10px;font-size:13.5px;line-height:1.55;color:#E7EFEA}
+.band__side h3{margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#B8CFC2;font-weight:400}
+.band__price{font-family:var(--serif);font-size:26px;color:var(--paper);margin:0 0 4px}
+
+/* ---------- Guide / facts ---------- */
+.guide{display:grid;grid-template-columns:1fr;row-gap:26px;align-items:start}
+.guide p{margin:0 0 12px;font-size:14.5px;line-height:1.66;color:var(--text);max-width:62ch}
+.guide h3{margin:0 0 8px;font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.2;color:var(--ink)}
+.guide h3 + p{margin-top:0}
+.guide ul{margin:0 0 12px;padding:0 0 0 18px}
+.guide li{margin:0 0 6px;font-size:14px;line-height:1.55;color:var(--text)}
+.guide__link{margin:18px 0 0}
+.gfacts{border-top:1px solid var(--ink);margin:0;padding:0}
+.gfacts div{display:grid;grid-template-columns:126px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule-soft);font-size:13.5px;line-height:1.5}
+.gfacts dt{color:var(--muted);margin:0}
+.gfacts dd{margin:0;color:var(--ink)}
+
+.notebox{margin:22px 0 0;padding:14px 16px;background:var(--tint);border-top:1px solid var(--ink)}
+.notebox h3{margin:0 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:400}
+.notebox p{margin:0;font-size:13.5px;line-height:1.5;color:var(--text)}
+.notebox p + p{margin-top:6px}
+.notebox .gfacts{margin-top:6px;border-top:1px solid var(--rule)}
+.notebox .gfacts div{padding:9px 0}
+.notebox .gfacts div:last-child{border-bottom:0}
+.notebox .gfacts dt,.notebox .gfacts dd{font-size:13px}
+
+/* ---------- Result CTAs ---------- */
+.result-cta{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--ink);display:grid;grid-template-columns:1fr;row-gap:18px}
+.result-cta__kicker{margin:0 0 4px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.result-cta__name{margin:0 0 6px;font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.2;color:var(--ink)}
+.result-cta__text{margin:0 0 10px;font-size:13px;line-height:1.5;color:var(--text)}
+.tlink{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:4px}
+.tlink:hover{border-bottom-width:2px;padding-bottom:3px}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;grid-template-columns:1fr;column-gap:44px}
+.faq__item{padding:14px 0 2px;border-top:1px solid var(--rule-soft)}
+.faq__item h3{margin:0 0 6px;font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.25;color:var(--ink)}
+.faq__item p{margin:0 0 10px;font-size:13.5px;line-height:1.6;color:var(--text);max-width:62ch}
+
+/* ---------- Footer ---------- */
+.foot{padding:36px 0 32px}
+.foot__grid{display:grid;grid-template-columns:1fr;row-gap:22px;border-top:1px solid var(--ink);padding-top:18px}
+.foot p{margin:0 0 10px;font-size:12.5px;line-height:1.55;color:var(--muted);max-width:68ch}
+.foot strong{color:var(--ink);font-weight:600}
+.foot h3{margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:400}
+.foot ul{margin:0;padding:0;list-style:none}
+.foot li{margin:0 0 4px;font-size:12.5px;line-height:1.45}
+.foot a{color:var(--text)}
+
+/* ---------- Larger screens ---------- */
+@media (min-width:640px){
+  :root{--pad:40px}
+  .masthead{padding-top:26px}
+  .masthead__row{gap:22px;flex-wrap:nowrap}
+  .masthead__brand{font-size:30px}
+  .masthead__strip{flex:1 1 auto;order:0}
+  .masthead__nav{gap:22px}
+  .form__dates{grid-template-columns:1fr 1fr;column-gap:16px}
+  .choices{display:flex;flex-wrap:wrap}
+  .form label.choice{flex:1 1 auto;justify-content:flex-start;white-space:nowrap}
+  .result{padding:26px 28px 22px}
+  .result-cta{grid-template-columns:1fr 1fr;column-gap:26px}
+  .gfacts div{grid-template-columns:150px minmax(0,1fr)}
+  .csvbox{padding:26px 28px;grid-template-columns:minmax(0,1.25fr) auto;column-gap:40px}
+}
+@media (min-width:760px){
+  .cat{grid-template-columns:minmax(0,1fr) 320px;column-gap:32px;align-items:center}
+}
+@media (min-width:900px){
+  .faq{grid-template-columns:1fr 1fr}
+  .tbl--miles{display:table;width:100%}
+  .tbl--miles tbody{display:table-row-group}
+  .tbl--miles thead{display:table-header-group}
+  .tbl--miles tr{display:table-row;border-bottom:0;padding:0}
+  .tbl--miles td{display:table-cell;border-bottom:1px solid var(--rule-soft);padding:12px 14px 12px 0;width:auto}
+  .tbl--miles td[data-label]::before{content:none}
+  .tbl--miles td:nth-child(1){width:30%}
+  .tbl--miles td:nth-child(2){width:27%}
+  .tbl--miles td:nth-child(3){width:21%;white-space:nowrap}
+  .tbl--miles td:nth-child(4){white-space:nowrap}
+  .tbl--miles tr:last-child td{border-bottom:1px solid var(--rule-soft)}
+}
+@media (min-width:980px){
+  .hero{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:64px;padding:54px 0 10px}
+  .block{padding-top:58px}
+  .block__head{grid-template-columns:minmax(0,1fr) auto;column-gap:32px}
+  .block__note{text-align:right;max-width:38ch}
+  .calc{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);column-gap:56px}
+  .guide{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:56px}
+  .band{padding:48px 0 46px;margin-top:64px}
+  .band .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:64px}
+  .foot{padding:36px 0 48px}
+  .foot__grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:64px}
+}
+@media print{
+  .masthead__nav,.skip,.band,.result-cta,.csvbox{display:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#check">Skip to the calculator</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead__row">
+      <a class="masthead__brand" href="../">Onilab</a>
+      <p class="masthead__strip">Free UK planning tools · Wedding edition</p>
+      <nav class="masthead__nav" aria-label="Page sections">
+        <a href="../">All tools</a>
+        <a href="#check">Calculator</a>
+        <a href="#split">Split</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+    <div class="rule-double" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div>
+    <p class="kicker">Wedding budget · England &amp; Wales</p>
+    <h1 class="hero__title" id="hero-title">What will the wedding cost — and who pays what?</h1>
+    <p class="hero__lead">Put in your total budget and your guest numbers. This page splits it across eight categories, shares the bill between the two of you and your families, sets a monthly saving target, and dates the three payments from your wedding day. Nothing you type leaves this page.</p>
+    <p class="hero__note">An example is filled in: £20,000, 74 day guests and 21 evening guests, a wedding on Saturday 14 August 2027, and £2,000 from family. Replace it with your own numbers.</p>
+  </div>
+  <dl class="hero__facts" aria-label="Key UK wedding cost figures checked on 29 December 2026">
+    <div><dt>Average UK wedding</dt><dd>£20,604 (Bridebook) · £22,133 (Hitched)</dd></div>
+    <div><dt>Average guests</dt><dd>74 day + 21 evening (Bridebook 2026)</dd></div>
+    <div><dt>Registrar, register office</dt><dd>£62 (GOV.UK)</dd></div>
+    <div><dt>Give notice</dt><dd>£35 a person, statutory</dd></div>
+    <div><dt>Marriage certificate copy</dt><dd>£12.50 (GOV.UK)</dd></div>
+    <div><dt>Prices and fees checked</dt><dd>29 December 2026</dd></div>
+  </dl>
+</section>
+
+<!-- ============ 01 CALCULATOR ============ -->
+<section class="block" id="check" aria-labelledby="check-title">
+  <div class="block__head">
+    <p class="block__eyebrow">01 · The calculator</p>
+    <h2 class="block__title" id="check-title">Your £20,000, split eight ways</h2>
+    <p class="block__note">Start from a UK benchmark pattern, then change any line. Percentages and pounds stay in step.</p>
+  </div>
+
+  <div class="calc">
+    <form class="form" id="budget-form" novalidate>
+      <div class="form__row">
+        <label for="f-budget">Total wedding budget (£)</label>
+        <input type="number" id="f-budget" name="budget" value="20000" min="0" step="any" inputmode="decimal" autocomplete="off" aria-describedby="h-budget">
+        <input class="range" type="range" id="f-budget-range" min="1000" max="60000" step="500" value="20000" aria-label="Total wedding budget slider">
+        <p class="form__hint" id="h-budget">Everything you plan to spend, excluding the engagement ring and the honeymoon.</p>
+      </div>
+      <div class="form__row">
+        <label for="f-preset">Region or style preset</label>
+        <select id="f-preset" name="preset" aria-describedby="h-preset">
+          <option value="national" selected>UK Regional Average</option>
+          <option value="london">London &amp; South East</option>
+          <option value="micro">Intimate Micro Wedding</option>
+        </select>
+        <p class="form__hint" id="h-preset">Sets the split pattern and typical guest numbers (Bridebook 2026: 74 day + 21 evening on average). Edit anything afterwards.</p>
+      </div>
+      <div class="form__dates">
+        <div class="form__row">
+          <label for="f-day-guests">Day guests</label>
+          <input type="number" id="f-day-guests" name="dayGuests" value="74" min="0" max="1000" step="1" inputmode="numeric" autocomplete="off" aria-describedby="h-day">
+          <p class="form__hint" id="h-day">At the ceremony and the wedding breakfast.</p>
+        </div>
+        <div class="form__row">
+          <label for="f-evening-guests">Evening guests</label>
+          <input type="number" id="f-evening-guests" name="eveningGuests" value="21" min="0" max="1000" step="1" inputmode="numeric" autocomplete="off" aria-describedby="h-evening">
+          <p class="form__hint" id="h-evening">Arrive after the wedding breakfast. Counted at 40% of a day guest for the per-head figures.</p>
+        </div>
+      </div>
+      <div class="form__row form__rule">
+        <label for="f-buffer">Contingency buffer (%)</label>
+        <input type="number" id="f-buffer" name="buffer" value="10" min="0" max="40" step="0.5" inputmode="decimal" autocomplete="off" aria-describedby="h-buffer">
+        <p class="form__hint" id="h-buffer">Held in Extras &amp; Contingency. Changing it recalculates the split from the preset.</p>
+      </div>
+      <p class="form__foot">Benchmark figures are averages from the UK's two largest wedding surveys published in 2026; fees are from GOV.UK, checked on 29 December 2026. Not a quote — confirm your own supplier contracts and GOV.UK. Preset shares are illustrative.</p>
+      <noscript><p class="form__foot"><strong>This calculator needs JavaScript to work.</strong> The benchmark figures and fees further down the page work without it.</p></noscript>
+    </form>
+
+    <div class="result" id="result" data-state="even">
+      <p class="result__kicker">Your plan · at a glance</p>
+      <div aria-live="polite">
+        <p class="verdict-flag" id="r-flag">Every pound allocated</p>
+        <p class="result__big" id="r-allocated">£20,000.00</p>
+        <p class="result__sub" id="r-sub">allocated across 8 categories of your £20,000.00 budget (100%).</p>
+        <div class="allocbar" aria-hidden="true"><span id="alloc-bar" style="width:100%"></span></div>
+        <p class="warnbar" id="r-warn" role="status" hidden>£0.00 over budget</p>
+
+        <dl class="lines">
+          <div class="line"><dt>Total budget</dt><dd id="r-budget">£20,000.00</dd></div>
+          <div class="line"><dt>Allocated across 8 categories</dt><dd id="r-allocated-line">£20,000.00</dd></div>
+          <div class="line line--total"><dt id="r-diff-label">Left to allocate</dt><dd id="r-diff">£0.00</dd></div>
+          <div class="line line--group"><dt>Contingency buffer<span class="line__tag" id="r-buffer-tag">10%</span></dt><dd id="r-buffer">£2,000.00</dd></div>
+          <div class="line line--sub"><dt>Venue &amp; Catering per day guest</dt><dd id="r-ph-day">≈ £109.22</dd></div>
+          <div class="line line--sub"><dt>Per evening guest (counted at 40%)</dt><dd id="r-ph-eve">≈ £43.69</dd></div>
+        </dl>
+        <p class="below-note" id="r-ph-note">Venue &amp; Catering ÷ (74 day guests + 21 evening guests at 40% each) = £109.22 a day guest. An implied figure for planning only: venue hire is a fixed cost, not a per-head one.</p>
+      </div>
+
+      <div class="result-cta" aria-label="Keep the budget in a spreadsheet">
+        <div class="result-cta__item">
+          <p class="result-cta__kicker">Paid spreadsheet · $6.99 · <span style="white-space:nowrap">30-day refund</span></p>
+          <h3 class="result-cta__name">UK Wedding Planner Spreadsheet</h3>
+          <p class="result-cta__text">One .xlsx workbook for Google Sheets &amp; Excel: a budget that totals itself, a 200-row guest list with RSVP, a seating plan that counts seats, vendor contacts and a 90-task 12-month checklist.</p>
+          <a class="tlink" href="https://yosephine88.gumroad.com/l/uk-wedding-budget-checklist?utm_source=onilab_tools&amp;utm_medium=web_tool&amp;utm_campaign=tool5_wedding&amp;utm_content=result_tracker04" rel="noopener">See the planner on Gumroad</a>
+        </div>
+        <div class="result-cta__item">
+          <p class="result-cta__kicker">Free · 1-page PDF</p>
+          <h3 class="result-cta__name">UK Wedding Notice &amp; Deposit Checklist</h3>
+          <p class="result-cta__text">The 29-day notice timeline, the papers to bring and seven checks before you pay a wedding deposit, on one A4 page. Free on Gumroad: enter 0 at checkout.</p>
+          <a class="tlink" href="https://yosephine88.gumroad.com/l/uk-wedding-notice-deposit-checklist?utm_source=onilab_tools&amp;utm_medium=web_tool&amp;utm_campaign=tool5_wedding&amp;utm_content=free_magnet03" rel="noopener">Get the free 1-page checklist</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cats-head">
+    <h3>The split · eight categories</h3>
+    <p>Edit a share (%) or an amount (£); the other follows.</p>
+  </div>
+  <ul class="cats" aria-label="Budget categories, each editable by share or amount">
+    <li class="cat" data-cat="venue">
+      <div>
+        <h4 class="cat__name">Venue &amp; Catering</h4>
+        <p class="cat__note">Hire fee, welcome drinks, wedding breakfast, evening food.</p>
+        <p class="cat__extra" id="venue-perhead">≈ £109.22 a day guest · £43.69 an evening guest</p>
+        <div class="cat__bar" aria-hidden="true"><span id="bar-venue" style="width:100%"></span></div>
+      </div>
+      <div class="cat__fields">
+        <label class="cat__field" for="share-venue"><span>Share (%)</span><input type="number" id="share-venue" value="45" min="0" max="1000" step="0.1" inputmode="decimal" autocomplete="off"></label>
+        <label class="cat__field" for="amt-venue"><span>Budget (£)</span><input type="number" id="amt-venue" value="9000" min="0" step="any" inputmode="decimal" autocomplete="off"></label>
+      </div>
+    </li>
+    <li class="cat" data-cat="photo">
+      <div>
+        <h4 class="cat__name">Photography &amp; Videography</h4>
+        <p class="cat__note">Photographer, second shooter, film or highlights video.</p>
+        <div class="cat__bar" aria-hidden="true"><span id="bar-photo"></span></div>
+      </div>
+      <div class="cat__fields">
+        <label class="cat__field" for="share-photo"><span>Share (%)</span><input type="number" id="share-photo" value="12.6" min="0" max="1000" step="0.1" inputmode="decimal" autocomplete="off"></label>
+        <label class="cat__field" for="amt-photo"><span>Budget (£)</span><input type="number" id="amt-photo" value="2520" min="0" step="any" inputmode="decimal" autocomplete="off"></label>
+      </div>
+    </li>
+    <li class="cat" data-cat="attire">
+      <div>
+        <h4 class="cat__name">Attire &amp; Rings</h4>
+        <p class="cat__note">Dress or suit, alterations, shoes, hair and make-up, wedding rings.</p>
+        <div class="cat__bar" aria-hidden="true"><span id="bar-attire"></span></div>
+      </div>
+      <div class="cat__fields">
+        <label class="cat__field" for="share-attire"><span>Share (%)</span><input type="number" id="share-attire" value="10.8" min="0" max="1000" step="0.1" inputmode="decimal" autocomplete="off"></label>
+        <label class="cat__field" for="amt-attire"><span>Budget (£)</span><input type="number" id="amt-attire" value="2160" min="0" step="any" inputmode="decimal" autocomplete="off"></label>
+      </div>
+    </li>
+    <li class="cat" data-cat="florals">
+      <div>
+        <h4 class="cat__name">Florals &amp; Decor</h4>
+        <p class="cat__note">Bouquets, table flowers, signage, decor hire, table plan.</p>
+        <div class="cat__bar" aria-hidden="true"><span id="bar-florals"></span></div>
+      </div>
+      <div class="cat__fields">
+        <label class="cat__field" for="share-florals"><span>Share (%)</span><input type="number" id="share-florals" value="7.2" min="0" max="1000" step="0.1" inputmode="decimal" autocomplete="off"></label>
+        <label class="cat__field" for="amt-florals"><span>Budget (£)</span><input type="number" id="amt-florals" value="1440" min="0" step="any" inputmode="decimal" autocomplete="off"></label>
+      </div>
+    </li>
+    <li class="cat" data-cat="music">
+      <div>
+        <h4 class="cat__name">Music &amp; Entertainment</h4>
+        <p class="cat__note">Ceremony musicians, DJ or band, photo booth or lawn games.</p>
+        <div class="cat__bar" aria-hidden="true"><span id="bar-music"></span></div>
+      </div>
+      <div class="cat__fields">
+        <label class="cat__field" for="share-music"><span>Share (%)</span><input type="number" id="share-music" value="8.1" min="0" max="1000" step="0.1" inputmode="decimal" autocomplete="off"></label>
+        <label class="cat__field" for="amt-music"><span>Budget (£)</span><input type="number" id="amt-music" value="1620" min="0" step="any" inputmode="decimal" autocomplete="off"></label>
+      </div>
+    </li>
+    <li class="cat" data-cat="legal">
+      <div>
+        <h4 class="cat__name">Cake, Stationery &amp; Legal</h4>
+        <p class="cat__note">Cake, invitations, place cards, notice fees, registrar, certificate.</p>
+        <div class="cat__bar" aria-hidden="true"><span id="bar-legal"></span></div>
+      </div>
+      <div class="cat__fields">
+        <label class="cat__field" for="share-legal"><span>Share (%)</span><input type="number" id="share-legal" value="2.7" min="0" max="1000" step="0.1" inputmode="decimal" autocomplete="off"></label>
+        <label class="cat__field" for="amt-legal"><span>Budget (£)</span><input type="number" id="amt-legal" value="540" min="0" step="any" inputmode="decimal" autocomplete="off"></label>
+      </div>
+    </li>
+    <li class="cat" data-cat="transport">
+      <div>
+        <h4 class="cat__name">Transport &amp; Accommodation</h4>
+        <p class="cat__note">Car or bus hire, taxis home, rooms for the night before.</p>
+        <div class="cat__bar" aria-hidden="true"><span id="bar-transport"></span></div>
+      </div>
+      <div class="cat__fields">
+        <label class="cat__field" for="share-transport"><span>Share (%)</span><input type="number" id="share-transport" value="3.6" min="0" max="1000" step="0.1" inputmode="decimal" autocomplete="off"></label>
+        <label class="cat__field" for="amt-transport"><span>Budget (£)</span><input type="number" id="amt-transport" value="720" min="0" step="any" inputmode="decimal" autocomplete="off"></label>
+      </div>
+    </li>
+    <li class="cat" data-cat="extras">
+      <div>
+        <h4 class="cat__name">Extras &amp; Contingency</h4>
+        <p class="cat__note">Favours, guest gifts, and the buffer held back for surprises.</p>
+        <div class="cat__bar" aria-hidden="true"><span id="bar-extras"></span></div>
+      </div>
+      <div class="cat__fields">
+        <label class="cat__field" for="share-extras"><span>Share (%)</span><input type="number" id="share-extras" value="10" min="0" max="1000" step="0.1" inputmode="decimal" autocomplete="off"></label>
+        <label class="cat__field" for="amt-extras"><span>Budget (£)</span><input type="number" id="amt-extras" value="2000" min="0" step="any" inputmode="decimal" autocomplete="off"></label>
+      </div>
+    </li>
+  </ul>
+  <div class="cats-foot">
+    <span>Total allocated</span>
+    <span id="cats-share-total">100%</span>
+    <span id="cats-amount-total">£20,000.00</span>
+  </div>
+
+  <details class="form__foot" style="margin-top:26px">
+    <summary style="cursor:pointer;color:var(--accent);font-size:13px">How the estimate is worked out</summary>
+    <div style="margin-top:10px;max-width:78ch">
+      <p style="margin:0 0 8px;font-size:13px;line-height:1.55;color:var(--text)">Each category gets a share of your total budget. The percent and the pound amount are the same number written two ways: type 12.6% and the pounds follow; type £2,520 and the share follows. If the shares add up to exactly 100%, the pounds are made to add up to your budget to the penny. If they add up to more than 100%, the red bar shows how far you are over.</p>
+      <p style="margin:0 0 8px;font-size:13px;line-height:1.55;color:var(--text)">The preset weights are a planning pattern: for the UK average, Venue &amp; Catering 50, Photography &amp; Videography 14, Attire &amp; Rings 12, Florals &amp; Decor 8, Music &amp; Entertainment 9, Cake, Stationery &amp; Legal 3 and Transport &amp; Accommodation 4. The contingency buffer is taken first, as a share of the budget, and sits in Extras &amp; Contingency. So at 10% on £20,000: £2,000 is held back and the other £18,000 is split in the weights above.</p>
+      <p style="margin:0 0 8px;font-size:13px;line-height:1.55;color:var(--text)">The per-head figure divides Venue &amp; Catering by your day guests plus 40% of each evening guest, because evening guests arrive after the wedding breakfast. It is an implied figure for planning only, not the price your venue quotes.</p>
+      <p style="margin:0;font-size:13px;line-height:1.55;color:var(--text)">Average costs are from Bridebook's UK Wedding Report 2026 and Hitched's 2027 Wedding Industry Report; fees are from GOV.UK. All checked on 29 December 2026. This is a planning estimate, not financial advice.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ============ 02 SPLIT ============ -->
+<section class="block" id="split" aria-labelledby="split-title">
+  <div class="block__head">
+    <p class="block__eyebrow">02 · The split</p>
+    <h2 class="block__title" id="split-title">Who pays what — and what to save each month</h2>
+    <p class="block__note">After any family contribution, the rest is shared 50:50, by income, or in amounts you choose.</p>
+  </div>
+
+  <div class="calc">
+    <form class="form" id="split-form" novalidate>
+      <div class="form__row">
+        <label for="f-date">Wedding date</label>
+        <input type="date" id="f-date" name="weddingDate" value="2027-08-14" aria-describedby="h-date">
+        <p class="form__hint" id="h-date">The timeline and the monthly saving both count back from this date.</p>
+      </div>
+      <div class="form__row">
+        <label for="f-family">Family contribution (£)</label>
+        <input type="number" id="f-family" name="family" value="2000" min="0" step="any" inputmode="decimal" autocomplete="off" aria-describedby="h-family">
+        <p class="form__hint" id="h-family">Anything parents or relatives have promised towards the total. Enter 0 if none.</p>
+      </div>
+      <fieldset>
+        <legend>How the rest is shared</legend>
+        <div class="choices" role="radiogroup" aria-label="Split method">
+          <label class="choice" for="mode-equal"><input type="radio" name="split-mode" id="mode-equal" value="equal" checked><span>Equal 50:50</span></label>
+          <label class="choice" for="mode-income"><input type="radio" name="split-mode" id="mode-income" value="income"><span>By income</span></label>
+          <label class="choice" for="mode-custom"><input type="radio" name="split-mode" id="mode-custom" value="custom"><span>Custom amounts</span></label>
+        </div>
+        <div id="income-fields" hidden>
+          <div class="form__dates">
+            <div class="form__row">
+              <label for="f-income-a">Partner A income (£ a year)</label>
+              <input type="number" id="f-income-a" name="incomeA" value="34000" min="0" step="any" inputmode="decimal" autocomplete="off">
+            </div>
+            <div class="form__row">
+              <label for="f-income-b">Partner B income (£ a year)</label>
+              <input type="number" id="f-income-b" name="incomeB" value="26000" min="0" step="any" inputmode="decimal" autocomplete="off">
+            </div>
+          </div>
+          <p class="form__hint">Use take-home or gross pay, as long as both are entered the same way. The couple's share is split in proportion to the two incomes.</p>
+        </div>
+        <div id="custom-fields" hidden>
+          <div class="form__row">
+            <label for="f-custom-a">Partner A pays (£)</label>
+            <input type="number" id="f-custom-a" name="customA" value="8000" min="0" step="any" inputmode="decimal" autocomplete="off">
+          </div>
+          <p class="form__hint">Partner B pays whatever is left after the family contribution.</p>
+        </div>
+      </fieldset>
+      <p class="form__foot">Saving is assumed to be the same amount every month, with no interest. In practice a wedding is paid in stages: the timeline below dates the three payments.</p>
+    </form>
+
+    <div class="result" id="split-result" data-state="equal">
+      <p class="result__kicker" id="s-kicker">Your share · a month each</p>
+      <div aria-live="polite">
+        <p class="verdict-flag" id="s-flag">Equal 50:50 · 8 months to save</p>
+        <p class="result__big" id="s-big">£1,125.00</p>
+        <p class="result__sub" id="s-sub">8 monthly payments before Saturday 14 August 2027 — £9,000.00 each in total.</p>
+
+        <dl class="lines">
+          <div class="line"><dt>Total wedding budget</dt><dd id="s-budget">£20,000.00</dd></div>
+          <div class="line line--sub"><dt>Family contribution<span class="line__tag" id="s-family-pct">10%</span></dt><dd id="s-family">£2,000.00</dd></div>
+          <div class="line line--total"><dt>Left for the couple</dt><dd id="s-remaining">£18,000.00</dd></div>
+          <div class="line line--group"><dt>Partner A<span class="line__tag" id="s-a-share">50%</span></dt><dd id="s-a">£9,000.00</dd></div>
+          <div class="line line--sub"><dt>Partner A a month</dt><dd id="s-a-month">£1,125.00</dd></div>
+          <div class="line line--group"><dt>Partner B<span class="line__tag" id="s-b-share">50%</span></dt><dd id="s-b">£9,000.00</dd></div>
+          <div class="line line--sub"><dt>Partner B a month</dt><dd id="s-b-month">£1,125.00</dd></div>
+          <div class="line"><dt>Months to save</dt><dd id="s-months">8</dd></div>
+        </dl>
+      </div>
+      <p class="below-note" id="s-note">The monthly figure is the amount to save ÷ the number of monthly payments. No interest is assumed. The timeline below shows when the money is actually needed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 TIMELINE ============ -->
+<section class="block" id="timeline" aria-labelledby="timeline-title">
+  <div class="block__head">
+    <p class="block__eyebrow">03 · The timeline</p>
+    <h2 class="block__title" id="timeline-title">Three payments, counted back from your wedding day</h2>
+    <p class="block__note">Most UK venues and suppliers take a deposit on booking, a second payment part-way, and the balance four to six weeks before the day.</p>
+  </div>
+
+  <table class="tbl tbl--miles">
+    <caption class="sr-only">Payment milestones counted back from your wedding date, with the amount and how many days remain</caption>
+    <thead>
+      <tr><th scope="col">Milestone</th><th scope="col">Due date</th><th scope="col">Amount</th><th scope="col">Status</th></tr>
+    </thead>
+    <tbody>
+      <tr id="mrow-1" class="is-past">
+        <td>Booking deposit<span class="m-sub">12 months before the wedding</span></td>
+        <td data-label="Due date" id="m1-date">Friday 14 August 2026</td>
+        <td data-label="Amount"><span id="m1-amt">£4,000.00</span><span class="m-pct" id="m1-share">20%</span></td>
+        <td data-label="Status"><span class="m-status" id="m1-status">Date passed</span></td>
+      </tr>
+      <tr id="mrow-2">
+        <td>Second payment<span class="m-sub">6 months before the wedding</span></td>
+        <td data-label="Due date" id="m2-date">Sunday 14 February 2027</td>
+        <td data-label="Amount"><span id="m2-amt">£6,000.00</span><span class="m-pct" id="m2-share">30%</span></td>
+        <td data-label="Status"><span class="m-status" id="m2-status">In 47 days</span></td>
+      </tr>
+      <tr id="mrow-3">
+        <td>Final balance<span class="m-sub">6 weeks before the wedding</span></td>
+        <td data-label="Due date" id="m3-date">Saturday 3 July 2027</td>
+        <td data-label="Amount"><span id="m3-amt">£10,000.00</span><span class="m-pct" id="m3-share">50%</span></td>
+        <td data-label="Status"><span class="m-status" id="m3-status">In 186 days</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="form__hint" id="m-note">Amounts are 20% / 30% / 50% of your £20,000.00 budget. Your own contracts set the real schedule: check each venue and supplier for when they ask for money.</p>
+
+  <div class="notebox">
+    <h3>Legal steps and fees · England &amp; Wales</h3>
+    <dl class="gfacts">
+      <div><dt>Give notice</dt><dd>At least 29 days before the ceremony, and no earlier than 12 months before. £35 a person: the statutory fee (£47 if subject to immigration control). The notice names your venue and is valid for 12 months.</dd></div>
+      <div><dt>Registrar</dt><dd>£62 at a register office or £114.50 at a registered religious building. Approved premises such as hotels set their own fee (GOV.UK).</dd></div>
+      <div><dt>Marriage certificate</dt><dd>£12.50 for a certified copy from the General Register Office, sent 4 days after you apply. The priority service is £38.50.</dd></div>
+    </dl>
+  </div>
+
+  <div class="csvbox" id="csv">
+    <div>
+      <p class="block__eyebrow" style="margin-bottom:8px">Take it to a spreadsheet</p>
+      <h3 class="csvbox__title">Download the whole plan as a CSV</h3>
+      <p class="csvbox__text">Eight categories, the split, the monthly saving and the three payment dates in one file that opens in Excel, Numbers or Google Sheets. It is made in your browser; nothing is uploaded.</p>
+    </div>
+    <div>
+      <button type="button" class="btn" id="btn-csv">Download budget CSV</button>
+      <p class="form__hint" id="csv-status" aria-live="polite">Ready · 8 categories, 3 payment dates.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 HOW IT WORKS ============ -->
+<section class="block" id="how" aria-labelledby="how-title">
+  <div class="block__head">
+    <p class="block__eyebrow">04 · Where the numbers come from</p>
+    <h2 class="block__title" id="how-title">Real UK figures, and what is our own assumption</h2>
+    <p class="block__note">Benchmark costs are averages from the two largest UK wedding surveys published in 2026. The category splits are a planning pattern, not a quote.</p>
+  </div>
+
+  <div class="guide">
+    <div>
+      <h3>What UK couples spent in 2026</h3>
+      <p>Bridebook's UK Wedding Report 2026, based on about 7,000 couples, puts the average UK wedding at £20,604 (2025: £20,822). Hitched's 2027 Wedding Industry Report, a survey of more than 3,000 couples who married in 2026, puts it at £22,133 (2025: £21,990). Both exclude the engagement ring and the honeymoon.</p>
+      <p>Where you marry moves the total more than anything else: £26,986 in London, £22,637 in the South East, £22,304 in the South West and £17,342 in the North West (Bridebook 2026). London suppliers charge about 30% above the UK average.</p>
+      <p>The 2025 Bridebook breakdown: venue with catering £9,811, reception catering £5,395, evening catering £1,840, photography £1,482, videography £1,386, flowers £1,132, decor and hire £1,271, dress £1,515, menswear £845, rings and jewellery £955, hair £358, make-up £363, ceremony music £821, reception music £1,102, entertainment £704, cake £365, stationery £413, transport £626.</p>
+      <p>The average guest list is 74 at the ceremony plus 21 extra evening guests (Bridebook 2026). Hitched puts spend at £272 per guest, counting everything from venue hire to flowers, not food alone.</p>
+
+      <h3>How this page splits it</h3>
+      <p>The three presets are a planning pattern built from that category data: about half to venue and catering, then photography, attire, flowers, music, legal and transport, with your buffer held in Extras &amp; Contingency. They are illustrative only — shift any line to match your own quotes.</p>
+      <p>Per-head figures are shown for interest only: Venue &amp; Catering ÷ (day guests + 40% × evening guests). Evening guests come after the wedding breakfast, so they are counted at 40% of a day guest.</p>
+      <p>Payment dates count back from the date you enter: 12 months, 6 months and 6 weeks before, for 20%, 30% and 50% of the budget. That is a common shape of contract, not a rule — a photographer may want 50% on booking, a venue the balance a month before.</p>
+      <p>Monthly saving is the amount to save ÷ the number of monthly payments from today to the wedding (days ÷ 30.44, rounded up). No interest and no payday are assumed.</p>
+      <p class="guide__link"><a class="tlink" href="https://www.gov.uk/marriages-civil-partnerships/plan-your-ceremony" rel="noopener">Read the GOV.UK guide to planning a ceremony</a></p>
+    </div>
+    <dl class="gfacts" aria-label="UK wedding cost and fee key facts, checked on 29 December 2026">
+      <div><dt>Average UK wedding</dt><dd>£20,604 (Bridebook 2026) · £22,133 (Hitched 2027 report)</dd></div>
+      <div><dt>London</dt><dd>£26,986 (Bridebook 2026)</dd></div>
+      <div><dt>South East</dt><dd>£22,637 (Bridebook 2026)</dd></div>
+      <div><dt>Average guests</dt><dd>74 day + 21 evening (Bridebook 2026)</dd></div>
+      <div><dt>Spend per guest</dt><dd>£272 (Hitched 2027 report)</dd></div>
+      <div><dt>Giving notice</dt><dd>At least 29 days before; valid for 12 months</dd></div>
+      <div><dt>Notice fee</dt><dd>£35 a person statutory fee (£47 if subject to immigration control)</dd></div>
+      <div><dt>Registrar</dt><dd>£62 register office · £114.50 registered religious building</dd></div>
+      <div><dt>Certificate copy</dt><dd>£12.50 (£38.50 priority)</dd></div>
+      <div><dt>Default budget</dt><dd>£20,000</dd></div>
+      <div><dt>Contingency buffer</dt><dd>10% (editable, held in Extras &amp; Contingency)</dd></div>
+      <div><dt>Checked on GOV.UK</dt><dd>29 December 2026</dd></div>
+    </dl>
+  </div>
+
+  <div class="notebox">
+    <h3>What this calculator leaves out</h3>
+    <p>The engagement ring and the honeymoon, VAT, any venue minimum spend, late-night extras, accommodation beyond the lines you type, interest on savings, and legal fees other than notice, registrar and certificate. Average costs are a starting point, not a quote from your venue or suppliers.</p>
+  </div>
+</section>
+
+<!-- ============ 05 FAQ ============ -->
+<section class="block" id="faq" aria-labelledby="faq-title">
+  <div class="block__head">
+    <p class="block__eyebrow">05 · Questions</p>
+    <h2 class="block__title" id="faq-title">UK wedding budget questions, answered</h2>
+    <p class="block__note">The same questions are marked up as FAQ structured data for search engines. Not financial or legal advice: confirm your contracts and GOV.UK.</p>
+  </div>
+
+  <div class="faq">
+    <div class="faq__item">
+      <h3>How much does a wedding cost in the UK?</h3>
+      <p>The two largest UK wedding surveys published in 2026 put the average at £20,604 (Bridebook, about 7,000 couples) and £22,133 (Hitched, more than 3,000 couples who married in 2026). Both exclude the engagement ring and the honeymoon. Location moves the total most: Bridebook puts London at £26,986, the South East at £22,637 and the North West at £17,342.</p>
+    </div>
+    <div class="faq__item">
+      <h3>How much should I budget per wedding guest?</h3>
+      <p>Hitched's 2027 report puts spend at £272 per guest across the whole wedding, not food alone. Bridebook's 2026 average guest list is 74 at the ceremony plus 21 extra evening guests. Guests are the biggest lever in a budget: every extra day guest adds a meal, drinks and a seat, while fixed costs such as photography and venue hire do not shrink when the list does.</p>
+    </div>
+    <div class="faq__item">
+      <h3>How do I split wedding costs with my partner and family?</h3>
+      <p>Take off any family contribution first, then split what is left. This page offers 50:50, a split in proportion to the two incomes, or the amounts you agree between you. Divide the total by the number of monthly payments until the wedding to get a monthly saving target for each of you.</p>
+    </div>
+    <div class="faq__item">
+      <h3>When are wedding deposits and balances due in the UK?</h3>
+      <p>It depends on each contract. A common pattern is a booking deposit of around 20% at 12 months out, a second payment of about 30% at 6 months, and the balance about 6 weeks before the day. Some venues ask for the balance a month before; some photographers take 50% on booking. The timeline in this tool applies that 20/30/50 pattern to your wedding date so you can see the dates.</p>
+    </div>
+    <div class="faq__item">
+      <h3>How much does giving notice and the registrar cost?</h3>
+      <p>For England and Wales you give notice in person at your local register office at least 29 days before the ceremony, and the ceremony must be within 12 months of giving notice. The statutory notice fee is £35 a person (£47 if subject to immigration control). A registrar costs £62 at a register office or £114.50 at a registered religious building, and approved premises such as hotels set their own fee. A certified copy of the marriage certificate is £12.50 from the General Register Office, or £38.50 for the priority service.</p>
+    </div>
+    <div class="faq__item">
+      <h3>How big should the contingency buffer be?</h3>
+      <p>This tool starts at 10% of the total budget, held in Extras &amp; Contingency. On a £20,000 wedding that is £2,000 for price rises, guest changes and the extras that turn up late. You can move it from 0% to 40%; changing it recalculates the split from the preset.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 06 WORKBOOK BAND ============ -->
+<section class="band" id="workbook" aria-labelledby="workbook-title">
+  <div class="wrap">
+    <div>
+      <p class="band__eyebrow">06 · The spreadsheet</p>
+      <h2 id="workbook-title">When you want the budget to add itself up</h2>
+      <p>The UK Wedding Planner Spreadsheet is one .xlsx workbook for Google Sheets and Excel: a budget that totals itself, a 200-row guest list with RSVP, a seating plan that counts seats, vendor contacts and a 90-task 12-month checklist.</p>
+      <p>Made by Onilab, the same desk as this page. Instant download.</p>
+      <p class="band__links">
+        <a class="tlink" href="https://yosephine88.gumroad.com/l/uk-wedding-budget-checklist?utm_source=onilab_tools&amp;utm_medium=web_tool&amp;utm_campaign=tool5_wedding&amp;utm_content=workbook_band" rel="noopener">Get it on Gumroad</a>
+      </p>
+    </div>
+    <div class="band__side">
+      <h3>Price</h3>
+      <p class="band__price">$6.99 · 30-day refund</p>
+      <p>Google Sheets and Excel workbook, plus the quick-start guide. 30-day refund, no questions asked.</p>
+      <h3 style="margin-top:18px">Free before you pay a deposit</h3>
+      <p>The <a href="https://yosephine88.gumroad.com/l/uk-wedding-notice-deposit-checklist?utm_source=onilab_tools&amp;utm_medium=web_tool&amp;utm_campaign=tool5_wedding&amp;utm_content=band_magnet03" rel="noopener">UK Wedding Notice &amp; Deposit Checklist</a> is a free one-page PDF: the 29-day notice timeline, the papers to bring and seven checks before you pay a deposit.</p>
+      <h3 style="margin-top:18px">In a bundle</h3>
+      <p><a href="https://yosephine88.gumroad.com/l/uk-life-planning-starter-bundle?utm_source=onilab_tools&amp;utm_medium=web_tool&amp;utm_campaign=tool5_wedding&amp;utm_content=bundle_46" rel="noopener">UK Life &amp; Planning Starter Bundle</a> ($17.99): the wedding planner, the GCSE &amp; A-Level Revision Planner and the UK Air Fryer Conversion Chart.</p>
+      <h3 style="margin-top:18px">Other Onilab tools</h3>
+      <p><a href="../uk-tax/">UK sole trader tax calculator</a>: Income Tax, Class 4 National Insurance and Making Tax Digital dates. <a href="../trading-allowance/">£1,000 trading allowance check</a>: do you need a return for your side hustle?</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <p><strong>Not financial, legal or tax advice.</strong> This page is a planning estimate built on published averages and GOV.UK fees checked on 29 December 2026. Average costs are not a quote for your venue or suppliers. Check your supplier contracts and GOV.UK before you pay.</p>
+        <p>This calculator covers weddings in England and Wales. It excludes the engagement ring and the honeymoon, VAT, interest on savings, any venue minimum spend and extras outside the eight categories. Preset shares and payment percentages are illustrative planning patterns, not a survey of contract terms.</p>
+        <p>Onilab · Free UK wedding budget &amp; split calculator. <a href="../">All Onilab tools</a>. This page is a single HTML file and makes no network requests.</p>
+      </div>
+      <div>
+        <h3>Sources</h3>
+        <ul>
+          <li><a href="https://www.gov.uk/marriages-civil-partnerships/give-notice" rel="noopener">GOV.UK: Marriages and civil partnerships in England and Wales — Give notice</a></li>
+          <li><a href="https://www.gov.uk/marriages-civil-partnerships/plan-your-ceremony" rel="noopener">GOV.UK: Plan your ceremony (registrar fees)</a></li>
+          <li><a href="https://www.gov.uk/order-copy-birth-death-marriage-certificate" rel="noopener">GOV.UK: Order a marriage or civil partnership certificate (£12.50)</a></li>
+          <li><a href="https://www.gov.uk/register-offices" rel="noopener">GOV.UK: Register offices</a></li>
+          <li><a href="https://bridebook.com/uk/article/how-much-does-a-wedding-cost-the-uk-average" rel="noopener">Bridebook: Average wedding cost UK (£20,604 in 2026)</a></li>
+          <li><a href="https://partners.bridebook.com/uk/wedding-report-2026" rel="noopener">Bridebook: The UK Wedding Report 2026</a></li>
+          <li><a href="https://www.hitched.co.uk/wedding-planning/organising-and-planning/the-average-wedding-cost-in-the-uk-revealed/" rel="noopener">Hitched: Average wedding cost in the UK (£22,133)</a></li>
+          <li><a href="https://loveat.lambeth.gov.uk/ceremonies/giving-notice-your-marriage-or-civil-partnership" rel="noopener">Lambeth Council: Giving notice — statutory fee £35 a person</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script id="onilab-wedding-budget-core">
+(function (root) {
+  'use strict';
+
+  var CATEGORIES = [
+    { id: 'venue', name: 'Venue & Catering' },
+    { id: 'photo', name: 'Photography & Videography' },
+    { id: 'attire', name: 'Attire & Rings' },
+    { id: 'florals', name: 'Florals & Decor' },
+    { id: 'music', name: 'Music & Entertainment' },
+    { id: 'legal', name: 'Cake, Stationery & Legal' },
+    { id: 'transport', name: 'Transport & Accommodation' },
+    { id: 'extras', name: 'Extras & Contingency' }
+  ];
+
+  var PRESETS = {
+    national: {
+      key: 'national',
+      label: 'UK Regional Average',
+      dayGuests: 74,
+      eveningGuests: 21,
+      weights: { venue: 50, photo: 14, attire: 12, florals: 8, music: 9, legal: 3, transport: 4 }
+    },
+    london: {
+      key: 'london',
+      label: 'London & South East',
+      dayGuests: 74,
+      eveningGuests: 21,
+      weights: { venue: 56, photo: 14, attire: 10, florals: 8, music: 7, legal: 2, transport: 3 }
+    },
+    micro: {
+      key: 'micro',
+      label: 'Intimate Micro Wedding',
+      dayGuests: 25,
+      eveningGuests: 0,
+      weights: { venue: 46, photo: 16, attire: 13, florals: 9, music: 7, legal: 4, transport: 5 }
+    }
+  };
+
+  var DEFAULTS = {
+    budget: 20000,
+    buffer: 10,
+    preset: 'national',
+    dayGuests: 74,
+    eveningGuests: 21,
+    weddingDate: '2027-08-14',
+    family: 2000,
+    mode: 'equal',
+    incomeA: 34000,
+    incomeB: 26000,
+    customA: 8000
+  };
+
+  var BUFFER_MAX = 40;
+  var SHARE_MAX = 1000;
+  var EVENING_WEIGHT = 0.4;
+  var DAYS_PER_MONTH = 30.4375;
+  var DAY_MS = 86400000;
+
+  var MILESTONES = [
+    { id: 'deposit', name: 'Booking deposit', when: '12 months before', months: -12, days: 0, share: 20 },
+    { id: 'second', name: 'Second payment', when: '6 months before', months: -6, days: 0, share: 30 },
+    { id: 'balance', name: 'Final balance', when: '6 weeks before', months: 0, days: -42, share: 50 }
+  ];
+
+  var GBP = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  function round2(n) {
+    return Math.round((n + Number.EPSILON) * 100) / 100;
+  }
+
+  function clamp(n, lo, hi) {
+    return Math.min(hi, Math.max(lo, n));
+  }
+
+  function pad2(n) {
+    return n < 10 ? '0' + n : '' + n;
+  }
+
+  function toNumber(v) {
+    if (typeof v === 'number') { return v; }
+    if (v === null || v === undefined) { return NaN; }
+    var s = String(v).replace(/,/g, '').replace(/£/g, '').trim();
+    if (s === '') { return NaN; }
+    return Number(s);
+  }
+
+  function parseMoney(v) {
+    var n = toNumber(v);
+    if (!isFinite(n) || n < 0) { return 0; }
+    return round2(n);
+  }
+
+  function parseCount(v) {
+    var n = toNumber(v);
+    if (!isFinite(n) || n <= 0) { return 0; }
+    return Math.min(1000, Math.floor(n));
+  }
+
+  function parseShare(v) {
+    var n = toNumber(v);
+    if (!isFinite(n) || n < 0) { return 0; }
+    return round2(Math.min(SHARE_MAX, n));
+  }
+
+  function parseBuffer(v) {
+    var n = toNumber(v);
+    if (!isFinite(n) || n < 0) { return 0; }
+    return round2(Math.min(100, n));
+  }
+
+  function dayNumber(iso) {
+    if (typeof iso !== 'string') { return null; }
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+    if (!m) { return null; }
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    var t = Date.UTC(y, mo - 1, d);
+    var dt = new Date(t);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) { return null; }
+    return Math.round(t / DAY_MS);
+  }
+
+  function isoFromDayNumber(n) {
+    var dt = new Date(n * DAY_MS);
+    return dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate());
+  }
+
+  function daysInMonth(y, m) {
+    return new Date(Date.UTC(y, m, 0)).getUTCDate();
+  }
+
+  function addDays(iso, days) {
+    var n = dayNumber(iso);
+    if (n === null) { return null; }
+    return isoFromDayNumber(n + days);
+  }
+
+  function addMonths(iso, months) {
+    var n = dayNumber(iso);
+    if (n === null) { return null; }
+    var dt = new Date(n * DAY_MS);
+    var y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
+    var total = y * 12 + (m - 1) + months;
+    var ny = Math.floor(total / 12);
+    var nm = ((total % 12) + 12) % 12 + 1;
+    var nd = Math.min(d, daysInMonth(ny, nm));
+    return ny + '-' + pad2(nm) + '-' + pad2(nd);
+  }
+
+  function formatDate(iso) {
+    var n = dayNumber(iso);
+    if (n === null) { return ''; }
+    var dt = new Date(n * DAY_MS);
+    return dt.getUTCDate() + ' ' + MONTHS[dt.getUTCMonth()] + ' ' + dt.getUTCFullYear();
+  }
+
+  function formatDateLong(iso) {
+    var n = dayNumber(iso);
+    if (n === null) { return ''; }
+    var dt = new Date(n * DAY_MS);
+    return WEEKDAYS[dt.getUTCDay()] + ' ' + formatDate(iso);
+  }
+
+  function formatGBP(n) {
+    var v = Number(n);
+    if (!isFinite(v)) { v = 0; }
+    return GBP.format(v);
+  }
+
+  function formatShareText(n) {
+    var v = Number(n);
+    if (!isFinite(v)) { v = 0; }
+    return (Math.round(v * 10) / 10) + '%';
+  }
+
+  function daysUntil(dateISO, todayISO) {
+    var d = dayNumber(dateISO), t = dayNumber(todayISO);
+    if (d === null || t === null) { return null; }
+    return d - t;
+  }
+
+  function monthsUntil(dateISO, todayISO) {
+    var d = dayNumber(dateISO), t = dayNumber(todayISO);
+    if (d === null || t === null) { return 0; }
+    if (d <= t) { return 0; }
+    return Math.max(1, Math.ceil((d - t) / DAYS_PER_MONTH));
+  }
+
+  function presetShares(presetKey, bufferPct) {
+    var preset = PRESETS[presetKey] || PRESETS.national;
+    var buffer = clamp(parseBuffer(bufferPct), 0, 100);
+    var nonBuffer = round2(100 - buffer);
+    var totalW = 0;
+    CATEGORIES.forEach(function (c) {
+      if (c.id !== 'extras') { totalW += preset.weights[c.id] || 0; }
+    });
+    var shares = {};
+    var sum = 0;
+    var biggest = null;
+    CATEGORIES.forEach(function (c) {
+      if (c.id === 'extras') { shares[c.id] = buffer; return; }
+      var s = totalW > 0 ? round2(nonBuffer * (preset.weights[c.id] || 0) / totalW) : 0;
+      shares[c.id] = s;
+      sum = round2(sum + s);
+      if (biggest === null || s > shares[biggest]) { biggest = c.id; }
+    });
+    var drift = round2(nonBuffer - sum);
+    if (drift !== 0 && biggest !== null) { shares[biggest] = round2(shares[biggest] + drift); }
+    return shares;
+  }
+
+  function perHead(venueAmount, dayGuests, eveningGuests) {
+    var v = parseMoney(venueAmount), d = parseCount(dayGuests), e = parseCount(eveningGuests);
+    var denom = d + EVENING_WEIGHT * e;
+    if (v <= 0 || denom <= 0) { return null; }
+    return {
+      day: d > 0 ? round2(v / denom) : null,
+      evening: e > 0 ? round2(v * EVENING_WEIGHT / denom) : null,
+      denom: round2(denom),
+      dayGuests: d,
+      eveningGuests: e,
+      eveningWeight: EVENING_WEIGHT
+    };
+  }
+
+  function computeAllocation(input) {
+    var budget = parseMoney(input.budget);
+    var buffer = parseBuffer(input.buffer);
+    var presetKey = PRESETS[input.preset] ? input.preset : 'national';
+    var shares = input.shares || presetShares(presetKey, buffer);
+    var rows = [];
+    var allocated = 0;
+    var rawShareTotal = 0;
+    CATEGORIES.forEach(function (c) {
+      var raw = Number(shares[c.id]);
+      if (!isFinite(raw) || raw < 0) { raw = 0; }
+      raw = Math.min(SHARE_MAX, raw);
+      var amount = round2(budget * raw / 100);
+      rows.push({ id: c.id, name: c.name, share: round2(raw), amount: amount });
+      allocated = round2(allocated + amount);
+      rawShareTotal += raw;
+    });
+    var shareTotal = round2(rawShareTotal);
+    var residual = round2(budget - allocated);
+    if (Math.abs(shareTotal - 100) < 0.005 && residual !== 0) {
+      var big = rows[0];
+      rows.forEach(function (r) { if (r.amount > big.amount) { big = r; } });
+      big.amount = round2(big.amount + residual);
+      allocated = round2(allocated + residual);
+    }
+    var diff = round2(budget - allocated);
+    var status = diff < -0.004 ? 'over' : (diff > 0.004 ? 'under' : 'even');
+    var extras = null, venue = null;
+    rows.forEach(function (r) {
+      if (r.id === 'extras') { extras = r; }
+      if (r.id === 'venue') { venue = r; }
+    });
+    return {
+      budget: budget,
+      buffer: buffer,
+      preset: presetKey,
+      rows: rows,
+      shareTotal: shareTotal,
+      allocated: allocated,
+      diff: diff,
+      status: status,
+      overBy: diff < 0 ? round2(-diff) : 0,
+      pctAllocated: budget > 0 ? round2(allocated / budget * 100) : 0,
+      contingency: extras ? extras.amount : 0,
+      perHead: perHead(venue ? venue.amount : 0, input.dayGuests, input.eveningGuests)
+    };
+  }
+
+  function computeSplit(input) {
+    var budget = parseMoney(input.budget);
+    var familyRaw = parseMoney(input.family);
+    var family = Math.min(familyRaw, budget);
+    var familyOver = round2(Math.max(0, familyRaw - budget));
+    var remaining = round2(budget - family);
+    var mode = input.mode === 'income' || input.mode === 'custom' ? input.mode : 'equal';
+    var a = 0, b = 0, note = '';
+    if (remaining > 0) {
+      if (mode === 'income') {
+        var ia = parseMoney(input.incomeA), ib = parseMoney(input.incomeB);
+        if (ia + ib <= 0) {
+          a = round2(remaining / 2);
+          b = round2(remaining - a);
+          note = 'Enter both incomes to split by income. Showing 50:50 for now.';
+        } else {
+          a = round2(remaining * ia / (ia + ib));
+          b = round2(remaining - a);
+        }
+      } else if (mode === 'custom') {
+        a = round2(clamp(parseMoney(input.customA), 0, remaining));
+        b = round2(remaining - a);
+      } else {
+        a = round2(remaining / 2);
+        b = round2(remaining - a);
+      }
+    }
+    var months = parseCount(input.months);
+    var aMonth = months > 0 ? round2(a / months) : null;
+    var bMonth = months > 0 ? round2(b / months) : null;
+    return {
+      budget: budget,
+      family: family,
+      familyInput: familyRaw,
+      familyOver: familyOver,
+      familyPct: budget > 0 ? round2(family / budget * 100) : 0,
+      remaining: remaining,
+      mode: mode,
+      a: a,
+      b: b,
+      aShare: remaining > 0 ? round2(a / remaining * 100) : 0,
+      bShare: remaining > 0 ? round2(b / remaining * 100) : 0,
+      months: months,
+      aMonth: aMonth,
+      bMonth: bMonth,
+      note: note
+    };
+  }
+
+  function computeMilestones(weddingISO, budget, todayISO) {
+    if (dayNumber(weddingISO) === null) { return null; }
+    var total = parseMoney(budget);
+    var tn = dayNumber(todayISO);
+    return MILESTONES.map(function (m) {
+      var iso = m.months ? addMonths(weddingISO, m.months) : addDays(weddingISO, m.days);
+      var amount = round2(total * m.share / 100);
+      var daysFromToday = tn === null ? null : dayNumber(iso) - tn;
+      var status = 'unknown';
+      if (daysFromToday !== null) {
+        status = daysFromToday < 0 ? 'passed' : (daysFromToday === 0 ? 'today' : 'upcoming');
+      }
+      return {
+        id: m.id,
+        name: m.name,
+        when: m.when,
+        share: m.share,
+        iso: iso,
+        amount: amount,
+        daysFromToday: daysFromToday,
+        status: status
+      };
+    });
+  }
+
+  function computeAll(input, todayISO) {
+    var allocation = computeAllocation(input);
+    var weddingDate = input.weddingDate;
+    var months = monthsUntil(weddingDate, todayISO);
+    var daysToGo = daysUntil(weddingDate, todayISO);
+    var split = computeSplit({
+      budget: allocation.budget,
+      family: input.family,
+      mode: input.mode,
+      incomeA: input.incomeA,
+      incomeB: input.incomeB,
+      customA: input.customA,
+      months: months
+    });
+    var milestones = computeMilestones(weddingDate, allocation.budget, todayISO);
+    return {
+      allocation: allocation,
+      split: split,
+      milestones: milestones,
+      months: months,
+      daysToGo: daysToGo,
+      weddingDate: weddingDate,
+      today: todayISO
+    };
+  }
+
+  function csvText(v) {
+    var s = v === null || v === undefined ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(s)) { s = "'" + s; }
+    if (/[",\r\n]/.test(s)) { s = '"' + s.replace(/"/g, '""') + '"'; }
+    return s;
+  }
+
+  function csvNum(n) {
+    var v = Number(n);
+    if (!isFinite(v)) { v = 0; }
+    return (Math.round(v * 100) / 100).toFixed(2);
+  }
+
+  function csvInt(n) {
+    var v = Number(n);
+    if (!isFinite(v)) { v = 0; }
+    return String(Math.round(v));
+  }
+
+  function csvFilename(todayISO) {
+    return 'onilab-wedding-budget-' + (todayISO || 'draft') + '.csv';
+  }
+
+  function buildCSV(input, todayISO) {
+    var all = computeAll(input, todayISO);
+    var a = all.allocation, s = all.split, ms = all.milestones;
+    var presetLabel = PRESETS[a.preset].label;
+    var modeLabel = s.mode === 'income' ? 'By income' : (s.mode === 'custom' ? 'Custom amounts' : 'Equal 50:50');
+    var out = [];
+    function line(cells) { out.push(cells.join(',')); }
+
+    line([csvText('UK Wedding Budget & Split'), csvText('Onilab Tools'), csvText('https://onilab-tools.github.io/wedding-budget/')]);
+    line([csvText('Generated'), csvText(todayISO || '')]);
+    line([csvText('Wedding date'), csvText(all.weddingDate || '')]);
+    line([csvText('Currency'), csvText('GBP')]);
+    line([]);
+    line([csvText('BUDGET')]);
+    line([csvText('Total budget (£)'), csvNum(a.budget)]);
+    line([csvText('Preset'), csvText(presetLabel)]);
+    line([csvText('Contingency buffer (%)'), csvNum(a.buffer)]);
+    line([csvText('Day guests'), csvInt(parseCount(input.dayGuests))]);
+    line([csvText('Evening guests'), csvInt(parseCount(input.eveningGuests))]);
+    line([]);
+    line([csvText('CATEGORY'), csvText('SHARE (%)'), csvText('AMOUNT (£)')]);
+    a.rows.forEach(function (r) { line([csvText(r.name), csvNum(r.share), csvNum(r.amount)]); });
+    line([csvText('Total allocated'), csvNum(a.shareTotal), csvNum(a.allocated)]);
+    line([csvText('Budget'), csvText(''), csvNum(a.budget)]);
+    line([csvText(a.status === 'over' ? 'Over budget (£)' : 'Left to allocate (£)'), csvText(''), csvNum(Math.abs(a.diff))]);
+    if (a.perHead) {
+      if (a.perHead.day !== null) {
+        line([csvText('Implied cost per day guest (£)'), csvText(''), csvNum(a.perHead.day)]);
+      }
+      if (a.perHead.evening !== null) {
+        line([csvText('Implied cost per evening guest (£)'), csvText(''), csvNum(a.perHead.evening)]);
+      }
+    }
+    line([]);
+    line([csvText('SPLIT')]);
+    line([csvText('Mode'), csvText(modeLabel)]);
+    line([csvText('Family contribution (£)'), csvNum(s.family)]);
+    line([csvText('Left for the couple (£)'), csvNum(s.remaining)]);
+    line([csvText('Person or party'), csvText('Amount (£)'), csvText('Share of couple (%)'), csvText('Monthly saving (£)')]);
+    line([csvText('Partner A'), csvNum(s.a), csvNum(s.aShare), csvNum(s.aMonth === null ? 0 : s.aMonth)]);
+    line([csvText('Partner B'), csvNum(s.b), csvNum(s.bShare), csvNum(s.bMonth === null ? 0 : s.bMonth)]);
+    line([csvText('Months to save'), csvInt(s.months)]);
+    line([]);
+    line([csvText('PAYMENT MILESTONES')]);
+    line([csvText('Milestone'), csvText('When'), csvText('Due date'), csvText('Share (%)'), csvText('Amount (£)')]);
+    if (ms) {
+      ms.forEach(function (m) {
+        line([csvText(m.name), csvText(m.when), csvText(m.iso), csvNum(m.share), csvNum(m.amount)]);
+      });
+    }
+    line([]);
+    line([csvText('Note'), csvText('Planning estimate only. Benchmark splits and payment percentages are illustrative, not a quote. Confirm supplier contracts and GOV.UK fees.')]);
+
+    return '\uFEFF' + out.join('\r\n') + '\r\n';
+  }
+
+  root.OnilabWeddingBudget = {
+    CATEGORIES: CATEGORIES,
+    PRESETS: PRESETS,
+    DEFAULTS: DEFAULTS,
+    MILESTONES: MILESTONES,
+    BUFFER_MAX: BUFFER_MAX,
+    EVENING_WEIGHT: EVENING_WEIGHT,
+    DAYS_PER_MONTH: DAYS_PER_MONTH,
+    round2: round2,
+    clamp: clamp,
+    parseMoney: parseMoney,
+    parseCount: parseCount,
+    parseShare: parseShare,
+    parseBuffer: parseBuffer,
+    dayNumber: dayNumber,
+    isoFromDayNumber: isoFromDayNumber,
+    addDays: addDays,
+    addMonths: addMonths,
+    formatDate: formatDate,
+    formatDateLong: formatDateLong,
+    formatGBP: formatGBP,
+    formatShareText: formatShareText,
+    daysUntil: daysUntil,
+    monthsUntil: monthsUntil,
+    presetShares: presetShares,
+    perHead: perHead,
+    computeAllocation: computeAllocation,
+    computeSplit: computeSplit,
+    computeMilestones: computeMilestones,
+    computeAll: computeAll,
+    csvText: csvText,
+    csvNum: csvNum,
+    csvInt: csvInt,
+    csvFilename: csvFilename,
+    buildCSV: buildCSV
+  };
+})(typeof window !== 'undefined' ? window : this);
+</script>
+
+<script id="onilab-wedding-budget-ui">
+(function () {
+  'use strict';
+  var api = window.OnilabWeddingBudget;
+  if (!api) { return; }
+
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var e = $(id); return e ? e.value : ''; }
+
+  var shares = api.presetShares(api.DEFAULTS.preset, api.DEFAULTS.buffer);
+
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function fmtInput(n) {
+    var v = Number(n);
+    if (!isFinite(v)) { return '0'; }
+    return String(Number(v.toFixed(2)));
+  }
+
+  function readState() {
+    var modeEl = document.querySelector('input[name="split-mode"]:checked');
+    return {
+      budget: val('f-budget'),
+      buffer: val('f-buffer'),
+      preset: val('f-preset'),
+      shares: shares,
+      dayGuests: val('f-day-guests'),
+      eveningGuests: val('f-evening-guests'),
+      weddingDate: val('f-date'),
+      family: val('f-family'),
+      mode: modeEl ? modeEl.value : 'equal',
+      incomeA: val('f-income-a'),
+      incomeB: val('f-income-b'),
+      customA: val('f-custom-a')
+    };
+  }
+
+  function syncModeFields() {
+    var modeEl = document.querySelector('input[name="split-mode"]:checked');
+    var mode = modeEl ? modeEl.value : 'equal';
+    $('income-fields').hidden = mode !== 'income';
+    $('custom-fields').hidden = mode !== 'custom';
+  }
+
+  function render(touchedId) {
+    var today = todayISO();
+    var state = readState();
+    var all = api.computeAll(state, today);
+    var al = all.allocation;
+    var sp = all.split;
+
+    /* ---- allocation panel ---- */
+    var resultEl = $('result');
+    resultEl.setAttribute('data-state', al.status);
+
+    var flagText = al.status === 'over' ? ('Over budget by ' + api.formatGBP(al.overBy))
+      : (al.status === 'under' ? (api.formatGBP(al.diff) + ' left to allocate') : 'Every pound allocated');
+    $('r-flag').textContent = flagText;
+    $('r-allocated').textContent = api.formatGBP(al.allocated);
+    $('r-sub').textContent = 'allocated across 8 categories of your ' + api.formatGBP(al.budget) + ' budget (' + api.formatShareText(al.pctAllocated) + ').';
+    $('alloc-bar').style.width = Math.max(0, Math.min(100, al.pctAllocated)).toFixed(1) + '%';
+
+    var warn = $('r-warn');
+    if (al.status === 'over') {
+      warn.hidden = false;
+      warn.textContent = api.formatGBP(al.overBy) + ' over budget — trim a category or raise the budget.';
+    } else {
+      warn.hidden = true;
+      warn.textContent = '';
+    }
+
+    $('r-budget').textContent = api.formatGBP(al.budget);
+    $('r-allocated-line').textContent = api.formatGBP(al.allocated);
+    if (al.status === 'over') {
+      $('r-diff-label').textContent = 'Over budget by';
+      $('r-diff').textContent = api.formatGBP(al.overBy);
+    } else if (al.status === 'under') {
+      $('r-diff-label').textContent = 'Left to allocate';
+      $('r-diff').textContent = api.formatGBP(al.diff);
+    } else {
+      $('r-diff-label').textContent = 'Left to allocate';
+      $('r-diff').textContent = api.formatGBP(0);
+    }
+    $('r-buffer-tag').textContent = api.formatShareText(al.buffer);
+    $('r-buffer').textContent = api.formatGBP(al.contingency);
+
+    if (al.perHead) {
+      $('r-ph-day').textContent = al.perHead.day === null ? '—' : ('≈ ' + api.formatGBP(al.perHead.day));
+      $('r-ph-eve').textContent = al.perHead.evening === null ? '—' : ('≈ ' + api.formatGBP(al.perHead.evening));
+      var phParts = [];
+      if (al.perHead.dayGuests > 0) { phParts.push(al.perHead.dayGuests + ' day guests'); }
+      if (al.perHead.eveningGuests > 0) { phParts.push(al.perHead.eveningGuests + ' evening guests at 40%'); }
+      var phLine = al.perHead.day !== null ? (api.formatGBP(al.perHead.day) + ' a day guest') : (api.formatGBP(al.perHead.evening) + ' an evening guest');
+      $('r-ph-note').textContent = 'Venue & Catering ÷ (' + phParts.join(' + ') + ') = ' + phLine + '. An implied figure for planning only: venue hire is a fixed cost, not a per-head one.';
+    } else {
+      $('r-ph-day').textContent = '—';
+      $('r-ph-eve').textContent = '—';
+      $('r-ph-note').textContent = 'Add day or evening guests, and some Venue & Catering budget, to see the implied cost per head.';
+    }
+
+    /* ---- category rows ---- */
+    var maxShare = 0;
+    al.rows.forEach(function (r) { if (r.share > maxShare) { maxShare = r.share; } });
+    al.rows.forEach(function (r) {
+      var sEl = $('share-' + r.id), aEl = $('amt-' + r.id), bEl = $('bar-' + r.id);
+      if (sEl && sEl.id !== touchedId) { sEl.value = fmtInput(r.share); }
+      if (aEl && aEl.id !== touchedId) { aEl.value = fmtInput(r.amount); }
+      if (bEl) { bEl.style.width = (maxShare > 0 ? Math.min(100, r.share / maxShare * 100) : 0).toFixed(1) + '%'; }
+      if (r.id === 'venue') {
+        var vp = $('venue-perhead');
+        if (vp) {
+          if (al.perHead) {
+            var vbits = [];
+            if (al.perHead.day !== null) { vbits.push('≈ ' + api.formatGBP(al.perHead.day) + ' a day guest'); }
+            if (al.perHead.evening !== null) { vbits.push('≈ ' + api.formatGBP(al.perHead.evening) + ' an evening guest'); }
+            vp.textContent = vbits.join(' · ');
+          } else {
+            vp.textContent = 'Add guests and a Venue & Catering budget to see the implied cost per head';
+          }
+        }
+      }
+    });
+    $('cats-share-total').textContent = api.formatShareText(al.shareTotal);
+    $('cats-amount-total').textContent = api.formatGBP(al.allocated);
+
+    /* ---- split panel ---- */
+    var splitEl = $('split-result');
+    splitEl.setAttribute('data-state', sp.mode);
+    var modeLabel = sp.mode === 'income' ? 'Split by income' : (sp.mode === 'custom' ? 'Custom amounts' : 'Equal 50:50');
+    var monthsText = sp.months > 0 ? (sp.months + (sp.months === 1 ? ' month' : ' months') + ' to save') : 'no future date';
+    $('s-flag').textContent = modeLabel + ' · ' + monthsText;
+
+    var dateLong = api.formatDateLong(all.weddingDate);
+    var noDate = api.dayNumber(all.weddingDate) === null;
+    var datePassed = !noDate && all.daysToGo !== null && all.daysToGo <= 0;
+
+    if (sp.remaining <= 0) {
+      $('s-kicker').textContent = 'Your share · a month each';
+      $('s-big').textContent = api.formatGBP(0);
+      $('s-sub').textContent = 'The family contribution covers the whole ' + api.formatGBP(sp.budget) + ' budget, so there is nothing to split.';
+    } else if (sp.mode === 'equal') {
+      $('s-kicker').textContent = 'Your share · a month each';
+      if (sp.aMonth === null) {
+        $('s-big').textContent = '—';
+        $('s-sub').textContent = noDate ? 'Add your wedding date to see the monthly saving.' : 'Your wedding date is today or already past, so there are no monthly payments to show.';
+      } else {
+        $('s-big').textContent = api.formatGBP(sp.aMonth);
+        $('s-sub').textContent = sp.months + (sp.months === 1 ? ' monthly payment' : ' monthly payments') + ' before ' + dateLong + ' — ' + api.formatGBP(sp.a) + ' each in total.';
+      }
+    } else {
+      $('s-kicker').textContent = 'Partner A · a month';
+      if (sp.aMonth === null) {
+        $('s-big').textContent = '—';
+        $('s-sub').textContent = noDate ? 'Add your wedding date to see the monthly saving.' : 'Your wedding date is today or already past, so there are no monthly payments to show.';
+      } else {
+        $('s-big').textContent = api.formatGBP(sp.aMonth);
+        $('s-sub').textContent = 'Partner B: ' + api.formatGBP(sp.bMonth) + ' a month. ' + sp.months + (sp.months === 1 ? ' monthly payment' : ' monthly payments') + ' before ' + dateLong + '.';
+      }
+    }
+
+    $('s-budget').textContent = api.formatGBP(sp.budget);
+    $('s-family').textContent = api.formatGBP(sp.family);
+    $('s-family-pct').textContent = api.formatShareText(sp.familyPct);
+    $('s-remaining').textContent = api.formatGBP(sp.remaining);
+    $('s-a').textContent = api.formatGBP(sp.a);
+    $('s-a-share').textContent = api.formatShareText(sp.aShare);
+    $('s-a-month').textContent = sp.aMonth === null ? '—' : api.formatGBP(sp.aMonth);
+    $('s-b').textContent = api.formatGBP(sp.b);
+    $('s-b-share').textContent = api.formatShareText(sp.bShare);
+    $('s-b-month').textContent = sp.bMonth === null ? '—' : api.formatGBP(sp.bMonth);
+    $('s-months').textContent = sp.months > 0 ? String(sp.months) : '—';
+
+    var notes = [];
+    if (noDate) { notes.push('Enter your wedding date to see how many monthly payments you have.'); }
+    else if (datePassed) { notes.push('That date is today or already past, so there are no monthly payments to show. Pick a future date.'); }
+    if (sp.familyOver > 0) { notes.push('The family contribution is ' + api.formatGBP(sp.familyOver) + ' more than the budget.'); }
+    if (sp.remaining <= 0) { notes.push('The family contribution covers the whole budget.'); }
+    if (sp.note) { notes.push(sp.note); }
+    if (sp.mode === 'custom' && sp.remaining > 0 && api.parseMoney(state.customA) > sp.remaining) {
+      notes.push('Partner A is capped at the ' + api.formatGBP(sp.remaining) + ' left after the family contribution.');
+    }
+    if (!notes.length) {
+      notes.push('The monthly figure is the amount to save ÷ the number of monthly payments. No interest is assumed. The timeline below shows when the money is actually needed.');
+    }
+    $('s-note').textContent = notes.join(' ');
+
+    /* ---- milestones ---- */
+    var mileNote = $('m-note');
+    if (!all.milestones) {
+      for (var i = 1; i <= 3; i++) {
+        $('m' + i + '-date').textContent = '—';
+        $('m' + i + '-amt').textContent = '—';
+        $('m' + i + '-status').textContent = 'Add a wedding date';
+        $('mrow-' + i).classList.remove('is-past');
+      }
+      mileNote.textContent = 'Enter your wedding date above to date the three payments.';
+    } else {
+      all.milestones.forEach(function (m, idx) {
+        var n = idx + 1;
+        $('m' + n + '-date').textContent = api.formatDateLong(m.iso);
+        $('m' + n + '-amt').textContent = api.formatGBP(m.amount);
+        $('m' + n + '-share').textContent = m.share + '%';
+        var st = m.status === 'passed' ? 'Date passed' : (m.status === 'today' ? 'Due today' : ('In ' + m.daysFromToday + (m.daysFromToday === 1 ? ' day' : ' days')));
+        $('m' + n + '-status').textContent = st;
+        var row = $('mrow-' + n);
+        if (m.status === 'passed') { row.classList.add('is-past'); } else { row.classList.remove('is-past'); }
+      });
+      mileNote.textContent = 'Amounts are 20% / 30% / 50% of your ' + api.formatGBP(al.budget) + ' budget. Your own contracts set the real schedule: check each venue and supplier for when they ask for money.';
+    }
+  }
+
+  /* ---- events ---- */
+  $('f-budget').addEventListener('input', function () {
+    var b = api.parseMoney(this.value);
+    var range = $('f-budget-range');
+    if (range) {
+      range.value = String(Math.min(Number(range.max), Math.max(Number(range.min), b)));
+    }
+    render('f-budget');
+  });
+  $('f-budget-range').addEventListener('input', function () {
+    $('f-budget').value = this.value;
+    render('f-budget-range');
+  });
+  $('f-preset').addEventListener('change', function () {
+    var p = api.PRESETS[this.value] || api.PRESETS.national;
+    shares = api.presetShares(p.key, val('f-buffer'));
+    $('f-day-guests').value = String(p.dayGuests);
+    $('f-evening-guests').value = String(p.eveningGuests);
+    render();
+  });
+  $('f-buffer').addEventListener('input', function () {
+    shares = api.presetShares(val('f-preset'), this.value);
+    render('f-buffer');
+  });
+  ['f-day-guests', 'f-evening-guests'].forEach(function (id) {
+    $(id).addEventListener('input', function () { render(id); });
+  });
+  api.CATEGORIES.forEach(function (c) {
+    var sEl = $('share-' + c.id), aEl = $('amt-' + c.id);
+    if (sEl) {
+      sEl.addEventListener('input', function () {
+        shares[c.id] = api.parseShare(this.value);
+        render('share-' + c.id);
+      });
+    }
+    if (aEl) {
+      aEl.addEventListener('input', function () {
+        var budget = api.parseMoney(val('f-budget'));
+        var amt = api.parseMoney(this.value);
+        shares[c.id] = budget > 0 ? (amt / budget * 100) : 0;
+        render('amt-' + c.id);
+      });
+    }
+  });
+
+  $('f-date').addEventListener('input', function () { render('f-date'); });
+  $('f-date').addEventListener('change', function () { render('f-date'); });
+  $('f-family').addEventListener('input', function () { render('f-family'); });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="split-mode"]'), function (r) {
+    r.addEventListener('change', function () { syncModeFields(); render(); });
+  });
+  ['f-income-a', 'f-income-b', 'f-custom-a'].forEach(function (id) {
+    $(id).addEventListener('input', function () { render(id); });
+  });
+
+  $('btn-csv').addEventListener('click', function () {
+    var today = todayISO();
+    var csv = api.buildCSV(readState(), today);
+    var name = api.csvFilename(today);
+    try {
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      $('csv-status').textContent = 'Saved ' + name + ' — 8 categories, 3 payment dates.';
+    } catch (e) {
+      $('csv-status').textContent = 'Could not make the file in this browser.';
+    }
+  });
+
+  window.OnilabWeddingBudgetUI = {
+    render: render,
+    todayISO: todayISO,
+    readState: readState,
+    syncModeFields: syncModeFields
+  };
+
+  syncModeFields();
+  render();
+})();
+</script>
+</body>
+</html>
