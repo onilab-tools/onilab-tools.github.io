@@ -59,7 +59,7 @@ The model leaves out VAT returns, input tax deduction, Coupang monthly service f
 
 The calculators and CSV files are free. The workbooks from the same desk are paid products:
 
-- UK Self-Employed Tax Tracker ($9.99 / £7.99): Google Sheets and Excel workbook, seven tabs, 55-page quick-start guide, 2026/27 mileage rates. [Gumroad](https://yosephine88.gumroad.com/l/uk-self-employed-tax-tracker) · [Whop](https://whop.com/onilab/uk-self-employed-tax-tracker/)
+- UK Self-Employed Tax Tracker ($6.99 · 30-day refund): Google Sheets and Excel workbook, seven tabs, 55-page quick-start guide, 2026/27 mileage rates. [Gumroad](https://yosephine88.gumroad.com/l/uk-self-employed-tax-tracker) · [Whop](https://whop.com/onilab/uk-self-employed-tax-tracker/)
 - Free: [UK Self Assessment Checklist 2025/26](https://yosephine88.gumroad.com/l/uk-self-assessment-checklist) (enter 0 at checkout).
 - [UK Money, Tax & Gifting Bundle](https://yosephine88.gumroad.com/l/uk-money-tax-gifting-bundle) ($17.99).
 - [Side Hustle, Reset & UK Tax Money Bundle](https://yosephine88.gumroad.com/l/side-hustle-reset-uk-tax-bundle) ($18.99).
