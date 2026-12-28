@@ -7,6 +7,7 @@ Allow: /
 Allow: /uk-tax/
 Allow: /oem-calc/
 Allow: /trading-allowance/
+Allow: /late-penalty/
 Allow: /assets/
 
 Sitemap: https://onilab-tools.github.io/sitemap.xml
