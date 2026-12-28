@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onilab Tools · Free UK Tax Calculator &amp; OEM Cost Calculator</title>
+<meta name="description" content="Two free browser tools: a UK sole trader tax calculator for 2026/27 and 2027/28, and a Korean OEM first-order cost calculator for cosmetics and supplements. No sign-up.">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF9F6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Onilab Tools">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Onilab Tools · Free UK Tax Calculator &amp; OEM Cost Calculator">
+<meta property="og:description" content="A UK sole trader tax calculator for 2026/27 and 2027/28, a Korean OEM first-order cost calculator, and two free CSV checklists. Runs in your browser.">
+<meta property="og:url" content="https://onilab-tools.github.io/">
+<link rel="canonical" href="https://onilab-tools.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141413'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23FAF9F6' stroke-width='4'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Onilab Tools","url":"https://onilab-tools.github.io/","description":"Two free browser tools: a UK sole trader tax calculator for 2026/27 and 2027/28, and a Korean OEM first-order cost calculator for cosmetics and supplements.","inLanguage":["en","ko"],"publisher":{"@type":"Organization","name":"Onilab"},"hasPart":[{"@type":"WebApplication","name":"UK Sole Trader Tax Calculator 2026/27 & 2027/28","url":"https://onilab-tools.github.io/uk-tax/","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}},{"@type":"WebApplication","name":"화장품·건기식 OEM 초도 원가 계산기","url":"https://onilab-tools.github.io/oem-calc/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}]}
+</script>
+<!--
+  Onilab Tools hub.
+  Static HTML and CSS only. No external fonts, scripts, images or analytics.
+  Tool pages are single offline HTML files.
+  Live store links only (Gumroad, Whop). Figures and fee schedules checked on 27 December 2026.
+-->
+<style>
+:root{
+  --paper:#FAF9F6;
+  --ink:#141413;
+  --text:#2E2D28;
+  --muted:#62605A;
+  --rule:#D6D2C6;
+  --rule-soft:#E6E3DA;
+  --accent:#1D4437;
+  --accent-soft:#E8EEE9;
+  --tint:#F2F0E9;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Liberation Serif","Times New Roman","Noto Serif CJK KR","Nanum Myeongjo",serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --wrap:1120px;
+  --pad:40px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--text);
+  font-family:var(--sans);font-size:15px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;font-kerning:normal;
+}
+img{max-width:100%}
+:lang(ko){word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+::selection{background:var(--accent);color:var(--paper)}
+[hidden]{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:10px 16px;z-index:20}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- Masthead ---------- */
+.masthead{padding-top:26px}
+.masthead__row{display:flex;align-items:baseline;gap:22px;padding-bottom:13px}
+.masthead__brand{margin:0;font-family:var(--serif);font-weight:700;font-size:30px;line-height:1;letter-spacing:.005em;color:var(--ink);text-decoration:none}
+.masthead__strip{flex:1 1 auto;margin:0;font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
+.masthead__nav{display:flex;gap:22px;flex-wrap:wrap}
+.masthead__nav a{font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ink);padding-bottom:3px;border-bottom:1px solid transparent}
+.masthead__nav a:hover{border-bottom-color:var(--ink)}
+.rule-double{height:4px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+
+/* ---------- Hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:64px;align-items:end;padding:54px 0 10px}
+.kicker{margin:0 0 20px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.hero__title{margin:0 0 24px;font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,64px);line-height:1.03;letter-spacing:-.016em;color:var(--ink);max-width:17ch;text-wrap:balance}
+.hero__lead{margin:0 0 14px;font-size:17px;line-height:1.6;color:var(--text);max-width:56ch}
+.hero__note{margin:20px 0 0;font-size:12px;letter-spacing:.03em;color:var(--muted)}
+.hero__facts{border-top:1px solid var(--ink);margin:0;padding:0}
+.hero__facts div{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-bottom:1px solid var(--rule-soft);font-size:13.5px}
+.hero__facts dt{color:var(--muted);margin:0}
+.hero__facts dd{margin:0;font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+
+/* ---------- Section heads ---------- */
+.block{padding-top:58px}
+.block__head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;row-gap:7px;align-items:end;border-top:1px solid var(--ink);padding-top:16px;margin-bottom:28px}
+.block__eyebrow{grid-column:1/-1;margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.block__title{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.2vw,42px);line-height:1.08;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.block__note{margin:0;font-size:13px;line-height:1.45;color:var(--muted);text-align:right;max-width:38ch}
+
+/* ---------- Tool cards ---------- */
+.tools{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;row-gap:32px}
+.tool{border-top:1px solid var(--rule);padding-top:18px;display:flex;flex-direction:column;min-width:0}
+.tool__kicker{margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.tool__name{margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:clamp(24px,2.5vw,31px);line-height:1.18;color:var(--ink);letter-spacing:-.01em;text-wrap:balance}
+.tool__text{margin:0 0 14px;font-size:15px;line-height:1.62;color:var(--text);max-width:52ch}
+.tool__list{margin:0 0 20px;padding:0;list-style:none;border-top:1px solid var(--rule-soft)}
+.tool__list li{padding:8px 0;border-bottom:1px solid var(--rule-soft);font-size:13.5px;line-height:1.45;color:var(--text)}
+.tool__foot{margin-top:auto}
+.tool__meta{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.tlink{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:4px}
+.tlink:hover{border-bottom-width:2px;padding-bottom:3px}
+.tlink + .tlink{margin-left:22px}
+
+/* ---------- Korean guide ---------- */
+.guide{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:56px;align-items:start}
+.guide p{margin:0 0 12px;font-size:14.5px;line-height:1.68;color:var(--text);word-break:keep-all}
+.guide__link{margin:18px 0 0}
+.gfacts{border-top:1px solid var(--ink);margin:0;padding:0}
+.gfacts div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--rule-soft);font-size:13.5px;line-height:1.5}
+.gfacts dt{color:var(--muted);margin:0}
+.gfacts dd{margin:0;color:var(--ink);word-break:keep-all}
+.guide .korean-note{font-size:12.5px;color:var(--muted);line-height:1.55}
+
+/* ---------- Downloads ---------- */
+.dl{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;row-gap:26px}
+.dl__card{border-top:1px solid var(--rule);padding-top:16px}
+.dl__kicker{margin:0 0 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.dl__name{margin:0 0 8px;font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.2;color:var(--ink);word-break:break-word}
+.dl__text{margin:0 0 14px;font-size:14px;line-height:1.55;color:var(--text)}
+
+/* ---------- Store band ---------- */
+.band{background:var(--accent);color:var(--paper);padding:48px 0 46px;margin-top:64px}
+.band .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);column-gap:64px;align-items:start}
+.band__eyebrow{margin:0 0 12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#B8CFC2}
+.band h2{margin:0 0 14px;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.08;letter-spacing:-.01em;color:var(--paper)}
+.band p{margin:0 0 12px;font-size:15px;line-height:1.6;color:#E7EFEA}
+.band a{color:var(--paper)}
+.band .tlink{color:var(--paper);border-bottom-color:var(--paper)}
+.band__side{border-top:1px solid rgba(251,250,247,.5);padding-top:14px}
+.band__item{padding:0 0 16px;margin:0 0 16px;border-bottom:1px solid rgba(251,250,247,.28)}
+.band__item:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.band__item h3{margin:0 0 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#B8CFC2;font-weight:400}
+.band__name{margin:0 0 4px;font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.25;color:var(--paper)}
+.band__price{margin:0 0 6px;font-family:var(--serif);font-size:19px;color:var(--paper)}
+.band__item p{margin:0 0 8px;font-size:13.5px;line-height:1.55;color:#E7EFEA}
+.band__links{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px 26px}
+.band__small{font-size:12.5px;color:#C9DBD1}
+
+/* ---------- Footer ---------- */
+.foot{padding:36px 0 48px}
+.foot__grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:64px;border-top:1px solid var(--ink);padding-top:18px}
+.foot p{margin:0 0 10px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.foot strong{color:var(--ink);font-weight:600}
+.foot h3{margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:400}
+.foot ul{margin:0 0 18px;padding:0;list-style:none}
+.foot li{margin:0 0 4px;font-size:12.5px;line-height:1.45}
+.foot a{color:var(--text)}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;row-gap:28px}
+  .tools{grid-template-columns:1fr;row-gap:34px}
+  .guide{grid-template-columns:1fr;row-gap:26px}
+  .band .wrap{grid-template-columns:1fr;row-gap:28px}
+  .foot__grid{grid-template-columns:1fr;row-gap:22px}
+  .block__head{grid-template-columns:1fr}
+  .block__note{text-align:left;max-width:48ch}
+}
+@media (max-width:680px){
+  :root{--pad:20px}
+  .masthead__row{flex-wrap:wrap;row-gap:8px}
+  .masthead__strip{flex-basis:100%;order:3}
+  .masthead__nav{gap:14px}
+  .hero{padding-top:36px}
+  .dl{grid-template-columns:1fr}
+  .gfacts div{grid-template-columns:92px minmax(0,1fr);gap:12px}
+  .band{padding:36px 0 34px}
+  .foot{padding-bottom:32px}
+}
+@media print{
+  .masthead__nav,.skip,.band{display:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#tools">Skip to the tools</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead__row">
+      <a class="masthead__brand" href="./">Onilab</a>
+      <p class="masthead__strip">Free web tools · Tax, pricing and first orders</p>
+      <nav class="masthead__nav" aria-label="Page sections">
+        <a href="#tools">Tools</a>
+        <a href="#korean">한국어 도구</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#store">Store</a>
+      </nav>
+    </div>
+    <div class="rule-double" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div>
+    <p class="kicker">Free tools · No sign-up · No tracking</p>
+    <h1 class="hero__title" id="hero-title">The numbers a small business checks before it spends.</h1>
+    <p class="hero__lead">Two free calculators that run entirely in your browser. One estimates UK sole trader tax for 2026/27 and 2027/28. One works out the first-order cost, break-even and cash needed for a cosmetics or supplement OEM order in Korea.</p>
+    <p class="hero__note">Nothing you type leaves the page. No account, no email, no cookies.</p>
+  </div>
+  <dl class="hero__facts" aria-label="What is on this site">
+    <div><dt>UK tax calculator</dt><dd>2026/27 &amp; 2027/28</dd></div>
+    <div><dt>OEM cost calculator</dt><dd lang="ko">한국어</dd></div>
+    <div><dt>CSV downloads</dt><dd>2 files</dd></div>
+    <div><dt>Figures checked</dt><dd>27 Dec 2026</dd></div>
+  </dl>
+</section>
+
+<!-- ============ 01 TOOLS ============ -->
+<section class="block" id="tools" aria-labelledby="tools-title">
+  <div class="block__head">
+    <p class="block__eyebrow">01 · Free calculators</p>
+    <h2 class="block__title" id="tools-title">Pick the one that matches your question</h2>
+    <p class="block__note">Both are single HTML files. They work offline and make no network requests.</p>
+  </div>
+
+  <div class="tools">
+    <article class="tool" aria-labelledby="tool-uk">
+      <p class="tool__kicker">For UK sole traders · English</p>
+      <h3 class="tool__name" id="tool-uk">UK Sole Trader Tax Calculator 2026/27 &amp; 2027/28</h3>
+      <p class="tool__text">Put in one tax year's turnover and allowable expenses. The page gives a plain estimate of Income Tax and Class 4 National Insurance, the date Making Tax Digital starts for a turnover like yours, and a countdown to the next quarterly update.</p>
+      <ul class="tool__list">
+        <li>Income Tax 20% / 40% / 45% and Class 4 NI 6% then 2%</li>
+        <li>Personal Allowance taper over £100,000 and payments on account</li>
+        <li>MTD start date by turnover, plus the deadline table with D-Day</li>
+      </ul>
+      <div class="tool__foot">
+        <a class="tlink" href="uk-tax/">Open the UK tax calculator</a>
+        <p class="tool__meta">Comes with two CSV checklists: 28 tax deadlines and 89 allowable expense lines. English (UK), figures checked on GOV.UK on 27 December 2026.</p>
+      </div>
+    </article>
+
+    <article class="tool" lang="ko" aria-labelledby="tool-oem">
+      <p class="tool__kicker">화장품·건기식 창업용 · 한국어</p>
+      <h3 class="tool__name" id="tool-oem">화장품·건기식 OEM 초도 원가 계산기</h3>
+      <p class="tool__text">초도 물량(MOQ), 부자재·충진 단가, 고정비, 판매가, 채널 수수료를 넣으면 개당 진짜 원가, 개당 순마진, 손익분기 판매 수량, 초도에 필요한 자금이 바로 나옵니다.</p>
+      <ul class="tool__list">
+        <li>스마트스토어·쿠팡·자사몰(PG) 수수료 프리셋</li>
+        <li>보수·표준·낙관 3가지 시나리오 비교</li>
+        <li>원가 구조 비중과 손익분기 수량, 초도 필요 자금</li>
+      </ul>
+      <div class="tool__foot">
+        <a class="tlink" href="oem-calc/">계산기 열기</a>
+        <p class="tool__meta">회원가입 없이 브라우저에서만 계산하고, 입력한 값은 서버로 보내지 않습니다. 수수료 기준일 2026년 12월 27일.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ KOREAN GUIDE ============ -->
+<section class="block" id="korean" lang="ko" aria-labelledby="kr-title">
+  <div class="block__head">
+    <p class="block__eyebrow">한국어 도구 안내 · OEM 초도 원가</p>
+    <h2 class="block__title" id="kr-title">공장에 견적을 넣기 전에, 초도에 얼마가 드는지 먼저 계산합니다</h2>
+    <p class="block__note">화장품·건강기능식품 OEM을 처음 준비하는 분을 위한 안내입니다.</p>
+  </div>
+  <div class="guide">
+    <div>
+      <p>MOQ와 부자재·충진 단가, 디자인·인허가·시험 고정비, 목표 판매가를 넣으면 개당 진짜 원가와 개당 순마진, 손익분기 판매 수량, 초도에 필요한 자금이 나옵니다. 판매 채널은 스마트스토어·쿠팡 마켓플레이스·자사몰(PG) 프리셋을 고르거나 수수료율을 직접 입력할 수 있습니다.</p>
+      <p>계산 결과는 부가세 신고와 매입세액 공제, 쿠팡 월 서비스 이용료, 무료배송 비용을 반영하지 않은 단순 모델입니다. 견적 비교와 손익 검토에 쓰고, 실제 단가와 수수료는 제조사와 채널 계약 조건으로 확인하세요.</p>
+      <p class="korean-note">기준일 2026년 12월 27일 공개 안내(스마트스토어 고객센터, 쿠팡 마켓플레이스 수수료표, 토스페이먼츠 이용요금). 건강기능식품 품목신고·표시 규정은 다루지 않습니다.</p>
+      <p class="guide__link"><a class="tlink" href="oem-calc/">초도 원가 계산기 열기</a></p>
+    </div>
+    <dl class="gfacts" aria-label="초도 원가 계산기 요약">
+      <div><dt>입력 항목</dt><dd>MOQ, 부자재·충진·포장 단가, 고정비, 판매가, 수수료율</dd></div>
+      <div><dt>결과</dt><dd>개당 진짜 원가 · 개당 순마진 · 손익분기 판매 수량 · 초도 필요 자금</dd></div>
+      <div><dt>수수료 예시</dt><dd>스마트스토어 영세 4.947%, 쿠팡 뷰티 9.6% / 식품 10.6%, 토스페이먼츠 3.74%</dd></div>
+      <div><dt>개인정보</dt><dd>입력한 값은 브라우저 안에서만 계산하며 어디에도 저장·전송되지 않습니다</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ 02 DOWNLOADS ============ -->
+<section class="block" id="downloads" aria-labelledby="downloads-title">
+  <div class="block__head">
+    <p class="block__eyebrow">02 · Free CSV downloads</p>
+    <h2 class="block__title" id="downloads-title">Two lists to keep beside the tax calculator</h2>
+    <p class="block__note">Plain UTF-8 CSV. Open in Excel, Google Sheets or Numbers. If your browser shows the file as text, right-click the link and save it.</p>
+  </div>
+  <div class="dl">
+    <div class="dl__card">
+      <p class="dl__kicker">CSV · 28 rows</p>
+      <h3 class="dl__name">uk_tax_deadlines_2026_2028.csv</h3>
+      <p class="dl__text">Every Self Assessment and Making Tax Digital date from 6 April 2026 to 31 January 2029, with the weekday and the weekend payment rule written out.</p>
+      <a class="tlink" href="uk-tax/uk_tax_deadlines_2026_2028.csv" download>Download the deadlines CSV</a>
+    </div>
+    <div class="dl__card">
+      <p class="dl__kicker">CSV · 89 rows</p>
+      <h3 class="dl__name">uk_allowable_expenses_checklist.csv</h3>
+      <p class="dl__text">What a sole trader can and cannot claim, sorted by category: office, travel, clothing, staff, stock, legal and financial, marketing, subscriptions and training.</p>
+      <a class="tlink" href="uk-tax/uk_allowable_expenses_checklist.csv" download>Download the expenses CSV</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 03 STORE BAND ============ -->
+<section class="band" id="store" aria-labelledby="store-title">
+  <div class="wrap">
+    <div>
+      <p class="band__eyebrow">03 · Workbooks and checklists</p>
+      <h2 id="store-title">When you want the records kept for you</h2>
+      <p>The free calculators give you one number at a time. The workbooks are Google Sheets and Excel files from the same desk: an Income Log, an Expense Log and a Mileage Log that add up by themselves, with a Dashboard and a Tax Year Summary.</p>
+      <p class="band__small">Paid products. The calculators and CSV files on this page stay free.</p>
+    </div>
+    <div class="band__side">
+      <div class="band__item">
+        <h3>UK Self-Employed Tax Tracker</h3>
+        <p class="band__name">$9.99 · £7.99</p>
+        <p>Seven tabs, a 55-page quick-start guide and the 2026/27 mileage rates: 55p for the first 10,000 business miles, 25p after. Instant download.</p>
+        <p class="band__links">
+          <a class="tlink" href="https://yosephine88.gumroad.com/l/uk-self-employed-tax-tracker?utm_source=github_pages&amp;utm_medium=calculator&amp;utm_campaign=uk_mtd_q78&amp;utm_content=workbook_band" rel="noopener">Gumroad</a>
+          <a class="tlink" href="https://whop.com/onilab/uk-self-employed-tax-tracker/?utm_source=github_pages&amp;utm_medium=calculator&amp;utm_campaign=uk_mtd_q78&amp;utm_content=workbook_band" rel="noopener">Whop</a>
+        </p>
+      </div>
+      <div class="band__item">
+        <h3>Free to start</h3>
+        <p class="band__name">UK Self Assessment Checklist 2025/26</p>
+        <p>One page, covers the 31 January 2027 deadline. Free on Gumroad: enter 0 at checkout.</p>
+        <p class="band__links">
+          <a class="tlink" href="https://yosephine88.gumroad.com/l/uk-self-assessment-checklist?utm_source=github_pages&amp;utm_medium=calculator&amp;utm_campaign=uk_mtd_q78&amp;utm_content=free_checklist" rel="noopener">Get the free checklist</a>
+        </p>
+      </div>
+      <div class="band__item">
+        <h3>In a bundle</h3>
+        <p><a href="https://yosephine88.gumroad.com/l/uk-money-tax-gifting-bundle?utm_source=github_pages&amp;utm_medium=calculator&amp;utm_campaign=uk_mtd_q78&amp;utm_content=bundle_b3" rel="noopener">UK Money, Tax &amp; Gifting Bundle</a> ($17.99): the tracker, the January Money Reset Pack and the UK Mother's Day Cards set.</p>
+        <p><a href="https://yosephine88.gumroad.com/l/side-hustle-reset-uk-tax-bundle?utm_source=github_pages&amp;utm_medium=calculator&amp;utm_campaign=uk_mtd_q78&amp;utm_content=bundle_b4" rel="noopener">Side Hustle, Reset &amp; UK Tax Money Bundle</a> ($18.99): the tracker, the Side Hustle Money Tracker and the January Money Reset Pack.</p>
+        <p class="band__links"><a class="tlink" href="https://yosephine88.gumroad.com/" rel="noopener">All Onilab workbooks on Gumroad</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <p><strong>Not tax, legal or medical advice.</strong> These pages are general information and planning tools. They are not a substitute for advice from an accountant, a lawyer or a qualified health professional.</p>
+        <p>UK figures were checked against GOV.UK on 27 December 2026 (Income Tax 20% / 40% / 45%, Class 4 National Insurance 6% then 2%, Making Tax Digital thresholds). Rates, thresholds and deadlines can change; check GOV.UK or ask an accountant before you file. The calculator assumes England, Wales or Northern Ireland rates and self-employment as your only taxable income.</p>
+        <p>Korean OEM fee rates come from public fee schedules checked on 27 December 2026 (스마트스토어, 쿠팡 마켓플레이스, 토스페이먼츠). Actual rates depend on your seller grade, category and contract. The OEM calculator does not cover VAT returns, input tax deduction, platform monthly fees or free-shipping costs, and it does not give advice on supplement (건강기능식품) registration, labelling or health claims.</p>
+        <p>Onilab · Free web tools. No fonts, scripts, images or analytics are loaded from another server. Nothing you type into a calculator leaves your browser.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="uk-tax/">UK Sole Trader Tax Calculator 2026/27 &amp; 2027/28</a></li>
+          <li><a href="oem-calc/" lang="ko">화장품·건기식 OEM 초도 원가 계산기</a></li>
+          <li><a href="uk-tax/uk_tax_deadlines_2026_2028.csv">uk_tax_deadlines_2026_2028.csv</a></li>
+          <li><a href="uk-tax/uk_allowable_expenses_checklist.csv">uk_allowable_expenses_checklist.csv</a></li>
+        </ul>
+        <h3>Sources and store</h3>
+        <ul>
+          <li><a href="https://www.gov.uk/income-tax-rates" rel="noopener">GOV.UK · Income Tax rates and allowances</a></li>
+          <li><a href="https://www.gov.uk/self-employed-national-insurance-rates" rel="noopener">GOV.UK · Self-employed National Insurance rates</a></li>
+          <li><a href="https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax" rel="noopener">GOV.UK · Making Tax Digital for Income Tax</a></li>
+          <li><a href="https://yosephine88.gumroad.com/" rel="noopener">Onilab workbooks on Gumroad</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

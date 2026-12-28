@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://onilab-tools.github.io/sitemap.xml
