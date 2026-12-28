@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self Assessment Late Penalty &amp; Interest Calculator · Onilab</title>
+<meta name="description" content="See what HMRC charges if your 2025/26 Self Assessment is filed or paid late: £100 filing penalty, £10 a day, 5% late payment penalties and daily interest.">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBFAF7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Onilab Tools">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Self Assessment Late Penalty &amp; Interest Calculator">
+<meta property="og:description" content="See what HMRC charges if your 2025/26 Self Assessment is filed or paid late: £100 filing penalty, £10 a day, 5% late payment penalties and daily interest.">
+<meta property="og:url" content="https://onilab-tools.github.io/late-penalty/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Self Assessment Late Penalty &amp; Interest Calculator">
+<meta name="twitter:description" content="See what HMRC charges if your 2025/26 Self Assessment is filed or paid late: £100 filing penalty, £10 a day, 5% late payment penalties and daily interest.">
+<link rel="canonical" href="https://onilab-tools.github.io/late-penalty/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23171715'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23FBFAF7' stroke-width='4'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Self Assessment Late Filing Penalty & Late Payment Interest Calculator","url":"https://onilab-tools.github.io/late-penalty/","description":"Free browser calculator for UK Self Assessment 2025/26: add up the £100 late filing penalty, £10 a day daily penalties, the 5% late payment penalties and HMRC's daily late payment interest.","applicationCategory":"FinanceApplication","applicationSubCategory":"Tax calculator","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en-GB","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"featureList":["Late filing penalties: £100, £10 a day up to £900, 5% or £300 at 6 and 12 months","Late payment penalties: 5% at 30 days, 6 months and 12 months","Daily late payment interest at HMRC's rate of 8.00% a year from 24 November 2026","Exact 2025/26 penalty dates: 1 February, 3 March, 1 May, 1 August, 3 August 2027 and 1 and 3 February 2028"],"publisher":{"@type":"Organization","name":"Onilab","url":"https://onilab-tools.github.io/"},"dateModified":"2026-12-28"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en-GB","mainEntity":[{"@type":"Question","name":"How much is the late filing penalty for Self Assessment 2025/26?","acceptedAnswer":{"@type":"Answer","text":"If your online return has not reached HMRC by 11:59pm on Sunday 31 January 2027, the first penalty is £100. If the return is still missing three months later, daily penalties of £10 a day start on 1 May 2027, up to a maximum of £900 (90 days). On 1 August 2027 a further penalty of 5% of the tax due or £300, whichever is greater, is added, and the same again on 1 February 2028. The 6 and 12 month penalties have a £300 minimum, so they apply even if you have no tax to pay."}},{"@type":"Question","name":"When does HMRC charge the 5% late payment penalty?","acceptedAnswer":{"@type":"Answer","text":"HMRC adds 5% of the tax still unpaid 30 days after the deadline, then another 5% six months later and another 5% twelve months later. For a 2025/26 bill due on 31 January 2027, the three penalty dates are 3 March 2027, 3 August 2027 and 3 February 2028: tax still unpaid after 2 March, 2 August and 2 February is caught. Each 5% is charged only on the tax still unpaid on that date, so paying part of the bill earlier reduces the next penalty."}},{"@type":"Question","name":"What is HMRC's late payment interest rate?","acceptedAnswer":{"@type":"Answer","text":"HMRC's late payment interest rate is 8.00% a year from 24 November 2026. It is set at the Bank of England base rate plus 4% and changes when the base rate changes. Interest is simple interest worked out daily on the unpaid tax, from 1 February 2027 until the day before you pay: unpaid tax × rate ÷ 365 × days. This calculator uses 8.00% unless you type a different rate."}},{"@type":"Question","name":"31 January 2027 is a Sunday. Do I get extra time to pay?","acceptedAnswer":{"@type":"Answer","text":"No. GOV.UK says the return and payment must reach HMRC by 11:59pm on Sunday 31 January 2027. When a payment deadline falls on a weekend or bank holiday, a payment other than Faster Payments or debit or credit card must reach HMRC on the last working day before. For 2025/26, Bacs or an existing Direct Debit should reach HMRC by Friday 29 January 2027, so send Bacs by Tuesday 26 January 2027. A new Direct Debit takes 5 working days."}},{"@type":"Question","name":"What if I cannot pay the full bill?","acceptedAnswer":{"@type":"Answer","text":"Contact HMRC before the penalty date to ask for a payment plan, also called Time to Pay. HMRC checks what you can afford and you pay in monthly instalments. HMRC's Self Assessment Manual says a Time to Pay arrangement agreed on or before a late payment penalty date avoids the late payment penalties that would normally arise between the start and end of the arrangement, as long as you keep to it. Interest on the unpaid tax still runs."}},{"@type":"Question","name":"Can I appeal a late filing or late payment penalty?","acceptedAnswer":{"@type":"Answer","text":"Yes. If you have a reasonable excuse, you can appeal against a penalty for filing or paying late. GOV.UK gives examples such as a close relative dying shortly before the deadline, an unexpected stay in hospital, a serious illness or a failure of your computer or software while preparing the online return. You usually have 30 days from the date the penalty was issued to contact HMRC or appeal, online or by post on form SA370."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Onilab Tools","item":"https://onilab-tools.github.io/"},{"@type":"ListItem","position":2,"name":"Self Assessment Late Penalty & Interest Calculator","item":"https://onilab-tools.github.io/late-penalty/"}]}
+</script>
+<!--
+  Onilab · Self Assessment Late Filing Penalty & Late Payment Interest Calculator (2025/26).
+  One offline HTML file. No external requests: no fonts, scripts, images or analytics.
+  Rules, dates and the interest rate checked on GOV.UK on 28 December 2026 (sources in the footer).
+  Live product links only. Prices: UK Self-Employed Tax Tracker $6.99, Side Hustle Income & Expense Tracker $5.99, free checklist $0, 30-day refund.
+-->
+<style>
+:root{
+  --paper:#FBFAF7;
+  --ink:#171715;
+  --text:#2E2D28;
+  --muted:#62605A;
+  --rule:#D6D2C6;
+  --rule-soft:#E6E3DA;
+  --accent:#1D4437;
+  --accent-soft:#E8EEE9;
+  --tint:#F2F0E9;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Liberation Serif","Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --wrap:1120px;
+  --pad:20px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--text);
+  font-family:var(--sans);font-size:15px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;font-kerning:normal;
+}
+img{max-width:100%}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+::selection{background:var(--accent);color:var(--paper)}
+[hidden]{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:10px 16px;z-index:20}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- Masthead (mobile first) ---------- */
+.masthead{padding-top:20px}
+.masthead__row{display:flex;align-items:baseline;gap:10px 22px;flex-wrap:wrap;padding-bottom:13px}
+.masthead__brand{margin:0;font-family:var(--serif);font-weight:700;font-size:28px;line-height:1;letter-spacing:.005em;color:var(--ink);text-decoration:none}
+.masthead__strip{flex:1 1 100%;order:3;margin:0;font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
+.masthead__nav{display:flex;gap:14px 18px;flex-wrap:wrap}
+.masthead__nav a{font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ink);padding-bottom:3px;border-bottom:1px solid transparent}
+.masthead__nav a:hover{border-bottom-color:var(--ink)}
+.rule-double{height:4px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+
+/* ---------- Hero ---------- */
+.hero{display:grid;grid-template-columns:1fr;row-gap:28px;align-items:end;padding:36px 0 10px}
+.kicker{margin:0 0 16px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.hero__title{margin:0 0 20px;font-family:var(--serif);font-weight:400;font-size:clamp(34px,9vw,66px);line-height:1.03;letter-spacing:-.016em;color:var(--ink);max-width:17ch;text-wrap:balance}
+.hero__lead{margin:0 0 14px;font-size:17px;line-height:1.6;color:var(--text);max-width:54ch}
+.hero__note{margin:20px 0 0;font-size:12px;letter-spacing:.03em;color:var(--muted)}
+.hero__facts{border-top:1px solid var(--ink);margin:0;padding:0}
+.hero__facts div{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-bottom:1px solid var(--rule-soft);font-size:13.5px}
+.hero__facts dt{color:var(--muted);margin:0}
+.hero__facts dd{margin:0;font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+
+/* ---------- Section heads ---------- */
+.block{padding-top:52px}
+.block__head{display:grid;grid-template-columns:1fr;row-gap:7px;align-items:end;border-top:1px solid var(--ink);padding-top:16px;margin-bottom:28px}
+.block__eyebrow{grid-column:1/-1;margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.block__title{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(26px,6.4vw,42px);line-height:1.05;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.block__note{margin:0;font-size:13px;line-height:1.45;color:var(--muted);max-width:52ch}
+
+/* ---------- Calculator ---------- */
+.calc{display:grid;grid-template-columns:1fr;row-gap:30px;align-items:start}
+.form{margin:0;padding:0;border:0;min-width:0}
+.form__row{margin:0 0 18px}
+.form__dates{display:grid;grid-template-columns:1fr;row-gap:0}
+.form label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.form input[type="number"],
+.form input[type="date"]{
+  width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;
+  border:1px solid var(--rule);border-radius:0;padding:11px 12px;font-variant-numeric:tabular-nums;
+}
+.form input[type="date"]{min-height:46px;appearance:none;-webkit-appearance:none}
+.form input[type="number"]:focus,
+.form input[type="date"]:focus{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.form__hint{margin:5px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.form__foot{margin:18px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.form__rule{margin:0 0 18px;padding:0;border:0;border-top:1px solid var(--rule-soft);padding-top:16px}
+
+.result{background:#fff;border:1px solid var(--rule);padding:22px 18px 20px;min-width:0}
+.result__kicker{margin:0 0 10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.verdict-flag{margin:0 0 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.result__big{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(38px,10vw,60px);line-height:1.03;letter-spacing:-.015em;color:var(--ink);font-variant-numeric:tabular-nums}
+.result__sub{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--muted);max-width:62ch}
+.lines{margin:20px 0 0;padding:0}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline;padding:8px 0;border-top:1px solid var(--rule-soft)}
+.line dt{margin:0;font-size:13.5px;color:var(--text)}
+.line dd{margin:0;font-size:14.5px;font-variant-numeric:tabular-nums;color:var(--ink);text-align:right;white-space:nowrap}
+.line--group dt{font-weight:700;color:var(--ink)}
+.line--group dd{font-weight:700}
+.line--sub dt{font-size:12.5px;color:var(--muted);padding-left:12px}
+.line--sub dd{font-size:13.5px;color:var(--text)}
+.line--total dt{font-weight:700;color:var(--ink);border-top:1px solid var(--ink)}
+.line--total{padding-top:10px}
+.line--total dd{font-weight:700;font-size:16px}
+.below-note{margin:16px 0 0;padding:12px 14px;background:var(--tint);border-top:1px solid var(--ink);font-size:13.5px;line-height:1.5;color:var(--text)}
+
+.compare{margin:24px 0 0;padding-top:16px;border-top:1px solid var(--ink)}
+.compare h3{margin:0 0 6px;font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.2;color:var(--ink)}
+.compare__headline{margin:0 0 14px;font-size:14px;line-height:1.5;color:var(--text)}
+.compare__note{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.tbl th{text-align:left;font-weight:400;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding:0 10px 8px 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+.tbl td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+.tbl td:last-child,.tbl th:last-child{padding-right:0}
+.tbl .num{text-align:right;white-space:nowrap}
+.tbl tr.is-on td{background:var(--accent-soft);color:var(--ink)}
+
+/* ---------- When table (mobile cards first) ---------- */
+.tbl--when,.tbl--when tbody,.tbl--when tr,.tbl--when td{display:block;width:auto}
+.tbl--when thead{display:none}
+.tbl--when tr{border-bottom:1px solid var(--rule);padding:9px 0 7px}
+.tbl--when td{border:0;padding:1px 0;width:auto}
+.tbl--when td:nth-child(1){font-size:14px;font-weight:600;color:var(--ink)}
+.tbl--when td:nth-child(2){font-size:13px;color:var(--text)}
+.tbl--when td:nth-child(3){font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tbl--when td.num{text-align:left;white-space:normal}
+.tbl--when td:nth-child(2)::before,.tbl--when td:nth-child(3)::before{content:attr(data-label) ": ";color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.tbl--when tr.is-on td{padding-left:8px;padding-right:8px}
+
+/* ---------- Workbook band ---------- */
+.band{background:var(--accent);color:var(--paper);padding:36px 0 34px;margin-top:58px}
+.band .wrap{display:grid;grid-template-columns:1fr;row-gap:28px;align-items:start}
+.band__eyebrow{margin:0 0 12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#B8CFC2}
+.band h2{margin:0 0 14px;font-family:var(--serif);font-weight:400;font-size:clamp(26px,6.4vw,40px);line-height:1.08;letter-spacing:-.01em;color:var(--paper)}
+.band p{margin:0 0 12px;font-size:15px;line-height:1.6;color:#E7EFEA}
+.band a{color:var(--paper)}
+.band__links{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px 28px}
+.band .tlink{color:var(--paper);border-bottom-color:var(--paper)}
+.band__side{border-top:1px solid rgba(251,250,247,.5);padding-top:14px}
+.band__side p{margin:0 0 10px;font-size:13.5px;line-height:1.55;color:#E7EFEA}
+.band__side h3{margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#B8CFC2;font-weight:400}
+.band__price{font-family:var(--serif);font-size:26px;color:var(--paper);margin:0 0 4px}
+
+/* ---------- Guide / facts ---------- */
+.guide{display:grid;grid-template-columns:1fr;row-gap:26px;align-items:start}
+.guide p{margin:0 0 12px;font-size:14.5px;line-height:1.66;color:var(--text);max-width:62ch}
+.guide h3{margin:0 0 8px;font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.2;color:var(--ink)}
+.guide h3 + p{margin-top:0}
+.guide ul{margin:0 0 12px;padding:0 0 0 18px}
+.guide li{margin:0 0 6px;font-size:14px;line-height:1.55;color:var(--text)}
+.guide__link{margin:18px 0 0}
+.gfacts{border-top:1px solid var(--ink);margin:0;padding:0}
+.gfacts div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule-soft);font-size:13.5px;line-height:1.5}
+.gfacts dt{color:var(--muted);margin:0}
+.gfacts dd{margin:0;color:var(--ink)}
+
+.notebox{margin:22px 0 0;padding:14px 16px;background:var(--tint);border-top:1px solid var(--ink)}
+.notebox h3{margin:0 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:400}
+.notebox p{margin:0;font-size:13.5px;line-height:1.5;color:var(--text)}
+.notebox p + p{margin-top:6px}
+
+/* ---------- Result CTAs ---------- */
+.result-cta{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--ink);display:grid;grid-template-columns:1fr;row-gap:18px}
+.result-cta__kicker{margin:0 0 4px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.result-cta__name{margin:0 0 6px;font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.2;color:var(--ink)}
+.result-cta__text{margin:0 0 10px;font-size:13px;line-height:1.5;color:var(--text)}
+.tlink{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:4px}
+.tlink:hover{border-bottom-width:2px;padding-bottom:3px}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;grid-template-columns:1fr;column-gap:44px}
+.faq__item{padding:14px 0 2px;border-top:1px solid var(--rule-soft)}
+.faq__item h3{margin:0 0 6px;font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.25;color:var(--ink)}
+.faq__item p{margin:0 0 10px;font-size:13.5px;line-height:1.6;color:var(--text);max-width:62ch}
+
+/* ---------- Footer ---------- */
+.foot{padding:36px 0 32px}
+.foot__grid{display:grid;grid-template-columns:1fr;row-gap:22px;border-top:1px solid var(--ink);padding-top:18px}
+.foot p{margin:0 0 10px;font-size:12.5px;line-height:1.55;color:var(--muted);max-width:68ch}
+.foot strong{color:var(--ink);font-weight:600}
+.foot h3{margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:400}
+.foot ul{margin:0;padding:0;list-style:none}
+.foot li{margin:0 0 4px;font-size:12.5px;line-height:1.45}
+.foot a{color:var(--text)}
+
+/* ---------- Larger screens ---------- */
+@media (min-width:640px){
+  :root{--pad:40px}
+  .masthead{padding-top:26px}
+  .masthead__row{gap:22px;flex-wrap:nowrap}
+  .masthead__brand{font-size:30px}
+  .masthead__strip{flex:1 1 auto;order:0}
+  .masthead__nav{gap:22px}
+  .form__dates{grid-template-columns:1fr 1fr;column-gap:16px}
+  .result{padding:26px 28px 22px}
+  .result-cta{grid-template-columns:1fr 1fr;column-gap:26px}
+}
+@media (min-width:900px){
+  .faq{grid-template-columns:1fr 1fr}
+  .tbl--when{display:table}
+  .tbl--when tbody{display:table-row-group}
+  .tbl--when thead{display:table-header-group}
+  .tbl--when tr{display:table-row;border-bottom:0;padding:0}
+  .tbl--when td{display:table-cell;border-bottom:1px solid var(--rule-soft);padding:9px 12px 9px 0;width:auto}
+  .tbl--when td:nth-child(1){width:22%;white-space:nowrap}
+  .tbl--when td:nth-child(2){width:38%}
+  .tbl--when td:nth-child(3){font-size:13.5px}
+  .tbl--when td[data-label]::before{content:none}
+  .tbl--when td.num{text-align:right;white-space:nowrap}
+  .tbl--when tr.is-on td{padding-left:8px;padding-right:8px}
+}
+@media (min-width:980px){
+  .hero{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:64px;padding:54px 0 10px}
+  .block{padding-top:58px}
+  .block__head{grid-template-columns:minmax(0,1fr) auto;column-gap:32px}
+  .block__note{text-align:right;max-width:38ch}
+  .calc{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);column-gap:56px}
+  .guide{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:56px}
+  .band{padding:48px 0 46px;margin-top:64px}
+  .band .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:64px}
+  .foot{padding:36px 0 48px}
+  .foot__grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:64px}
+}
+@media print{
+  .masthead__nav,.skip,.band,.result-cta{display:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#check">Skip to the calculator</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead__row">
+      <a class="masthead__brand" href="../">Onilab</a>
+      <p class="masthead__strip">Free UK tax tools · Self Assessment edition</p>
+      <nav class="masthead__nav" aria-label="Page sections">
+        <a href="../">All tools</a>
+        <a href="#check">Calculator</a>
+        <a href="#dates">Dates</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+    <div class="rule-double" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div>
+    <p class="kicker">Late filing &amp; late payment · 2025/26</p>
+    <h1 class="hero__title" id="hero-title">What will HMRC charge if your Self Assessment is late?</h1>
+    <p class="hero__lead">Enter the tax you still owe and the dates you filed or paid. This page adds up the late filing penalties, the 5% late payment penalties and HMRC's daily interest, to the penny, on the exact dates HMRC uses for 2025/26.</p>
+    <p class="hero__note">An example is filled in (£2,000 owed, filed 15 February 2027 and paid 10 March 2027). Replace it with your own numbers. Nothing leaves this page.</p>
+  </div>
+  <dl class="hero__facts" aria-label="Key facts about Self Assessment late penalties for 2025/26">
+    <div><dt>Online return and payment</dt><dd>11:59pm Sun 31 Jan 2027</dd></div>
+    <div><dt>Late filing penalty</dt><dd>£100, then £10 a day (max £900)</dd></div>
+    <div><dt>Late payment 5%</dt><dd>3 Mar, 3 Aug 2027, 3 Feb 2028</dd></div>
+    <div><dt>Late payment interest</dt><dd>8.00% a year from 24 Nov 2026</dd></div>
+    <div><dt>Figures checked on GOV.UK</dt><dd>28 Dec 2026</dd></div>
+  </dl>
+</section>
+
+<!-- ============ 01 CALCULATOR ============ -->
+<section class="block" id="check" aria-labelledby="check-title">
+  <div class="block__head">
+    <p class="block__eyebrow">01 · The calculator</p>
+    <h2 class="block__title" id="check-title">Late filing penalty, late payment penalty and interest, added up</h2>
+    <p class="block__note">For a 2025/26 Self Assessment return sent online, with tax due on Sunday 31 January 2027. Paper returns, earlier tax years and payments on account are not covered.</p>
+  </div>
+
+  <div class="calc">
+    <form class="form" id="penalty-form" novalidate>
+      <div class="form__row">
+        <label for="f-tax">Tax you still owe for 2025/26 (£)</label>
+        <input type="number" id="f-tax" name="tax" value="2000" min="0" step="any" inputmode="decimal" autocomplete="off" aria-describedby="h-tax">
+        <p class="form__hint" id="h-tax">The 2025/26 tax bill that was due on 31 January 2027 and is still unpaid. Enter 0 if you had no tax to pay.</p>
+      </div>
+      <div class="form__dates">
+        <div class="form__row">
+          <label for="f-filed">Date you sent your online return</label>
+          <input type="date" id="f-filed" name="filed" value="2027-02-15" aria-describedby="h-filed">
+          <p class="form__hint" id="h-filed">The day you submitted the return online. If it is not sent yet, use the date you expect to send it.</p>
+        </div>
+        <div class="form__row">
+          <label for="f-paid">Date you paid your tax bill</label>
+          <input type="date" id="f-paid" name="paid" value="2027-03-10" aria-describedby="h-paid">
+          <p class="form__hint" id="h-paid">The day HMRC gets your payment. If it is still unpaid, use the date you expect to pay.</p>
+        </div>
+      </div>
+      <div class="form__row form__rule">
+        <label for="f-rate">Late payment interest rate (% a year)</label>
+        <input type="number" id="f-rate" name="rate" value="8" min="0" max="30" step="0.01" inputmode="decimal" autocomplete="off" aria-describedby="h-rate">
+        <p class="form__hint" id="h-rate">HMRC's rate is 8.00% a year from 24 November 2026 (Bank of England base rate + 4%). Change it only if GOV.UK shows a new rate.</p>
+      </div>
+      <p class="form__foot">Dates, rules and the interest rate checked on GOV.UK on 28 December 2026. Not tax advice — confirm on GOV.UK before you pay. If you filed on paper, or the bill is for another tax year, the dates are different.</p>
+      <noscript><p class="form__foot"><strong>This calculator needs JavaScript to work.</strong> The dates and rules further down the page work without it.</p></noscript>
+    </form>
+
+    <div class="result" id="result" data-verdict="both">
+      <p class="result__kicker">Your estimate · 2025/26</p>
+      <div aria-live="polite">
+        <p class="verdict-flag" id="r-flag">Filed late · paid late</p>
+        <p class="result__big" id="r-total">£216.22</p>
+        <p class="result__sub" id="r-sub">On a £2,000.00 tax bill, filed on 15 February 2027 and paid on 10 March 2027: £100.00 in late filing penalties, £100.00 in 5% late payment penalties and £16.22 in interest at 8.00% a year for 37 days.</p>
+
+        <dl class="lines">
+          <div class="line line--group"><dt>Late filing penalties</dt><dd id="r-filing-total">£100.00</dd></div>
+          <div class="line line--sub"><dt>Initial £100 penalty, from 1 February 2027</dt><dd id="r-f100">£100.00</dd></div>
+          <div class="line line--sub"><dt id="r-daily-label">Daily penalties: 0 days × £10</dt><dd id="r-daily">£0.00</dd></div>
+          <div class="line line--sub"><dt>6-month filing penalty, 1 August 2027: 5% or £300</dt><dd id="r-f6">£0.00</dd></div>
+          <div class="line line--sub"><dt>12-month filing penalty, 1 February 2028: 5% or £300</dt><dd id="r-f12">£0.00</dd></div>
+          <div class="line line--group"><dt>Late payment penalties</dt><dd id="r-pay-total">£100.00</dd></div>
+          <div class="line line--sub"><dt>30-day 5% penalty, 3 March 2027</dt><dd id="r-p30">£100.00</dd></div>
+          <div class="line line--sub"><dt>6-month 5% penalty, 3 August 2027</dt><dd id="r-p6">£0.00</dd></div>
+          <div class="line line--sub"><dt>12-month 5% penalty, 3 February 2028</dt><dd id="r-p12">£0.00</dd></div>
+          <div class="line line--group"><dt>Late payment interest</dt><dd id="r-interest-total">£16.22</dd></div>
+          <div class="line line--sub"><dt id="r-int-label">37 days at 8.00% a year, 1 February 2027 to 9 March 2027</dt><dd id="r-int">£16.22</dd></div>
+          <div class="line line--total"><dt>Estimated total</dt><dd id="r-total-line">£216.22</dd></div>
+        </dl>
+      </div>
+
+      <p class="below-note" id="r-note">Both charges apply: your return was sent after 31 January 2027 and your tax was paid after the same deadline. HMRC adds the late filing and late payment penalties together, then charges interest on the unpaid tax.</p>
+
+      <div class="compare" id="r-compare">
+        <h3>The charge at each 2025/26 penalty date</h3>
+        <p class="compare__headline" id="r-compare-headline">On your figures, 2 of the 7 dates are included in your estimate (shaded green).</p>
+        <table class="tbl tbl--when">
+          <caption class="sr-only">Each 2025/26 penalty date, what HMRC adds and whether it applies on your dates</caption>
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">What HMRC adds</th><th scope="col" class="num">On your figures</th></tr>
+          </thead>
+          <tbody>
+            <tr id="row-1" class="is-on"><td>Mon 1 Feb 2027</td><td data-label="Charge">£100 late filing penalty</td><td class="num" data-label="On your figures" id="w-1">£100.00</td></tr>
+            <tr id="row-2" class="is-on"><td>Wed 3 Mar 2027</td><td data-label="Charge">5% late payment penalty</td><td class="num" data-label="On your figures" id="w-2">£100.00</td></tr>
+            <tr id="row-3"><td>Sat 1 May 2027</td><td data-label="Charge">Daily £10 penalties start, up to £900</td><td class="num" data-label="On your figures" id="w-3">Not reached</td></tr>
+            <tr id="row-4"><td>Sun 1 Aug 2027</td><td data-label="Charge">6-month filing penalty: 5% or £300</td><td class="num" data-label="On your figures" id="w-4">Not reached</td></tr>
+            <tr id="row-5"><td>Tue 3 Aug 2027</td><td data-label="Charge">6-month late payment penalty: 5%</td><td class="num" data-label="On your figures" id="w-5">Not reached</td></tr>
+            <tr id="row-6"><td>Tue 1 Feb 2028</td><td data-label="Charge">12-month filing penalty: 5% or £300</td><td class="num" data-label="On your figures" id="w-6">Not reached</td></tr>
+            <tr id="row-7"><td>Thu 3 Feb 2028</td><td data-label="Charge">12-month late payment penalty: 5%</td><td class="num" data-label="On your figures" id="w-7">Not reached</td></tr>
+          </tbody>
+        </table>
+        <p class="compare__note" id="r-compare-note">Each 5% is charged on the tax still unpaid on that date. This estimate assumes the whole £2,000.00 stays unpaid until you pay, and that the 8.00% interest rate stays the same. The daily penalty is charged up to and including the day HMRC gets your return.</p>
+      </div>
+
+      <div class="notebox">
+        <h3>What to do next</h3>
+        <p id="r-next">File and pay as soon as you can. On a £2,000.00 bill, every day the tax stays unpaid adds £0.44 in interest at 8.00% a year. If you cannot pay in full, ask HMRC for a payment plan (Time to Pay) before the next penalty date: an arrangement agreed on or before a late payment penalty date avoids the late payment penalties that would arise while you keep to it.</p>
+      </div>
+
+      <div class="result-cta" aria-label="Keep the records">
+        <div class="result-cta__item">
+          <p class="result-cta__kicker">Paid workbook · $6.99 · 30-day refund</p>
+          <h3 class="result-cta__name">UK Self-Employed Tax Tracker</h3>
+          <p class="result-cta__text">Google Sheets &amp; Excel workbook for sole traders: an Income Log, an Expense Log and a Mileage Log at 55p for the first 10,000 business miles in 2026/27 (25p after), plus a Dashboard and a Tax Year Summary. Seven tabs and a 55-page quick-start guide.</p>
+          <a class="tlink" href="https://yosephine88.gumroad.com/l/uk-self-employed-tax-tracker?utm_source=github_pages&amp;utm_medium=calculator&amp;utm_campaign=late_penalty_q98&amp;utm_content=result_tracker08" rel="noopener">See the tracker on Gumroad</a>
+        </div>
+        <div class="result-cta__item">
+          <p class="result-cta__kicker">Free · 1-page PDF</p>
+          <h3 class="result-cta__name">UK Self Assessment Checklist 2025/26</h3>
+          <p class="result-cta__text">The deadlines, the papers to have ready and the costs people forget to claim, on one A4 page. Free on Gumroad: enter 0 at checkout.</p>
+          <a class="tlink" href="https://yosephine88.gumroad.com/l/uk-self-assessment-checklist?utm_source=github_pages&amp;utm_medium=calculator&amp;utm_campaign=late_penalty_q98&amp;utm_content=free_checklist" rel="noopener">Get the free 1-page checklist</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <details class="form__foot" style="margin-top:26px">
+    <summary style="cursor:pointer;color:var(--accent);font-size:13px">How the estimate is worked out</summary>
+    <div style="margin-top:10px;max-width:78ch">
+      <p style="margin:0 0 8px;font-size:13px;line-height:1.55;color:var(--text)">Late filing penalties depend on the date HMRC gets your online return. The first £100 is due from 1 February 2027. Daily penalties of £10 a day start on 1 May 2027 and run for 90 days (to 29 July 2027), so the most is £900. If you file during those 90 days, the daily penalty is charged from 1 May 2027 up to and including the day your return is received. A further penalty of 5% of the tax due or £300, whichever is greater, is added on 1 August 2027, and the same again on 1 February 2028.</p>
+      <p style="margin:0 0 8px;font-size:13px;line-height:1.55;color:var(--text)">Late payment penalties depend on the date HMRC gets your payment. For a 2025/26 bill due on 31 January 2027, 5% of the tax still unpaid is charged if it is still unpaid after 2 March 2027 (penalty date 3 March 2027), after 2 August 2027 (penalty date 3 August 2027) and after 2 February 2028 (penalty date 3 February 2028). The calculator assumes the whole amount stays unpaid until the payment date you enter.</p>
+      <p style="margin:0 0 8px;font-size:13px;line-height:1.55;color:var(--text)">Late payment interest runs from 1 February 2027 until the day before you pay, at HMRC's late payment interest rate. The rate is 8.00% a year from 24 November 2026, set at the Bank of England base rate plus 4%. It is simple interest worked out daily: unpaid tax × rate ÷ 365 × days. Paying on 1 February 2027 adds nothing; paying on 10 March 2027 adds 37 days.</p>
+      <p style="margin:0;font-size:13px;line-height:1.55;color:var(--text)">Dates and rates from GOV.UK and HMRC's Self Assessment Manual, checked on 28 December 2026. HMRC's own penalty estimator rounds its total down to the nearest pound; this page shows the pence. This is an estimate, not tax advice.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ============ 02 DATES ============ -->
+<section class="block" id="dates" aria-labelledby="dates-title">
+  <div class="block__head">
+    <p class="block__eyebrow">02 · The dates</p>
+    <h2 class="block__title" id="dates-title">Every 2025/26 late charge, in date order</h2>
+    <p class="block__note">For an online 2025/26 return and a bill due on Sunday 31 January 2027. HMRC applies the weekend rule to the payment deadline, not to these penalty dates.</p>
+  </div>
+
+  <table class="tbl tbl--when tbl--calendar">
+    <caption class="sr-only">Self Assessment late filing and late payment penalties for 2025/26, in date order</caption>
+    <thead>
+      <tr><th scope="col">Date</th><th scope="col">Penalty</th><th scope="col">How it is worked out</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Mon 1 Feb 2027</td><td data-label="Penalty">£100 late filing penalty</td><td data-label="Rule">Fixed, once the online deadline is missed</td></tr>
+      <tr><td>Wed 3 Mar 2027</td><td data-label="Penalty">5% late payment penalty</td><td data-label="Rule">5% of the tax still unpaid after 2 March 2027</td></tr>
+      <tr><td>Sat 1 May 2027</td><td data-label="Penalty">Daily penalties start</td><td data-label="Rule">£10 a day, up to 90 days, to a maximum of £900</td></tr>
+      <tr><td>Sun 1 Aug 2027</td><td data-label="Penalty">6-month filing penalty</td><td data-label="Rule">5% of the tax due or £300, whichever is greater</td></tr>
+      <tr><td>Tue 3 Aug 2027</td><td data-label="Penalty">6-month late payment penalty</td><td data-label="Rule">5% of the tax still unpaid after 2 August 2027</td></tr>
+      <tr><td>Tue 1 Feb 2028</td><td data-label="Penalty">12-month filing penalty</td><td data-label="Rule">5% of the tax due or £300, whichever is greater</td></tr>
+      <tr><td>Thu 3 Feb 2028</td><td data-label="Penalty">12-month late payment penalty</td><td data-label="Rule">5% of the tax still unpaid after 2 February 2028</td></tr>
+    </tbody>
+  </table>
+
+  <div class="notebox">
+    <h3>The weekend rule for payments</h3>
+    <p>Sunday 31 January 2027 is the deadline for both the online return and the payment. When a payment deadline falls on a weekend or bank holiday, GOV.UK says the money must reach HMRC on the last working day before it, unless you pay by Faster Payments or by debit or credit card.</p>
+    <p><strong>Faster Payments, or debit or credit card:</strong> pay by Sunday 31 January 2027. <strong>Bacs or an existing Direct Debit (3 working days):</strong> reach HMRC by Friday 29 January 2027, so send Bacs by Tuesday 26 January 2027. A new Direct Debit takes 5 working days.</p>
+  </div>
+
+  <div class="notebox">
+    <h3>What happens if you file late but owe no tax</h3>
+    <p>The £100 and the £10 a day penalties still apply: they do not depend on the size of the bill. The 6 and 12 month filing penalties are 5% of the tax due or £300, whichever is greater, so with no tax to pay they are £300 each. There is no late payment penalty and no interest when there is no tax to pay.</p>
+  </div>
+</section>
+
+<!-- ============ 03 HOW IT WORKS ============ -->
+<section class="block" id="how" aria-labelledby="how-title">
+  <div class="block__head">
+    <p class="block__eyebrow">03 · How it works</p>
+    <h2 class="block__title" id="how-title">Three separate charges, and how HMRC adds them up</h2>
+    <p class="block__note">Late filing penalties, late payment penalties and daily interest are separate. HMRC charges each one on its own date, and you can have all three on the same bill.</p>
+  </div>
+
+  <div class="guide">
+    <div>
+      <h3>Late filing penalties</h3>
+      <p>If HMRC has not received your online 2025/26 return by 11:59pm on Sunday 31 January 2027, the first penalty is a fixed £100. HMRC calls the day after the deadline the penalty date: Monday 1 February 2027.</p>
+      <p>If the return is still missing three months later, daily penalties of £10 a day start on Saturday 1 May 2027. They run for 90 days, to Thursday 29 July 2027, so the most you can be charged is £900. If you file during those 90 days, the daily penalty is charged up to and including the day HMRC gets your return.</p>
+      <p>On Sunday 1 August 2027, six months after the penalty date, a further penalty is due: 5% of the tax due shown on your return, or £300, whichever is greater. On Tuesday 1 February 2028, twelve months after the penalty date, the same charge applies again. Both have a £300 minimum, so they apply even if your return shows no tax to pay.</p>
+
+      <h3>Late payment penalties</h3>
+      <p>If the tax is still unpaid 30 days after the deadline, HMRC adds 5% of the tax still unpaid, then another 5% six months later and another 5% twelve months later. For a 2025/26 bill due on 31 January 2027 the three penalty dates are Wednesday 3 March 2027, Tuesday 3 August 2027 and Thursday 3 February 2028.</p>
+      <p>The dates follow HMRC's counting rule. The first penalty date is 30 days after the due date: Tuesday 2 March 2027, because 2027 is not a leap year. The penalty applies from the day after, Wednesday 3 March 2027, so tax still unpaid after 2 March 2027 is caught. The second and third penalty dates are 5 months and 11 months after the first. GOV.UK's own penalty estimator applies the same dates: a bill paid on 2 March 2027 has no 5% penalty, and one paid on 3 March 2027 has it.</p>
+      <p>Each 5% is charged on the tax still unpaid on that date, so paying part of the bill earlier reduces the next penalty. Late filing penalties and late payment penalties are added together and charged separately.</p>
+
+      <h3>Late payment interest</h3>
+      <p>Interest is charged on the unpaid tax from Monday 1 February 2027 until the day before you pay, at HMRC's late payment interest rate. The rate is 8.00% a year from 24 November 2026, set at the Bank of England base rate plus 4% since 6 April 2025.</p>
+      <p>HMRC works it out as simple interest, daily: unpaid tax × rate ÷ 365 × days. Paying on 1 February 2027 adds no interest; paying on 10 March 2027 adds 37 days. This calculator assumes the rate stays at 8.00% until you pay. HMRC's rate changes when the Bank of England base rate changes, so check the current rate on GOV.UK.</p>
+      <p class="guide__link"><a class="tlink" href="https://www.gov.uk/self-assessment-tax-returns/penalties" rel="noopener">Read the GOV.UK guidance on Self Assessment penalties</a></p>
+    </div>
+    <dl class="gfacts" aria-label="Self Assessment 2025/26 late penalty key facts">
+      <div><dt>Online return and payment</dt><dd>11:59pm Sunday 31 January 2027</dd></div>
+      <div><dt>£100 filing penalty</dt><dd>From Monday 1 February 2027</dd></div>
+      <div><dt>Daily penalties</dt><dd>From Saturday 1 May 2027: £10 a day, max 90 days (£900)</dd></div>
+      <div><dt>6-month filing penalty</dt><dd>Sunday 1 August 2027: 5% of tax due or £300, greater</dd></div>
+      <div><dt>12-month filing penalty</dt><dd>Tuesday 1 February 2028: 5% of tax due or £300, greater</dd></div>
+      <div><dt>30-day late payment 5%</dt><dd>Wednesday 3 March 2027: tax unpaid after 2 March 2027</dd></div>
+      <div><dt>6-month late payment 5%</dt><dd>Tuesday 3 August 2027: tax unpaid after 2 August 2027</dd></div>
+      <div><dt>12-month late payment 5%</dt><dd>Thursday 3 February 2028: tax unpaid after 2 February 2028</dd></div>
+      <div><dt>Late payment interest</dt><dd>8.00% a year from 24 November 2026</dd></div>
+      <div><dt>How the rate is set</dt><dd>Bank of England base rate + 4% (since 6 April 2025)</dd></div>
+      <div><dt>Covers</dt><dd>Online 2025/26 returns, tax due on 31 January 2027</dd></div>
+      <div><dt>Checked on GOV.UK</dt><dd>28 December 2026</dd></div>
+    </dl>
+  </div>
+
+  <div class="notebox">
+    <h3>Worked example</h3>
+    <p>£2,000.00 still owed, return sent on 15 February 2027 and the bill paid on 10 March 2027. The return is late, so £100.00 is due. The bill is paid after 2 March 2027, so a 5% late payment penalty of £100.00 is due. Interest runs from 1 February to 9 March 2027: £2,000.00 × 8.00% ÷ 365 × 37 days = £16.22. Total: £216.22.</p>
+    <p>If the same £2,000.00 was still unpaid on 3 August 2027, a second 5% (£100.00) would be added. On 3 February 2028, a third 5% (£100.00) would be added.</p>
+  </div>
+
+  <div class="notebox">
+    <h3>What this calculator does not include</h3>
+    <p>Interest on an unpaid penalty, which runs from 30 days after the penalty notice is issued. Paper returns, penalties for late registration or failure to notify, earlier tax years, payments on account and any separate tax or National Insurance position are also outside this estimate. HMRC's own estimator rounds its total down to the nearest pound; this page shows the pence.</p>
+  </div>
+</section>
+
+<!-- ============ 04 FAQ ============ -->
+<section class="block" id="faq" aria-labelledby="faq-title">
+  <div class="block__head">
+    <p class="block__eyebrow">04 · Questions</p>
+    <h2 class="block__title" id="faq-title">Self Assessment late penalty questions, answered from GOV.UK</h2>
+    <p class="block__note">The same questions are marked up as FAQ structured data for search engines. Not tax advice: confirm on GOV.UK.</p>
+  </div>
+
+  <div class="faq">
+    <div class="faq__item">
+      <h3>How much is the late filing penalty for Self Assessment 2025/26?</h3>
+      <p>If your online return has not reached HMRC by 11:59pm on Sunday 31 January 2027, the first penalty is £100. If the return is still missing three months later, daily penalties of £10 a day start on 1 May 2027, up to a maximum of £900 (90 days). On 1 August 2027 a further penalty of 5% of the tax due or £300, whichever is greater, is added, and the same again on 1 February 2028. The 6 and 12 month penalties have a £300 minimum, so they apply even if you have no tax to pay.</p>
+    </div>
+    <div class="faq__item">
+      <h3>When does HMRC charge the 5% late payment penalty?</h3>
+      <p>HMRC adds 5% of the tax still unpaid 30 days after the deadline, then another 5% six months later and another 5% twelve months later. For a 2025/26 bill due on 31 January 2027, the three penalty dates are 3 March 2027, 3 August 2027 and 3 February 2028: tax still unpaid after 2 March, 2 August and 2 February is caught. Each 5% is charged only on the tax still unpaid on that date, so paying part of the bill earlier reduces the next penalty.</p>
+    </div>
+    <div class="faq__item">
+      <h3>What is HMRC's late payment interest rate?</h3>
+      <p>HMRC's late payment interest rate is 8.00% a year from 24 November 2026. It is set at the Bank of England base rate plus 4% and changes when the base rate changes. Interest is simple interest worked out daily on the unpaid tax, from 1 February 2027 until the day before you pay: unpaid tax × rate ÷ 365 × days. This calculator uses 8.00% unless you type a different rate.</p>
+    </div>
+    <div class="faq__item">
+      <h3>31 January 2027 is a Sunday. Do I get extra time to pay?</h3>
+      <p>No. GOV.UK says the return and payment must reach HMRC by 11:59pm on Sunday 31 January 2027. When a payment deadline falls on a weekend or bank holiday, a payment other than Faster Payments or debit or credit card must reach HMRC on the last working day before. For 2025/26, Bacs or an existing Direct Debit should reach HMRC by Friday 29 January 2027, so send Bacs by Tuesday 26 January 2027. A new Direct Debit takes 5 working days.</p>
+    </div>
+    <div class="faq__item">
+      <h3>What if I cannot pay the full bill?</h3>
+      <p>Contact HMRC before the penalty date to ask for a payment plan, also called Time to Pay. HMRC checks what you can afford and you pay in monthly instalments. HMRC's Self Assessment Manual says a Time to Pay arrangement agreed on or before a late payment penalty date avoids the late payment penalties that would normally arise between the start and end of the arrangement, as long as you keep to it. Interest on the unpaid tax still runs.</p>
+    </div>
+    <div class="faq__item">
+      <h3>Can I appeal a late filing or late payment penalty?</h3>
+      <p>Yes. If you have a reasonable excuse, you can appeal against a penalty for filing or paying late. GOV.UK gives examples such as a close relative dying shortly before the deadline, an unexpected stay in hospital, a serious illness or a failure of your computer or software while preparing the online return. You usually have 30 days from the date the penalty was issued to contact HMRC or appeal, online or by post on form SA370.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 05 WORKBOOK BAND ============ -->
+<section class="band" id="workbook" aria-labelledby="workbook-title">
+  <div class="wrap">
+    <div>
+      <p class="band__eyebrow">05 · The workbook</p>
+      <h2 id="workbook-title">Keep the 2026/27 records now, so next January is quieter</h2>
+      <p>The UK Self-Employed Tax Tracker is a Google Sheets and Excel workbook for sole traders: an Income Log, an Expense Log and a Mileage Log at 55p for the first 10,000 business miles in 2026/27 (25p after), with a Dashboard and a Tax Year Summary that add up by themselves.</p>
+      <p>Seven tabs, 55-page quick-start guide, and a 2026/27 mileage rate update. Made by Onilab, the same desk as this page.</p>
+      <p class="band__links">
+        <a class="tlink" href="https://yosephine88.gumroad.com/l/uk-self-employed-tax-tracker?utm_source=github_pages&amp;utm_medium=calculator&amp;utm_campaign=late_penalty_q98&amp;utm_content=workbook_band" rel="noopener">Get it on Gumroad</a>
+        <a class="tlink" href="https://whop.com/onilab/uk-self-employed-tax-tracker/?utm_source=github_pages&amp;utm_medium=calculator&amp;utm_campaign=late_penalty_q98&amp;utm_content=workbook_band" rel="noopener">Get it on Whop</a>
+      </p>
+    </div>
+    <div class="band__side">
+      <h3>Price</h3>
+      <p class="band__price">$6.99 · 30-day refund</p>
+      <p>Google Sheets and Excel workbook, plus the PDF quick-start guide. Instant download.</p>
+      <h3 style="margin-top:18px">Side hustle income?</h3>
+      <p>If the income comes from a side hustle, the <a href="https://yosephine88.gumroad.com/l/side-hustle-money-tracker?utm_source=github_pages&amp;utm_medium=calculator&amp;utm_campaign=late_penalty_q98&amp;utm_content=side_hustle_tracker" rel="noopener">Side Hustle Income &amp; Expense Tracker</a> ($5.99, 30-day refund) logs 500 income rows, 500 expense rows and 100 subscriptions with a 12-month summary.</p>
+      <h3 style="margin-top:18px">In a bundle</h3>
+      <p><a href="https://yosephine88.gumroad.com/l/side-hustle-reset-uk-tax-bundle?utm_source=github_pages&amp;utm_medium=calculator&amp;utm_campaign=late_penalty_q98&amp;utm_content=bundle_b4" rel="noopener">Side Hustle, Reset &amp; UK Tax Money Bundle</a> ($18.99): the tax tracker, the Side Hustle Income &amp; Expense Tracker and the January Money Reset Pack.</p>
+      <h3 style="margin-top:18px">Other Onilab tools</h3>
+      <p><a href="../uk-tax/">UK sole trader tax calculator</a>: Income Tax, Class 4 National Insurance and Making Tax Digital dates. <a href="../trading-allowance/">£1,000 trading allowance check</a>: do you need a return for your side hustle?</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <p><strong>Not tax advice — confirm on GOV.UK.</strong> This page is general information based on GOV.UK pages and HMRC's Self Assessment Manual checked on 28 December 2026. Rules, rates and deadlines can change. Check GOV.UK or ask an accountant before you pay.</p>
+        <p>This calculator covers a 2025/26 Self Assessment return sent online with tax due on 31 January 2027. It does not cover paper returns, earlier tax years, penalties for late registration or failure to notify, payments on account, interest on unpaid penalties, or your wider tax position. It assumes the whole tax bill stayed unpaid until the payment date and that HMRC's 8.00% interest rate stays the same.</p>
+        <p>Onilab · Free Self Assessment late penalty calculator. <a href="../">All Onilab tools</a>. This page is a single HTML file and makes no network requests.</p>
+      </div>
+      <div>
+        <h3>Sources on GOV.UK</h3>
+        <ul>
+          <li><a href="https://www.gov.uk/self-assessment-tax-returns/penalties" rel="noopener">Self Assessment: Penalties</a></li>
+          <li><a href="https://www.gov.uk/self-assessment-tax-returns/deadlines" rel="noopener">Self Assessment: Deadlines</a></li>
+          <li><a href="https://www.gov.uk/estimate-self-assessment-penalties" rel="noopener">Estimate your penalty for late Self Assessment tax returns and payments</a></li>
+          <li><a href="https://www.gov.uk/government/publications/rates-and-allowances-hmrc-interest-rates-for-late-and-early-payments/rates-and-allowances-hmrc-interest-rates" rel="noopener">HMRC interest rates for late and early payments</a></li>
+          <li><a href="https://www.gov.uk/pay-self-assessment-tax-bill" rel="noopener">Pay your Self Assessment tax bill</a></li>
+          <li><a href="https://www.gov.uk/difficulties-paying-hmrc/pay-in-instalments" rel="noopener">If you cannot pay your tax bill on time: setting up a payment plan</a></li>
+          <li><a href="https://www.gov.uk/hmrc-internal-manuals/self-assessment-manual/sam61390" rel="noopener">SAM61390: late payment penalty trigger date</a></li>
+          <li><a href="https://www.gov.uk/hmrc-internal-manuals/self-assessment-legal-framework/salf308a" rel="noopener">SALF308A: late payment penalties on unpaid Income Tax and Capital Gains Tax</a></li>
+          <li><a href="https://www.gov.uk/hmrc-internal-manuals/self-assessment-legal-framework/salf208a" rel="noopener">SALF208A: penalties for failure to file a Tax Return on time</a></li>
+          <li><a href="https://www.gov.uk/tax-appeals/reasonable-excuses" rel="noopener">Disagree with a tax decision or penalty: reasonable excuses</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script id="onilab-late-penalty-core">
+(function (root) {
+  'use strict';
+
+  var DUE_DATE = '2027-01-31';
+  var INTEREST_START = '2027-02-01';
+  var DAILY_START = '2027-05-01';
+  var FILING_SIX = '2027-08-01';
+  var FILING_TWELVE = '2028-02-01';
+  var PAY_THIRTY = '2027-03-03';
+  var PAY_SIX = '2027-08-03';
+  var PAY_TWELVE = '2028-02-03';
+
+  var INITIAL_PENALTY = 100;
+  var DAILY_PENALTY = 10;
+  var DAILY_MAX_DAYS = 90;
+  var TAX_GEARED_MIN = 300;
+  var LATE_PAYMENT_RATE = 0.05;
+  var DEFAULT_INTEREST_RATE = 8.00;
+  var DAY_MS = 86400000;
+
+  var GBP2 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  function round2(n) {
+    return Math.round((n + Number.EPSILON) * 100) / 100;
+  }
+
+  function dayNumber(iso) {
+    if (typeof iso !== 'string') { return null; }
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+    if (!m) { return null; }
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    var t = Date.UTC(y, mo - 1, d);
+    var dt = new Date(t);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) { return null; }
+    return Math.round(t / DAY_MS);
+  }
+
+  function isoFromDayNumber(n) {
+    var dt = new Date(n * DAY_MS);
+    var y = dt.getUTCFullYear();
+    var mo = dt.getUTCMonth() + 1;
+    var d = dt.getUTCDate();
+    return y + '-' + (mo < 10 ? '0' + mo : mo) + '-' + (d < 10 ? '0' + d : d);
+  }
+
+  function formatDate(iso) {
+    var n = dayNumber(iso);
+    if (n === null) { return ''; }
+    var dt = new Date(n * DAY_MS);
+    return dt.getUTCDate() + ' ' + MONTHS[dt.getUTCMonth()] + ' ' + dt.getUTCFullYear();
+  }
+
+  function parseMoney(value) {
+    if (typeof value === 'number') {
+      if (!isFinite(value) || value < 0) { return 0; }
+      return round2(value);
+    }
+    if (value === null || value === undefined) { return 0; }
+    var s = String(value).replace(/,/g, '').replace(/£/g, '').trim();
+    if (s === '') { return 0; }
+    var n = Number(s);
+    if (!isFinite(n) || n < 0) { return 0; }
+    return round2(n);
+  }
+
+  function parseRate(value) {
+    if (value === null || value === undefined) { return DEFAULT_INTEREST_RATE; }
+    var s = String(value).replace(/,/g, '').replace(/%/g, '').trim();
+    if (s === '') { return DEFAULT_INTEREST_RATE; }
+    var n = Number(s);
+    if (!isFinite(n)) { return DEFAULT_INTEREST_RATE; }
+    if (n < 0) { return 0; }
+    return round2(n);
+  }
+
+  function formatGBP(n) {
+    return GBP2.format(isFinite(n) ? n : 0);
+  }
+
+  function formatPct(n) {
+    return (isFinite(n) ? n : 0).toFixed(2) + '%';
+  }
+
+  function compute(taxIn, filedIso, paidIso, rateIn) {
+    var tax = parseMoney(taxIn);
+    var rate = parseRate(rateIn);
+    var due = dayNumber(DUE_DATE);
+    var start = dayNumber(INTEREST_START);
+    var dailyStart = dayNumber(DAILY_START);
+    var filingSixDay = dayNumber(FILING_SIX);
+    var filingTwelveDay = dayNumber(FILING_TWELVE);
+    var payThirtyDay = dayNumber(PAY_THIRTY);
+    var paySixDay = dayNumber(PAY_SIX);
+    var payTwelveDay = dayNumber(PAY_TWELVE);
+
+    var filed = dayNumber(filedIso);
+    var paid = dayNumber(paidIso);
+
+    var res = {
+      valid: false,
+      tax: tax,
+      rate: rate,
+      filedIso: filedIso,
+      paidIso: paidIso,
+      filedDay: filed,
+      paidDay: paid,
+      dueDay: due,
+      filedLate: false,
+      paidLate: false,
+      status: 'invalid',
+      filing: { initial: 0, dailyDays: 0, daily: 0, six: 0, twelve: 0, total: 0 },
+      payment: { p30: 0, p6: 0, p12: 0, total: 0 },
+      interest: { days: 0, amount: 0, daily: 0, startIso: INTEREST_START, endIso: '' },
+      total: 0,
+      applied: { row1: false, row2: false, row3: false, row4: false, row5: false, row6: false, row7: false },
+      appliedCount: 0
+    };
+
+    res.interest.daily = round2(tax * (rate / 100) / 365);
+
+    if (filed === null || paid === null) { return res; }
+
+    var filedLate = filed > due;
+    var paidLate = paid > due;
+    res.valid = true;
+    res.filedLate = filedLate;
+    res.paidLate = paidLate;
+
+    var initial = filedLate ? INITIAL_PENALTY : 0;
+
+    var dailyDays = 0;
+    if (filed >= dailyStart) {
+      dailyDays = Math.min(DAILY_MAX_DAYS, filed - dailyStart + 1);
+    }
+    var daily = dailyDays * DAILY_PENALTY;
+
+    var geared = round2(tax * LATE_PAYMENT_RATE);
+    var taxGeared = Math.max(TAX_GEARED_MIN, geared);
+
+    var six = filed >= filingSixDay ? taxGeared : 0;
+    var twelve = filed >= filingTwelveDay ? taxGeared : 0;
+    var filingTotal = round2(initial + daily + six + twelve);
+
+    var p30 = paid >= payThirtyDay ? geared : 0;
+    var p6 = paid >= paySixDay ? geared : 0;
+    var p12 = paid >= payTwelveDay ? geared : 0;
+    var paymentTotal = round2(p30 + p6 + p12);
+
+    var days = paid > start ? paid - start : 0;
+    var interest = round2(tax * (rate / 100) / 365 * days);
+    var total = round2(filingTotal + paymentTotal + interest);
+
+    res.filing = { initial: initial, dailyDays: dailyDays, daily: daily, six: six, twelve: twelve, total: filingTotal };
+    res.payment = { p30: p30, p6: p6, p12: p12, total: paymentTotal };
+    res.interest = {
+      days: days,
+      amount: interest,
+      daily: res.interest.daily,
+      startIso: INTEREST_START,
+      endIso: days > 0 ? isoFromDayNumber(paid - 1) : ''
+    };
+    res.total = total;
+
+    res.applied = {
+      row1: filedLate,
+      row2: paid >= payThirtyDay,
+      row3: dailyDays > 0,
+      row4: filed >= filingSixDay,
+      row5: paid >= paySixDay,
+      row6: filed >= filingTwelveDay,
+      row7: paid >= payTwelveDay
+    };
+    res.appliedCount = (res.applied.row1 ? 1 : 0) + (res.applied.row2 ? 1 : 0) + (res.applied.row3 ? 1 : 0) + (res.applied.row4 ? 1 : 0) + (res.applied.row5 ? 1 : 0) + (res.applied.row6 ? 1 : 0) + (res.applied.row7 ? 1 : 0);
+
+    if (!filedLate && !paidLate) {
+      res.status = 'ontime';
+    } else if (filedLate && paidLate) {
+      res.status = 'both';
+    } else if (filedLate) {
+      res.status = 'filed-late';
+    } else {
+      res.status = 'paid-late';
+    }
+    if (res.total === 0 && paidLate && !filedLate) { res.status = 'grace'; }
+
+    return res;
+  }
+
+  root.OnilabLatePenalty = {
+    DUE_DATE: DUE_DATE,
+    INTEREST_START: INTEREST_START,
+    DAILY_START: DAILY_START,
+    FILING_SIX: FILING_SIX,
+    FILING_TWELVE: FILING_TWELVE,
+    PAY_THIRTY: PAY_THIRTY,
+    PAY_SIX: PAY_SIX,
+    PAY_TWELVE: PAY_TWELVE,
+    DEFAULT_INTEREST_RATE: DEFAULT_INTEREST_RATE,
+    dayNumber: dayNumber,
+    formatDate: formatDate,
+    parseMoney: parseMoney,
+    parseRate: parseRate,
+    round2: round2,
+    formatGBP: formatGBP,
+    formatPct: formatPct,
+    compute: compute
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+(function () {
+  'use strict';
+  var api = window.OnilabLatePenalty;
+  if (!api) { return; }
+  var fmt = api.formatGBP;
+  var pct = api.formatPct;
+  var fdate = api.formatDate;
+
+  function byId(id) { return document.getElementById(id); }
+  function setText(id, text) { var el = byId(id); if (el) { el.textContent = text; } }
+  function joinParts(parts) {
+    if (parts.length === 0) { return ''; }
+    if (parts.length === 1) { return parts[0]; }
+    return parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
+  }
+
+  var taxEl = byId('f-tax');
+  var filedEl = byId('f-filed');
+  var paidEl = byId('f-paid');
+  var rateEl = byId('f-rate');
+  var form = byId('penalty-form');
+  var resultEl = byId('result');
+  if (!taxEl || !filedEl || !paidEl || !rateEl || !form || !resultEl) { return; }
+
+  function render() {
+    var res = api.compute(taxEl.value, filedEl.value, paidEl.value, rateEl.value);
+    var rateText = pct(res.rate);
+
+    resultEl.setAttribute('data-verdict', res.status);
+
+    if (!res.valid) {
+      setText('r-flag', 'Enter both dates');
+      setText('r-total', '…');
+      setText('r-sub', 'Enter a valid filing date and payment date to see your estimate. Use the date you sent the return or the date you expect to send it, and the date HMRC got or will get your payment.');
+      setText('r-filing-total', fmt(0));
+      setText('r-f100', fmt(0));
+      setText('r-daily-label', 'Daily penalties: 0 days × £10');
+      setText('r-daily', fmt(0));
+      setText('r-f6', fmt(0));
+      setText('r-f12', fmt(0));
+      setText('r-pay-total', fmt(0));
+      setText('r-p30', fmt(0));
+      setText('r-p6', fmt(0));
+      setText('r-p12', fmt(0));
+      setText('r-interest-total', fmt(0));
+      setText('r-int-label', '0 days at ' + rateText + ' a year');
+      setText('r-int', fmt(0));
+      setText('r-total-line', fmt(0));
+      setText('r-note', 'Enter both dates above to see whether a late filing or late payment charge applies.');
+      setText('r-compare-headline', 'Enter both dates to see which of the 7 dates apply.');
+      setText('r-compare-note', 'Each 5% is charged on the tax still unpaid on that date. This estimate assumes the whole tax bill stays unpaid until you pay, and that the interest rate stays the same.');
+      setText('r-next', 'Enter a valid filing date and a payment date to see what to do next.');
+      for (var i = 1; i <= 7; i++) {
+        var row = byId('row-' + i);
+        if (row) { row.className = ''; }
+        setText('w-' + i, '…');
+      }
+      return;
+    }
+
+    var taxText = fmt(res.tax);
+    var filedText = fdate(res.filedIso);
+    var paidText = fdate(res.paidIso);
+
+    setText('r-total', fmt(res.total));
+    setText('r-total-line', fmt(res.total));
+    setText('r-filing-total', fmt(res.filing.total));
+    setText('r-f100', fmt(res.filing.initial));
+    setText('r-daily-label', 'Daily penalties: ' + res.filing.dailyDays + (res.filing.dailyDays === 1 ? ' day' : ' days') + ' × £10');
+    setText('r-daily', fmt(res.filing.daily));
+    setText('r-f6', fmt(res.filing.six));
+    setText('r-f12', fmt(res.filing.twelve));
+    setText('r-pay-total', fmt(res.payment.total));
+    setText('r-p30', fmt(res.payment.p30));
+    setText('r-p6', fmt(res.payment.p6));
+    setText('r-p12', fmt(res.payment.p12));
+    setText('r-interest-total', fmt(res.interest.amount));
+    setText('r-int', fmt(res.interest.amount));
+    if (res.interest.days > 0) {
+      setText('r-int-label', res.interest.days + ' days at ' + rateText + ' a year, ' + fdate(res.interest.startIso) + ' to ' + fdate(res.interest.endIso));
+    } else {
+      setText('r-int-label', '0 days at ' + rateText + ' a year');
+    }
+
+    // Flag
+    var flag;
+    if (res.tax === 0) {
+      flag = res.filedLate ? 'Filed late · no tax to pay' : 'On time · no tax to pay';
+    } else if (res.status === 'ontime') {
+      flag = 'Filed on time · paid on time';
+    } else if (res.status === 'filed-late') {
+      flag = 'Filed late · paid on time';
+    } else if (res.status === 'paid-late') {
+      flag = 'Filed on time · paid late';
+    } else if (res.status === 'grace') {
+      flag = 'One day late · no charge yet';
+    } else {
+      flag = 'Filed late · paid late';
+    }
+    setText('r-flag', flag);
+
+    // Sub line
+    var sub;
+    if (res.tax === 0) {
+      sub = 'On a £0.00 tax bill, filed on ' + filedText + ' and paid on ' + paidText + ': there is no late payment penalty and no interest. ' + (res.filedLate ? 'The fixed late filing penalties still apply, including the £300 minimum at 6 and 12 months.' : 'Your return was on time, so no penalty applies.');
+    } else if (res.total === 0) {
+      if (res.status === 'grace') {
+        sub = 'On a ' + taxText + ' tax bill, filed on ' + filedText + ' and paid on ' + paidText + ': the payment is one day late, but the first 5% penalty is not charged until 3 March 2027 and interest starts from 1 February 2027, so this estimate is £0.00.';
+      } else {
+        sub = 'On a ' + taxText + ' tax bill, filed on ' + filedText + ' and paid on ' + paidText + ': nothing to pay, because the return reached HMRC by 11:59pm on 31 January 2027 and the bill was paid by the same deadline.';
+      }
+    } else {
+      var parts = [];
+      if (res.filing.total > 0) {
+        parts.push(fmt(res.filing.total) + ' in late filing penalties');
+      }
+      if (res.payment.total > 0) {
+        parts.push(fmt(res.payment.total) + ' in 5% late payment penalties');
+      }
+      if (res.interest.amount > 0) {
+        parts.push(fmt(res.interest.amount) + ' in interest at ' + rateText + ' a year for ' + res.interest.days + (res.interest.days === 1 ? ' day' : ' days'));
+      }
+      if (parts.length === 0) { parts.push('no charge'); }
+      sub = 'On a ' + taxText + ' tax bill, filed on ' + filedText + ' and paid on ' + paidText + ': ' + joinParts(parts) + '.';
+    }
+    setText('r-sub', sub);
+
+    // Note
+    var note;
+    if (res.tax === 0) {
+      note = 'No tax to pay: the 5% late payment penalties and interest are £0.00. The late filing penalties are fixed amounts, and the 6 and 12 month penalties have a £300 minimum, so they still apply with no tax due.';
+    } else if (res.status === 'ontime') {
+      note = 'Nothing to pay: your return was in by 11:59pm on Sunday 31 January 2027 and your bill was paid by the same deadline.';
+    } else if (res.status === 'grace') {
+      note = 'One day late: a payment on 1 February 2027 adds no interest, and the first 5% late payment penalty is not charged until 3 March 2027. Pay now and nothing is added.';
+    } else if (res.status === 'filed-late') {
+      note = 'Your return was sent after the 31 January 2027 deadline, so the late filing penalties apply. Your tax was paid by the deadline, so there is no late payment penalty and no interest.';
+    } else if (res.status === 'paid-late') {
+      note = 'Your return was on time. The late payment penalties and interest apply to tax paid after the 31 January 2027 deadline.';
+    } else {
+      note = 'Both charges apply: your return was sent after 31 January 2027 and your tax was paid after the same deadline. HMRC adds the late filing and late payment penalties together, then charges interest on the unpaid tax.';
+    }
+    setText('r-note', note);
+
+    // Compare table
+    setText('w-1', res.applied.row1 ? fmt(res.filing.initial) : 'Not reached');
+    setText('w-2', res.applied.row2 ? fmt(res.payment.p30) : 'Not reached');
+    setText('w-3', res.applied.row3 ? fmt(res.filing.daily) + ' (' + res.filing.dailyDays + (res.filing.dailyDays === 1 ? ' day' : ' days') + ')' : 'Not reached');
+    setText('w-4', res.applied.row4 ? fmt(res.filing.six) : 'Not reached');
+    setText('w-5', res.applied.row5 ? fmt(res.payment.p6) : 'Not reached');
+    setText('w-6', res.applied.row6 ? fmt(res.filing.twelve) : 'Not reached');
+    setText('w-7', res.applied.row7 ? fmt(res.payment.p12) : 'Not reached');
+    for (var r = 1; r <= 7; r++) {
+      var rowEl = byId('row-' + r);
+      if (rowEl) { rowEl.className = res.applied['row' + r] ? 'is-on' : ''; }
+    }
+
+    if (res.appliedCount === 0) {
+      setText('r-compare-headline', 'On your dates, none of the 7 dates below is reached: no penalty applies.');
+    } else if (res.appliedCount === 7) {
+      setText('r-compare-headline', 'On your figures, all 7 dates are included in your ' + fmt(res.total) + ' estimate (shaded green).');
+    } else {
+      setText('r-compare-headline', 'On your figures, ' + res.appliedCount + ' of the 7 dates are included in your ' + fmt(res.total) + ' estimate (shaded green).');
+    }
+    var compareNote = 'Each 5% is charged on the tax still unpaid on that date. This estimate assumes the whole ' + taxText + ' stays unpaid until you pay, and that the ' + rateText + ' interest rate stays the same. The daily penalty is charged up to and including the day HMRC gets your return.';
+    if (res.status === 'ontime' && res.total === 0) {
+      compareNote = 'Each 5% is charged on the tax still unpaid on that date. Your dates are on time, so none of these charges applies. The daily penalty, if a return is late, is charged up to and including the day HMRC gets it.';
+    }
+    setText('r-compare-note', compareNote);
+
+    // Next
+    var next;
+    if (res.tax === 0 && !res.filedLate) {
+      next = 'Nothing to pay for 2025/26. The online return and payment deadline for the next tax year, 2026/27, is Monday 31 January 2028.';
+    } else {
+      next = 'File and pay as soon as you can. On a ' + taxText + ' bill, every day the tax stays unpaid adds ' + fmt(res.interest.daily) + ' in interest at ' + rateText + ' a year. If you cannot pay in full, ask HMRC for a payment plan (Time to Pay) before the next penalty date: an arrangement agreed on or before a late payment penalty date avoids the late payment penalties that would arise while you keep to it.';
+    }
+    setText('r-next', next);
+  }
+
+  form.addEventListener('input', render);
+  form.addEventListener('change', render);
+
+  window.OnilabLatePenaltyUI = { render: render };
+  render();
+})();
+</script>
+</body>
+</html>
