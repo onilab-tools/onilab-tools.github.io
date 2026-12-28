@@ -1,4 +1,12 @@
+# Onilab Tools · https://onilab-tools.github.io/
+# Public static HTML. No login, no private area. Allow every crawler.
 User-agent: *
 Allow: /
+
+# Explicit allows for clarity (optional: Allow: / already covers them)
+Allow: /uk-tax/
+Allow: /oem-calc/
+Allow: /trading-allowance/
+Allow: /assets/
 
 Sitemap: https://onilab-tools.github.io/sitemap.xml
