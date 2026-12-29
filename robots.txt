@@ -10,6 +10,7 @@ Allow: /trading-allowance/
 Allow: /late-penalty/
 Allow: /payment-on-account/
 Allow: /wedding-budget/
+Allow: /self-employed-tax-calculator/
 Allow: /assets/
 
 Sitemap: https://onilab-tools.github.io/sitemap.xml
