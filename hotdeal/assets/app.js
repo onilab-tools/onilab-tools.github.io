@@ -1,11 +1,12 @@
-/* 오늘핫딜 v5 — 상단 내비·카테고리 칩 페이드 힌트 + 실제 조회수 배지(외부 공개 카운터) + 메인 허브 실시간 검색·카테고리 필터·플랫폼 필터 (바닐라 JS, 의존성 없음) */
+/* 오늘핫딜 v5.1 — 상단 내비·카테고리 칩 페이드 힌트 + 실제 조회수 배지(외부 공개 카운터, 같은 기기 KST 하루 1회 hit) + 메인 허브 실시간 검색·카테고리 필터·플랫폼 필터 (바닐라 JS, 의존성 없음) */
 (function () {
   'use strict';
 
   // ---- v5: 실제 조회수 배지 — 무료 공개 카운터(Abacus)에서 오늘(KST)·누적 값을 직접 불러온다.
   //   · 운영 네임스페이스 onilab-hotdeal / 검수는 onilab-hotdeal-test (HTML data-views-ns로 주입)
   //   · 오늘 키 = pv-YYYY-MM-DD (방문자 시각의 KST 날짜), 누적 키 = pv-total
-  //   · 같은 세션(sessionStorage)에서는 하루 한 번만 +1(hit). 새로고침은 get으로 현재 값만 다시 읽는다.
+  //   · 같은 기기·브라우저(localStorage, 불가 시 sessionStorage 폴백)에서는 KST 하루 한 번만 +1(hit).
+  //     탭을 새로 열거나 브라우저를 껐다 켜도 같은 날에는 다시 세지 않고 get으로 현재 값만 읽는다.
   //   · 실패·차단·오프라인·타임아웃이면 숫자를 지어내지 않고 '—'로 둔다(가짜 숫자 금지).
   (function viewsCounter() {
     var el = document.getElementById('site-views');
@@ -27,11 +28,34 @@
     }
 
     function flagKey(day) { return FLAG_PREFIX + day; }
+    // v5.1: 같은 기기·브라우저에서는 KST 하루 1번만 hit — localStorage 우선(탭 새로 열기·브라우저 재시작에도 유지),
+    //   localStorage를 쓸 수 없는 환경(차단·프라이빗 등)에서는 sessionStorage로 폴백.
+    function storeGet(kind, key) {
+      try {
+        var st = window[kind];
+        return st ? st.getItem(key) : null;
+      } catch (e) { return null; }
+    }
+    function storeSet(kind, key) {
+      try {
+        var st = window[kind];
+        if (!st) return false;
+        st.setItem(key, '1');
+        return st.getItem(key) === '1';
+      } catch (e) { return false; }
+    }
     function alreadyCounted(day) {
-      try { return window.sessionStorage.getItem(flagKey(day)) === '1'; } catch (e) { return false; }
+      var key = flagKey(day);
+      if (storeGet('localStorage', key) === '1') return true;
+      return storeGet('sessionStorage', key) === '1';
     }
     function markCounted(day) {
-      try { window.sessionStorage.setItem(flagKey(day), '1'); } catch (e) { /* 저장 불가 환경이면 다음 로드에서 다시 +1 */ }
+      var key = flagKey(day);
+      if (storeSet('localStorage', key)) {
+        storeSet('sessionStorage', key);
+        return;
+      }
+      storeSet('sessionStorage', key); // localStorage 불가 환경 폴백
     }
 
     function readCounter(url) {
