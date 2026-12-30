@@ -1,5 +1,6 @@
-/* 오늘핫딜 (hotdeal hub v4) — white · blue editorial stylesheet
-   외부 폰트·프레임워크 없음. 시스템 폰트만 사용. 실제 상품 썸네일은 원본 파일 그대로 + object-fit: contain. */
+/* 오늘핫딜 (hotdeal hub v5) — white · blue editorial stylesheet
+   외부 폰트·프레임워크 없음. 시스템 폰트만 사용. 실제 상품 썸네일은 원본 파일 그대로 + object-fit: contain.
+   v5: 미디어 박스 정사각(1:1)·패딩 0·배경 #ffffff(사진 여백 최소화) + 상단 헤더 실제 조회수 배지. */
 
 :root {
   --paper: #ffffff;
@@ -92,8 +93,8 @@ button { font: inherit; }
   border-bottom: 1px solid var(--line);
 }
 .site-head__in {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 18px; height: 56px;
+  display: grid; align-items: center; grid-template-columns: auto 1fr auto;
+  gap: 10px 18px; height: 56px;
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
 .brand__mark {
@@ -108,8 +109,25 @@ button { font: inherit; }
 .brand--light .brand__text strong { color: #fff; }
 .brand--light .brand__sub { color: #8fa5c6; }
 
-.site-nav-wrap { display: flex; align-items: center; min-width: 0; }
+.site-nav-wrap { display: flex; align-items: center; justify-self: end; min-width: 0; }
 .site-nav { display: flex; align-items: center; gap: 2px; }
+
+/* v5: 실제 조회수 미니 배지 (헤더 우측) — 값은 외부 공개 카운터에서 불러온다. 실패 시 — 표시 */
+.views {
+  margin: 0; justify-self: end; display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 11px 5px 9px; border-radius: 999px;
+  background: #fff; border: 1px solid #c6d9ff;
+  box-shadow: 0 10px 20px -16px rgba(27, 84, 224, 0.65);
+  color: var(--blue-deep); font-size: 0.76rem; font-weight: 800; line-height: 1.2;
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.views__icon { display: inline-flex; color: var(--blue); flex: none; }
+.views__k { color: var(--muted); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.01em; }
+.views__n { color: var(--blue); font-weight: 800; font-size: 0.8rem; }
+.views__sep { color: #b7c7e2; font-weight: 700; }
+.views.is-unavailable { border-color: var(--line); box-shadow: none; }
+.views.is-unavailable .views__n { color: #93a4bd; }
+.views.is-unavailable .views__icon { color: #93a4bd; }
 .site-nav a {
   padding: 8px 12px; border-radius: 9px; font-size: 0.9rem; font-weight: 700;
   color: var(--text); text-decoration: none; white-space: nowrap; transition: background 0.15s, color 0.15s;
@@ -310,12 +328,15 @@ button { font: inherit; }
 .deal--coupang:target { outline: 3px solid rgba(217, 72, 15, 0.4); outline-offset: 3px; }
 .deal.is-hidden { display: none; }
 
-/* v4: 카드 상단 미디어 박스 — 실제 상품 썸네일(원본 비율 그대로, contain) 또는 브랜드 톤 SVG 아이콘 박스.
-   이미지가 있는 16장·없는 4장 모두 같은 높이로 맞춰 카드 리듬을 유지한다. */
+/* v5: 카드 상단 미디어 박스 — 정사각(1:1) 웰 + object-fit: contain(크롭 없음).
+   상품 썸네일 원본 16장이 모두 1:1 정사각형이라, 웰을 정사각으로 두면 사진이 카드 폭을
+   좌우 여백 없이 꽉 채운다. 안쪽 패딩 0 · 배경 #ffffff · 얇은 하단 구분선만 둬서
+   흰 배경 상품 사진이 카드와 한 장처럼 이어져 보인다. */
 .deal__media {
   position: relative; flex: none; display: flex; align-items: center; justify-content: center;
-  height: 148px; /* 모바일 140~170px */
-  background: #f8fafc;
+  width: 100%; aspect-ratio: 1 / 1; height: auto;
+  padding: 0;
+  background: #ffffff;
   border-bottom: 1px solid var(--line);
   overflow: hidden;
 }
@@ -323,26 +344,54 @@ button { font: inherit; }
   display: block; width: 100%; height: 100%;
   object-fit: contain; /* 원본 비율 그대로 — 크롭(cover)·확대·필터 없음 */
   object-position: center;
-  background: #f8fafc;
+  background: #ffffff;
 }
-.deal__media--icon { background: linear-gradient(150deg, #f8fbff 0%, #e9f1ff 100%); }
+/* 아이콘 박스(01 유한락스 + 쿠팡 기획전 3건): 사진 카드와 달리 텅 비어 보이지 않게
+   동심원 장식 + 큰 아이콘 타일의 브랜드 톤 아이콘 헤더. 모바일에서는 컴팩트한 높이. */
+.deal__media--icon {
+  background:
+    radial-gradient(90% 70% at 50% 6%, #ffffff 0%, rgba(255, 255, 255, 0) 64%),
+    linear-gradient(155deg, #f7faff 0%, #e7f0ff 52%, #d9e7ff 100%);
+}
+.deal__media--icon::before {
+  content: ""; position: absolute; height: 56%; aspect-ratio: 1 / 1; border-radius: 50%;
+  border: 1.5px dashed rgba(27, 84, 224, 0.22);
+}
+.deal__media--icon::after {
+  content: ""; position: absolute; height: 34%; aspect-ratio: 1 / 1; border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #ffffff 0%, #eef4ff 58%, #dce8ff 100%);
+  box-shadow: 0 18px 34px -24px rgba(27, 84, 224, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
 .deal__icon-tile {
+  position: relative; z-index: 1;
   display: inline-flex; align-items: center; justify-content: center;
-  width: 64px; height: 64px; border-radius: 18px;
+  width: 96px; height: 96px; border-radius: 26px;
   background: #fff; color: var(--blue); border: 1px solid #c9dcff;
-  box-shadow: 0 12px 24px -18px rgba(27, 84, 224, 0.6);
+  box-shadow: 0 14px 28px -18px rgba(27, 84, 224, 0.6);
 }
-.deal__icon-tile svg { width: 36px; height: 36px; display: block; }
-.deal--coupang .deal__media--icon { background: linear-gradient(150deg, #fffaf6 0%, #ffeadb 100%); }
-.deal--coupang .deal__icon-tile { color: #c2410c; border-color: var(--coupang-line); box-shadow: 0 12px 24px -18px rgba(194, 65, 12, 0.55); }
-.deal--existing .deal__media--icon { background: linear-gradient(150deg, #f7f9fc 0%, #e9eff8 100%); }
-.deal--existing .deal__icon-tile { color: #51627c; border-color: #d7e0ed; box-shadow: 0 12px 24px -18px rgba(81, 98, 124, 0.4); }
-@media (min-width: 640px) {
-  .deal__media { height: 156px; }
+.deal__icon-tile svg { width: 50px; height: 50px; display: block; }
+.deal--coupang .deal__media--icon {
+  background:
+    radial-gradient(90% 70% at 50% 6%, #ffffff 0%, rgba(255, 255, 255, 0) 64%),
+    linear-gradient(155deg, #fffaf6 0%, #ffeadb 55%, #ffdcc4 100%);
 }
-@media (min-width: 1024px) {
-  .deal__media { height: 160px; } /* 데스크톱 160~180px */
+.deal--coupang .deal__media--icon::before { border-color: rgba(217, 72, 15, 0.24); }
+.deal--coupang .deal__media--icon::after {
+  background: radial-gradient(circle at 38% 32%, #ffffff 0%, #fff1e8 58%, #ffe2cf 100%);
+  box-shadow: 0 18px 34px -24px rgba(194, 65, 12, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.85);
 }
+.deal--coupang .deal__icon-tile { color: #c2410c; border-color: var(--coupang-line); box-shadow: 0 14px 28px -18px rgba(194, 65, 12, 0.55); }
+.deal--existing .deal__media--icon {
+  background:
+    radial-gradient(90% 70% at 50% 6%, #ffffff 0%, rgba(255, 255, 255, 0) 64%),
+    linear-gradient(155deg, #f8fafc 0%, #e9eff8 55%, #dde6f2 100%);
+}
+.deal--existing .deal__media--icon::before { border-color: rgba(81, 98, 124, 0.22); }
+.deal--existing .deal__media--icon::after {
+  background: radial-gradient(circle at 38% 32%, #ffffff 0%, #eef2f8 58%, #e1e8f2 100%);
+  box-shadow: 0 18px 34px -24px rgba(81, 98, 124, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+.deal--existing .deal__icon-tile { color: #51627c; border-color: #d7e0ed; box-shadow: 0 14px 28px -18px rgba(81, 98, 124, 0.4); }
 
 .deal__body {
   display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0;
@@ -527,12 +576,19 @@ a.tag--cat:hover { background: var(--blue); border-color: var(--blue); color: #f
 /* ------------------------------------------------------------------ responsive (v3) */
 @media (max-width: 860px) {
   .site-head { position: static; }
-  .site-head__in { height: auto; flex-direction: column; align-items: stretch; gap: 3px; padding-top: 5px; padding-bottom: 2px; }
+  .site-head__in {
+    height: auto; grid-template-columns: 1fr auto;
+    grid-template-areas: "brand views" "nav nav";
+    gap: 3px 10px; padding-top: 5px; padding-bottom: 2px;
+  }
+  .site-head__in .brand { grid-area: brand; justify-self: start; }
+  .site-head__in .views { grid-area: views; justify-self: end; }
   .brand__mark { width: 28px; height: 28px; border-radius: 8px; font-size: 1rem; }
   .brand__text strong { font-size: 1rem; }
   .brand__sub { display: none; }
   .site-nav-wrap {
-    position: relative; display: block; min-width: 0;
+    grid-area: nav;
+    position: relative; display: block; min-width: 0; justify-self: stretch;
     margin: 0 calc(var(--pad) * -1);
   }
   .site-nav {
@@ -596,9 +652,13 @@ a.tag--cat:hover { background: var(--blue); border-color: var(--blue); color: #f
 
   .deals { gap: 11px; }
   .deal { border-radius: 15px; }
-  .deal__media { height: 140px; }
-  .deal__icon-tile { width: 58px; height: 58px; border-radius: 16px; }
+  /* 사진 카드는 정사각(폭 그대로) 유지, 아이콘 박스만 컴팩트한 높이로 */
+  .deal__media--icon { aspect-ratio: auto; height: 132px; }
+  .deal__icon-tile { width: 60px; height: 60px; border-radius: 18px; }
   .deal__icon-tile svg { width: 32px; height: 32px; }
+  .views { padding: 4px 9px 4px 7px; gap: 4px; }
+  .views__k { font-size: 0.64rem; }
+  .views__n { font-size: 0.76rem; }
   .deal__body { padding: 9px 13px 9px; }
   .deal__top { gap: 4px; margin-bottom: 3px; }
   .deal__name { font-size: 1rem; }

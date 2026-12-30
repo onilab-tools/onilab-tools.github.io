@@ -1,6 +1,91 @@
-/* 오늘핫딜 v4 — 상단 내비·카테고리 칩 페이드 힌트 + 메인 허브 실시간 검색·카테고리 필터·플랫폼 필터 (바닐라 JS, 의존성 없음) */
+/* 오늘핫딜 v5 — 상단 내비·카테고리 칩 페이드 힌트 + 실제 조회수 배지(외부 공개 카운터) + 메인 허브 실시간 검색·카테고리 필터·플랫폼 필터 (바닐라 JS, 의존성 없음) */
 (function () {
   'use strict';
+
+  // ---- v5: 실제 조회수 배지 — 무료 공개 카운터(Abacus)에서 오늘(KST)·누적 값을 직접 불러온다.
+  //   · 운영 네임스페이스 onilab-hotdeal / 검수는 onilab-hotdeal-test (HTML data-views-ns로 주입)
+  //   · 오늘 키 = pv-YYYY-MM-DD (방문자 시각의 KST 날짜), 누적 키 = pv-total
+  //   · 같은 세션(sessionStorage)에서는 하루 한 번만 +1(hit). 새로고침은 get으로 현재 값만 다시 읽는다.
+  //   · 실패·차단·오프라인·타임아웃이면 숫자를 지어내지 않고 '—'로 둔다(가짜 숫자 금지).
+  (function viewsCounter() {
+    var el = document.getElementById('site-views');
+    if (!el || typeof fetch !== 'function') return;
+    var ns = el.getAttribute('data-views-ns');
+    var api = el.getAttribute('data-views-api');
+    if (!ns || !api) return;
+    var todayEl = el.querySelector('[data-views-today]');
+    var totalEl = el.querySelector('[data-views-total]');
+    var TIMEOUT_MS = 7000;
+    var FLAG_PREFIX = 'hotdeal:view-counted:';
+
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+    // KST(UTC+9) 기준 오늘 날짜 YYYY-MM-DD
+    function kstDay() {
+      var d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+      return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+    }
+
+    function flagKey(day) { return FLAG_PREFIX + day; }
+    function alreadyCounted(day) {
+      try { return window.sessionStorage.getItem(flagKey(day)) === '1'; } catch (e) { return false; }
+    }
+    function markCounted(day) {
+      try { window.sessionStorage.setItem(flagKey(day), '1'); } catch (e) { /* 저장 불가 환경이면 다음 로드에서 다시 +1 */ }
+    }
+
+    function readCounter(url) {
+      var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS) : null;
+      var opts = { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store' };
+      if (ctrl) opts.signal = ctrl.signal;
+      return fetch(url, opts).then(function (res) {
+        if (timer) clearTimeout(timer);
+        if (res.status === 404) return { ok: true, value: 0 }; // 아직 기록이 없는 키 = 0회 (서비스 오류가 아님)
+        if (!res.ok) throw new Error('counter HTTP ' + res.status);
+        return res.json().then(function (body) {
+          if (!body || typeof body.value !== 'number' || !isFinite(body.value) || body.value < 0) {
+            throw new Error('counter bad payload');
+          }
+          return { ok: true, value: Math.floor(body.value) };
+        });
+      }, function (err) {
+        if (timer) clearTimeout(timer);
+        throw err;
+      });
+    }
+
+    function fmt(n) {
+      try { return Number(n).toLocaleString('ko-KR'); } catch (e) { return String(n); }
+    }
+
+    function show(today, total) {
+      if (todayEl) todayEl.textContent = fmt(today);
+      if (totalEl) totalEl.textContent = fmt(total);
+      el.classList.remove('is-unavailable');
+      el.setAttribute('data-views-state', 'ready');
+      el.setAttribute('data-views-day', kstDay());
+    }
+
+    function fail() {
+      // 실패 시 숫자를 지어내지 않는다 — 초기 상태 그대로 '—'
+      if (todayEl) todayEl.textContent = '—';
+      if (totalEl) totalEl.textContent = '—';
+      el.classList.add('is-unavailable');
+      el.setAttribute('data-views-state', 'unavailable');
+    }
+
+    var day = kstDay();
+    var counted = alreadyCounted(day);
+    var verb = counted ? 'get' : 'hit';
+    var todayUrl = api + '/' + verb + '/' + encodeURIComponent(ns) + '/pv-' + day;
+    var totalUrl = api + '/' + verb + '/' + encodeURIComponent(ns) + '/pv-total';
+
+    Promise.all([readCounter(todayUrl), readCounter(totalUrl)]).then(function (res) {
+      if (!counted) markCounted(day);
+      show(res[0].value, res[1].value);
+    }).catch(fail);
+  })();
 
   // ---- 모바일 상단 내비: 가로 스크롤 오른쪽 끝에서 페이드 힌트를 끈다
   var navWrap = document.querySelector('.site-nav-wrap');
