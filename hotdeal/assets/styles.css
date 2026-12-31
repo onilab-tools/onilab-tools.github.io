@@ -93,7 +93,7 @@ button { font: inherit; }
   border-bottom: 1px solid var(--line);
 }
 .site-head__in {
-  display: grid; align-items: center; grid-template-columns: auto 1fr auto;
+  display: grid; align-items: center; grid-template-columns: auto 1fr;
   gap: 10px 18px; height: 56px;
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
@@ -108,9 +108,6 @@ button { font: inherit; }
 .brand__sub { font-size: 0.56rem; letter-spacing: 0.17em; color: var(--muted); font-weight: 700; margin-top: 4px; }
 .brand--light .brand__text strong { color: #fff; }
 .brand--light .brand__sub { color: #8fa5c6; }
-
-.site-nav-wrap { display: flex; align-items: center; justify-self: end; min-width: 0; }
-.site-nav { display: flex; align-items: center; gap: 2px; }
 
 /* v5: 실제 조회수 미니 배지 (헤더 우측) — 값은 외부 공개 카운터에서 불러온다. 실패 시 — 표시 */
 .views {
@@ -128,12 +125,6 @@ button { font: inherit; }
 .views.is-unavailable { border-color: var(--line); box-shadow: none; }
 .views.is-unavailable .views__n { color: #93a4bd; }
 .views.is-unavailable .views__icon { color: #93a4bd; }
-.site-nav a {
-  padding: 8px 12px; border-radius: 9px; font-size: 0.9rem; font-weight: 700;
-  color: var(--text); text-decoration: none; white-space: nowrap; transition: background 0.15s, color 0.15s;
-}
-.site-nav a:hover { background: var(--paper-soft); color: var(--blue); }
-.site-nav a.is-active { background: var(--blue-tint); color: var(--blue-deep); }
 
 /* ------------------------------------------------------------------ hero (index) — v3 초압축 */
 .hero {
@@ -578,32 +569,14 @@ a.tag--cat:hover { background: var(--blue); border-color: var(--blue); color: #f
   .site-head { position: static; }
   .site-head__in {
     height: auto; grid-template-columns: 1fr auto;
-    grid-template-areas: "brand views" "nav nav";
-    gap: 3px 10px; padding-top: 5px; padding-bottom: 2px;
+    grid-template-areas: "brand views";
+    gap: 0 10px; padding-top: 6px; padding-bottom: 6px;
   }
   .site-head__in .brand { grid-area: brand; justify-self: start; }
   .site-head__in .views { grid-area: views; justify-self: end; }
   .brand__mark { width: 28px; height: 28px; border-radius: 8px; font-size: 1rem; }
   .brand__text strong { font-size: 1rem; }
   .brand__sub { display: none; }
-  .site-nav-wrap {
-    grid-area: nav;
-    position: relative; display: block; min-width: 0; justify-self: stretch;
-    margin: 0 calc(var(--pad) * -1);
-  }
-  .site-nav {
-    overflow-x: auto; margin: 0; padding: 0 var(--pad) 2px;
-    scrollbar-width: none; gap: 0;
-    -webkit-overflow-scrolling: touch;
-  }
-  .site-nav::-webkit-scrollbar { display: none; }
-  .site-nav a { padding: 5px 9px; font-size: 0.84rem; letter-spacing: -0.02em; }
-  .site-nav-wrap::after {
-    content: ""; position: absolute; top: 0; right: 0; bottom: 3px; width: 46px;
-    pointer-events: none; opacity: 1; transition: opacity 0.18s;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.9) 58%, #ffffff 100%);
-  }
-  .site-nav-wrap.is-end::after { opacity: 0; }
 }
 
 @media (max-width: 760px) {
@@ -935,48 +908,88 @@ a.tag--cat:hover { background: var(--blue); border-color: var(--blue); color: #f
   .sub-sec { scroll-margin-top: 120px; }
 }
 
-/* ================================================================== v12 (2026-12-31)
-   · 연말연시 은은한 새해 톤 — KST 2026-12-31 ~ 2027-01-03 에만 html.is-newyear 로 켜지고 2027-01-04 자동 복귀
-   · 헤더·히어로 배경 + 히어로 상단 인사 배지 + 잔잔한 반짝임 SVG 에만 적용. 카드·가격·버튼·툴바는 무접촉.
+/* ================================================================== v12.1 (2026-12-31)
+   · 연말연시 새해 테마 — KST 2026-12-31 ~ 2027-01-03 에만 html.is-newyear 로 켜지고 2027-01-04 00:00 KST 자동 복귀
+   · 헤더·히어로만 딥 미드나잇 네이비 + 샴페인 골드. 카드·가격·버튼·툴바·대가성 바·빠른 바로가기는 화이트 무접촉.
    ======================================================================== */
 html.is-newyear .site-head {
-  background: linear-gradient(90deg, rgba(255,248,231,.95) 0%, rgba(255,255,255,.95) 42%, rgba(250,248,255,.95) 100%);
-  border-bottom-color: #e8d5a8;
-  box-shadow: 0 1px 0 rgba(201,162,74,.16);
-}
-html.is-newyear .hero {
-  border-bottom-color: #ecdfc2;
   background:
-    radial-gradient(560px 230px at 91% -35%, rgba(214,176,96,.34) 0%, rgba(214,176,96,0) 72%),
-    radial-gradient(460px 210px at 4% -30%, rgba(32,40,92,.07) 0%, rgba(32,40,92,0) 72%),
-    linear-gradient(180deg, #fffdf7 0%, #fbf6ea 58%, #f8f5fb 100%);
+    radial-gradient(520px 120px at 92% -40%, rgba(243,210,137,.30) 0%, rgba(243,210,137,0) 72%),
+    linear-gradient(135deg, #0f172a 0%, #1b2540 55%, #2b2438 100%);
+  border-bottom-color: rgba(243,210,137,.42);
+  box-shadow: 0 10px 26px -20px rgba(2,6,23,.9);
+}
+html.is-newyear .site-head .brand__text strong { color: #ffffff; }
+html.is-newyear .site-head .brand__sub { color: #f3d289; }
+html.is-newyear .site-head .brand__mark {
+  background: linear-gradient(140deg, #fbe7ad 0%, #e6c063 52%, #b98a2e 100%);
+  color: #14203a;
+  box-shadow: 0 8px 18px -8px rgba(243,210,137,.62);
+}
+html.is-newyear .site-head .views {
+  background: rgba(243,210,137,.14);
+  border-color: rgba(243,210,137,.62);
+  box-shadow: 0 10px 22px -16px rgba(0,0,0,.8);
+}
+html.is-newyear .site-head .views__icon { color: #f3d289; }
+html.is-newyear .site-head .views__k { color: #dbe4f3; }
+html.is-newyear .site-head .views__n { color: #fde9b6; }
+html.is-newyear .site-head .views__sep { color: rgba(243,210,137,.65); }
+html.is-newyear .site-head .views.is-unavailable { border-color: rgba(148,163,184,.5); box-shadow: none; }
+html.is-newyear .site-head .views.is-unavailable .views__n,
+html.is-newyear .site-head .views.is-unavailable .views__icon { color: #94a3b8; }
+
+html.is-newyear .hero {
+  border-bottom: 1px solid #d9b86a;
+  background:
+    radial-gradient(620px 240px at 90% -30%, rgba(243,210,137,.32) 0%, rgba(243,210,137,0) 70%),
+    radial-gradient(520px 240px at 4% 125%, rgba(86,110,196,.26) 0%, rgba(86,110,196,0) 72%),
+    linear-gradient(135deg, #0f172a 0%, #1b2540 55%, #2b2438 100%);
 }
 html.is-newyear .hero__in { position: relative; z-index: 1; }
+html.is-newyear .hero__title { color: #ffffff; text-shadow: 0 1px 14px rgba(2,6,23,.55); }
+html.is-newyear .hero__lead { color: #dbe4f3; }
+html.is-newyear .hero__meta { color: #f3d289; }
+
+/* 카테고리 페이지: 헤더와 히어로 사이의 위치 안내 줄도 같은 미드나잇 톤으로 이어 준다 */
+html.is-newyear .crumb { background: #0f172a; color: #cbd5e1; padding-bottom: 8px; }
+html.is-newyear .crumb a { color: #cbd5e1; }
+html.is-newyear .crumb a:hover { color: #f3d289; }
+html.is-newyear .crumb li + li::before { color: rgba(243,210,137,.55); }
+html.is-newyear .crumb li[aria-current] { color: #f3d289; }
 
 /* 히어로 상단 한 줄 인사 배지 (JS 가 시기에만 삽입) */
-.ny-badge-row { flex: 0 0 100%; margin: 0 0 3px; display: flex; align-items: center; }
+.ny-badge-row { flex: 0 0 100%; margin: 0 0 4px; display: flex; align-items: center; }
 .ny-badge {
   display: inline-flex; align-items: center; max-width: 100%;
-  padding: 3px 12px; border-radius: 999px; border: 1px solid #e6cf9a;
-  background: linear-gradient(90deg, #fff7e2 0%, #fdf0cf 55%, #f4efff 100%);
-  color: #4b3a1a; font-size: 0.72rem; font-weight: 800; line-height: 1.45;
-  letter-spacing: -0.01em; word-break: keep-all;
-  box-shadow: 0 8px 18px -16px rgba(160,120,30,.8);
+  padding: 4px 13px; border-radius: 999px; border: 1px solid #f3d289;
+  background: rgba(243,210,137,.16);
+  color: #ffe9b0; font-size: 0.74rem; font-weight: 800; line-height: 1.45;
+  letter-spacing: -0.005em; word-break: keep-all;
+  box-shadow: 0 0 0 1px rgba(243,210,137,.12), 0 10px 22px -16px rgba(0,0,0,.9);
+  text-shadow: 0 1px 6px rgba(2,6,23,.5);
 }
 
-/* 히어로 배경 반짝임 SVG — 헤더/히어로 뒤에만, 클릭·스크롤 방해 없음 */
+/* 히어로 배경 골드 폭죽 버스트 + 별빛 라인 SVG — 히어로 뒤에만, 클릭·스크롤 방해 없음 */
 .ny-sparkles {
-  position: absolute; top: 0; right: 0; height: 100%; width: min(46%, 560px);
+  position: absolute; top: 0; right: 0; height: 100%; width: min(46%, 540px);
   z-index: 0; pointer-events: none; overflow: visible;
 }
-.ny-sparkles .sp { fill: #c9a24a; opacity: .42; animation: nyTwinkle 4.8s ease-in-out infinite; }
+.ny-sparkles .ray { stroke: #f3d289; fill: none; stroke-linecap: round; }
+.ny-sparkles .ny-burst--main .ray { stroke-width: 2.4; opacity: .95; animation: nyTwinkle 4.8s ease-in-out infinite; }
+.ny-sparkles .ny-burst--main .ray:nth-child(3n+1) { animation-duration: 5.6s; animation-delay: -1.2s; }
+.ny-sparkles .ny-burst--main .ray:nth-child(3n+2) { animation-duration: 6.2s; animation-delay: -2.4s; }
+.ny-sparkles .ny-burst--small .ray { stroke-width: 1.7; stroke: #f7dd9a; opacity: .85; animation: nyTwinkle 5.4s ease-in-out infinite; }
+.ny-sparkles .ny-core { fill: #fff3cd; opacity: .95; }
+.ny-sparkles .dot { fill: #f9e2a4; opacity: .9; animation: nyTwinkle 5.2s ease-in-out infinite; }
+.ny-sparkles .dot:nth-child(3n) { animation-duration: 6.8s; animation-delay: -3.1s; }
+.ny-sparkles .ny-line { fill: none; stroke: #e9c877; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 1 7; opacity: .7; }
+.ny-sparkles .sp { fill: #ffe6a6; opacity: .92; animation: nyTwinkle 4.8s ease-in-out infinite; }
 .ny-sparkles .sp:nth-child(3n+1) { animation-duration: 5.6s; animation-delay: -1.2s; }
 .ny-sparkles .sp:nth-child(3n+2) { animation-duration: 6.4s; animation-delay: -2.6s; }
-.ny-sparkles .dot { fill: #e2c47c; opacity: .5; animation: nyTwinkle 5.2s ease-in-out infinite; }
-.ny-sparkles .dot:nth-child(3n) { animation-duration: 6.8s; animation-delay: -3.1s; }
-@keyframes nyTwinkle { 0%, 100% { opacity: .2; } 50% { opacity: .72; } }
+@keyframes nyTwinkle { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .ny-sparkles .sp, .ny-sparkles .dot { animation: none !important; opacity: .42; }
+  .ny-sparkles .ray, .ny-sparkles .dot, .ny-sparkles .sp { animation: none !important; opacity: .9; }
 }
 
 @media (max-width: 640px) {

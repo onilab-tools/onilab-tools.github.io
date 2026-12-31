@@ -141,9 +141,9 @@
     }).catch(fail);
   })();
 
-  // ---- v12: 연말연시 은은한 새해 테마 — KST 2026-12-31 ~ 2027-01-03 에만 켜지고 2027-01-04 00:00 KST 에 자동으로 평소 톤 복귀
-  //   · <html class="is-newyear"> 로 CSS 의 헤더·히어로 배경(샴페인 골드·미드나잇)이 켜진다. 카드·가격·버튼·툴바는 건드리지 않는다.
-  //   · 히어로 상단에 한 줄 인사 배지 + 반짝임 SVG 를 이 시기에만 붙이고, 지나면 붙이지 않는다(팝업·오버레이·소리 없음).
+  // ---- v12.1: 연말연시 새해 테마 — KST 2026-12-31 ~ 2027-01-03 에만 켜지고 2027-01-04 00:00 KST 에 자동으로 평소 톤 복귀
+  //   · <html class="is-newyear"> 로 CSS 의 헤더·히어로(딥 미드나잇 + 샴페인 골드)가 켜진다. 카드·가격·버튼·툴바는 건드리지 않는다.
+  //   · 히어로 상단에 한 줄 인사 배지 + 골드 폭죽 버스트·별빛 SVG 를 이 시기에만 붙이고, 지나면 붙이지 않는다(팝업·오버레이·소리 없음).
   //   · prefers-reduced-motion 에서는 CSS 가 반짝임을 정지한다.
   (function seasonalTheme() {
     function p2(n) { return (n < 10 ? '0' : '') + n; }
@@ -164,7 +164,7 @@
       row.id = 'ny-badge';
       var pill = document.createElement('span');
       pill.className = 'ny-badge';
-      pill.textContent = '✨ 2027 새해 복 많이 받으세요 · 2026.12.31 ~ 2027.01.03';
+      pill.textContent = '🥂 2027 새해 복 많이 받으세요 · 2026.12.31 ~ 2027.01.03';
       row.appendChild(pill);
       copy.insertBefore(row, copy.firstChild);
     }
@@ -172,50 +172,56 @@
       var NS = 'http://www.w3.org/2000/svg';
       var svg = document.createElementNS(NS, 'svg');
       svg.setAttribute('class', 'ny-sparkles');
-      svg.setAttribute('viewBox', '0 0 560 120');
+      svg.setAttribute('viewBox', '0 0 520 200');
       svg.setAttribute('preserveAspectRatio', 'xMaxYMid meet');
       svg.setAttribute('aria-hidden', 'true');
       svg.setAttribute('focusable', 'false');
-      var SP = 'M12 0C12.9 7 17 11.1 24 12C17 12.9 12.9 17 12 24C11.1 17 7 12.9 0 12C7 11.1 11.1 7 12 0Z';
-      var stars = [
-        [504, 10, 1.0], [548, 46, 0.56], [446, 62, 0.5], [478, 96, 0.42],
-        [398, 20, 0.36], [538, 102, 0.3], [356, 86, 0.28], [516, 76, 0.24]
-      ];
-      var dots = [[424, 32, 1.7], [527, 28, 1.3], [372, 46, 1.3], [492, 22, 1.1], [410, 104, 1.0]];
-      var i, st, c;
-      for (i = 0; i < stars.length; i++) {
-        st = stars[i];
-        c = document.createElementNS(NS, 'path');
-        c.setAttribute('d', SP);
-        c.setAttribute('class', 'sp');
-        c.setAttribute('transform', 'translate(' + st[0] + ' ' + st[1] + ') scale(' + st[2] + ')');
-        svg.appendChild(c);
+      function mk(tag, attrs, parent) {
+        var el = document.createElementNS(NS, tag);
+        for (var k in attrs) el.setAttribute(k, attrs[k]);
+        (parent || svg).appendChild(el);
+        return el;
       }
-      for (i = 0; i < dots.length; i++) {
-        st = dots[i];
-        c = document.createElementNS(NS, 'circle');
-        c.setAttribute('cx', String(st[0]));
-        c.setAttribute('cy', String(st[1]));
-        c.setAttribute('r', String(st[2]));
-        c.setAttribute('class', 'dot');
-        svg.appendChild(c);
+      // 별빛 라인 — 우하단에서 좌상단으로 흐르는 얇은 골드 아크
+      mk('path', { d: 'M252 182 C 324 166 402 132 506 40', 'class': 'ny-line' });
+      // 메인 폭죽 버스트 — 중심 (392, 104), 14갈래 골드 광선 + 광선 끝 별 점
+      var g1 = mk('g', { 'class': 'ny-burst ny-burst--main' });
+      var CX = 392, CY = 104, rays = 14, i, a, inner, outer, tx, ty;
+      mk('circle', { cx: CX, cy: CY, r: 3.4, 'class': 'ny-core' }, g1);
+      for (i = 0; i < rays; i++) {
+        a = (Math.PI * 2 * i) / rays - Math.PI / 2;
+        inner = 17;
+        outer = (i % 2 === 0) ? 66 : 48;
+        mk('line', {
+          x1: (CX + Math.cos(a) * inner).toFixed(1), y1: (CY + Math.sin(a) * inner).toFixed(1),
+          x2: (CX + Math.cos(a) * outer).toFixed(1), y2: (CY + Math.sin(a) * outer).toFixed(1),
+          'class': 'ray'
+        }, g1);
+        tx = CX + Math.cos(a) * (outer + 10); ty = CY + Math.sin(a) * (outer + 10);
+        mk('circle', { cx: tx.toFixed(1), cy: ty.toFixed(1), r: (i % 2 === 0) ? 2.3 : 1.5, 'class': 'dot' }, g1);
+      }
+      // 작은 폭죽 버스트 — 우상단 (492, 34), 8갈래
+      var g2 = mk('g', { 'class': 'ny-burst ny-burst--small' });
+      for (i = 0; i < 8; i++) {
+        a = (Math.PI * 2 * i) / 8 - Math.PI / 2;
+        mk('line', {
+          x1: (492 + Math.cos(a) * 6).toFixed(1), y1: (34 + Math.sin(a) * 6).toFixed(1),
+          x2: (492 + Math.cos(a) * 26).toFixed(1), y2: (34 + Math.sin(a) * 26).toFixed(1),
+          'class': 'ray'
+        }, g2);
+      }
+      // 4각 별빛 스파클
+      var SP = 'M12 0C12.9 7 17 11.1 24 12C17 12.9 12.9 17 12 24C11.1 17 7 12.9 0 12C7 11.1 11.1 7 12 0Z';
+      var stars = [[282, 92, 0.95], [462, 132, 0.85], [508, 78, 0.62], [336, 152, 0.58], [246, 130, 0.55], [432, 56, 0.5], [494, 160, 0.52]];
+      for (i = 0; i < stars.length; i++) {
+        mk('path', {
+          d: SP, 'class': 'sp',
+          transform: 'translate(' + stars[i][0] + ' ' + stars[i][1] + ') scale(' + stars[i][2] + ')'
+        });
       }
       hero.insertBefore(svg, hero.firstChild);
     }
   })();
-
-  // ---- 모바일 상단 내비: 가로 스크롤 오른쪽 끝에서 페이드 힌트를 끈다
-  var navWrap = document.querySelector('.site-nav-wrap');
-  var nav = navWrap ? navWrap.querySelector('.site-nav') : null;
-  if (navWrap && nav) {
-    var updateNavFade = function () {
-      var atEnd = nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 2;
-      navWrap.classList.toggle('is-end', atEnd);
-    };
-    nav.addEventListener('scroll', updateNavFade, { passive: true });
-    window.addEventListener('resize', updateNavFade);
-    updateNavFade();
-  }
 
   // ---- 카테고리 칩 가로 스크롤: 우측 끝까지 스크롤하면 페이드 힌트를 끈다
   var chipWraps = Array.prototype.slice.call(document.querySelectorAll('.chips-wrap'));
