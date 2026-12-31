@@ -9,6 +9,7 @@
   //   · 오늘 키 = pv-YYYY-MM-DD (방문자 시각의 KST 날짜), 누적 키 = pv-total
   //   · 같은 기기·브라우저(localStorage, 불가 시 sessionStorage 폴백)에서는 KST 하루 한 번만 +1(hit).
   //     탭을 새로 열거나 브라우저를 껐다 켜도 같은 날에는 다시 세지 않고 get으로 현재 값만 읽는다.
+  //   · v11: URL ?notrack=1(또는 localStorage hotdeal:notrack=1)이면 hit 없이 get만으로 숫자만 표시(관리·검수 제외). ?notrack=0이면 해제.
   //   · 실패·차단·오프라인·타임아웃이면 숫자를 지어내지 않고 '—'로 둔다(가짜 숫자 금지).
   (function viewsCounter() {
     var el = document.getElementById('site-views');
@@ -60,6 +61,31 @@
       storeSet('sessionStorage', key); // localStorage 불가 환경 폴백
     }
 
+    // ---- v11: ?notrack=1 — 관리·검수 접속은 조회수에서 제외(hit 대신 get만 호출)
+    //   · URL에 notrack=1이 있으면 localStorage 'hotdeal:notrack'='1' 저장 → 이후 같은 브라우저 방문도 계속 제외
+    //   · notrack=0이면 플래그 해제(일반 방문자 동작으로 복귀)
+    //   · 일반 방문자는 이전과 100% 동일: 같은 기기 KST 하루 1회만 hit
+    var NOTRACK_KEY = 'hotdeal:notrack';
+    function queryNotrack() {
+      var m = /[?&]notrack=([^&#]*)/.exec(window.location.search || '');
+      if (!m) return null;
+      try { return decodeURIComponent(m[1]).toLowerCase(); } catch (e) { return m[1].toLowerCase(); }
+    }
+    function readNotrackFlag() {
+      try { return window.localStorage.getItem(NOTRACK_KEY) === '1'; } catch (e) { return false; }
+    }
+    function writeNotrackFlag(on) {
+      try {
+        if (on) window.localStorage.setItem(NOTRACK_KEY, '1');
+        else window.localStorage.removeItem(NOTRACK_KEY);
+      } catch (e) { /* localStorage 불가 환경: URL 파라미터만으로 현재 페이지 제외 */ }
+    }
+    var notrackParam = queryNotrack();
+    if (notrackParam === '1' || notrackParam === 'true') writeNotrackFlag(true);
+    else if (notrackParam === '0' || notrackParam === 'false') writeNotrackFlag(false);
+    var notrack = notrackParam === '1' || notrackParam === 'true' || readNotrackFlag();
+    if (notrack) el.setAttribute('data-views-notrack', '1');
+
     function readCounter(url) {
       var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS) : null;
@@ -103,12 +129,12 @@
 
     var day = kstDay();
     var counted = alreadyCounted(day);
-    var verb = counted ? 'get' : 'hit';
+    var verb = (notrack || counted) ? 'get' : 'hit';
     var todayUrl = api + '/' + verb + '/' + encodeURIComponent(ns) + '/pv-' + day;
     var totalUrl = api + '/' + verb + '/' + encodeURIComponent(ns) + '/pv-total';
 
     Promise.all([readCounter(todayUrl), readCounter(totalUrl)]).then(function (res) {
-      if (!counted) markCounted(day);
+      if (!notrack && !counted) markCounted(day);
       show(res[0].value, res[1].value);
     }).catch(fail);
   })();
