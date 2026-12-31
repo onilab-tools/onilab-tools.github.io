@@ -825,3 +825,112 @@ a.tag--cat:hover { background: var(--blue); border-color: var(--blue); color: #f
   .deal-more > summary { font-size: 0.76rem; padding: 1px 0; }
   .toolbar__hint { font-size: 0.64rem; }
 }
+
+/* ========================================================================
+   오늘핫딜 v10 — 실시간 쿠팡 특가 레이어 (v10_live.css) + 여행·나들이 + 모바일 빠른 바로가기 2줄 노출
+   v9 styles.css 끝에 덧붙이며, v9 의 색·라운드·타이포를 그대로 이어 쓴다.
+   ======================================================================== */
+
+/* ── 상태 바 ── */
+.live-status {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+  margin: 0 0 10px; padding: 9px 13px;
+  background: #fff7f1; border: 1px solid var(--coupang-line); border-left: 4px solid var(--coupang);
+  border-radius: 12px; color: #6b2c0c; font-size: 0.8rem; font-weight: 700; line-height: 1.45;
+}
+.live-status[data-state="loading"] { background: var(--blue-tint); border-color: #c6d9ff; border-left-color: var(--blue); color: #17356e; }
+.live-status[data-state="fallback"] { background: #f5f8fd; border-color: var(--line-strong); border-left-color: #7b8ca6; color: #384963; }
+.live-status__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--coupang); box-shadow: 0 0 0 3px rgba(217, 72, 15, 0.16); }
+.live-status[data-state="loading"] .live-status__dot { background: var(--blue); animation: live-pulse 1.1s ease-in-out infinite; }
+.live-status[data-state="fallback"] .live-status__dot { background: #7b8ca6; box-shadow: none; }
+@keyframes live-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+.live-status__title { font-weight: 800; letter-spacing: -0.01em; }
+.live-status__time { font-weight: 800; color: var(--coupang-deep); background: #fff; border: 1px solid var(--coupang-line); border-radius: 7px; padding: 1px 7px; white-space: nowrap; }
+.live-status[data-state="loading"] .live-status__time { color: var(--blue-deep); border-color: #c6d9ff; }
+.live-status__sep { opacity: 0.55; }
+.live-status__note { font-weight: 600; }
+.live-status__counts { margin-left: auto; font-weight: 800; white-space: nowrap; }
+.live-status__source { font-weight: 600; font-size: 0.7rem; color: #8a4a2a; opacity: 0.85; }
+.live-status__retry {
+  margin-left: 4px; min-height: 28px; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: #fff; color: var(--blue-deep);
+  font-size: 0.72rem; font-weight: 800; cursor: pointer;
+}
+.live-status__retry:hover { border-color: var(--blue); color: var(--blue); }
+
+/* ── 라이브 카드 ── */
+.deal--live .deal__top { row-gap: 4px; }
+.tag--live { background: #fff; color: var(--coupang-deep); border: 1px solid var(--coupang); font-weight: 800; letter-spacing: 0.02em; }
+.deal--live .deal__no { font-family: var(--sans); font-size: 0.8rem; font-weight: 800; color: #f0b090; letter-spacing: 0.03em; }
+
+/* 카드 안에서 바로 보이는 실시간 가격 줄 */
+.deal__price--live {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px;
+  margin: 2px 0 7px; padding: 7px 10px;
+}
+.deal__price--live .deal__price-value { font-size: 1.16rem; font-weight: 800; letter-spacing: -0.02em; }
+.deal__price--live .deal__price-note { font-size: 0.68rem; }
+
+/* 로켓배송 · 무료배송 배지 */
+.live-badges { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 7px; padding: 0; }
+.live-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.69rem; font-weight: 800; line-height: 1.2;
+  border-radius: 7px; padding: 2px 7px; border: 1px solid transparent; white-space: nowrap;
+}
+.live-badge--rocket { color: #0b4fb3; background: #eaf2ff; border-color: #c6d9ff; }
+.live-badge--rocket::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #1b54e0; }
+.live-badge--free { color: #0d6b46; background: #e9f8f0; border-color: #bfe6d0; }
+.live-badge--free::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #12915f; }
+
+/* 여행·나들이 카드: 쿠팡 주황 대신 청록 계열 포인트로 생활 특가와 한눈에 구분 */
+.deal.deal--travel::before { background: #0f8a7a; }
+.deal.deal--travel:hover { border-color: #a9ddd2; }
+.deal--travel .tag--cat { background: #e6f7f3; color: #0b6b5e; border-color: #b7e2d8; }
+.deal--travel .btn--coupang { background: #0f7a6c; box-shadow: 0 12px 22px -16px rgba(15, 122, 108, 0.9); }
+.deal--travel .deal__price { background: linear-gradient(135deg, #f1fbf8 0%, #e6f7f2 100%); border-color: #b7e2d8; }
+.deal--travel .deal__price-value { color: #0b6b5e; }
+.deal--travel .deal__price-note { color: #2b6a60; }
+.deal--travel .deal__no { color: #9fd8cd; }
+
+/* 여행·나들이 칩 */
+.chip[data-filter-cat="travel-nature"].is-active { background: #e6f7f3; border-color: #0f8a7a; color: #0b5b50; }
+.chip[data-filter-cat="travel-nature"] .chip__n { background: #e6f7f3; color: #0b6b5e; }
+
+/* 이미지가 없거나 로드 실패한 카드 */
+.deal__media--noimg { background: var(--paper-soft); }
+.deal__media--noimg::after {
+  content: "이미지 준비 중"; font-size: 0.72rem; font-weight: 700; color: var(--muted);
+}
+
+/* 여행·나들이 안내 문구 (여행 칩 선택 시 그리드 위) */
+.live-travel-note {
+  margin: 0 0 10px; padding: 8px 12px; border-radius: 10px;
+  background: #e6f7f3; border: 1px solid #b7e2d8; color: #0b5a50;
+  font-size: 0.78rem; font-weight: 700; line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .live-status { font-size: 0.75rem; padding: 8px 10px; }
+  .live-status__counts { margin-left: 0; width: 100%; }
+  .deal__price--live .deal__price-value { font-size: 1.08rem; }
+}
+
+/* ── 모바일 빠른 바로가기: 가로 스크롤 대신 2~3줄로 모두 노출 (에스케 지시 2026-12-31: "모바일에선 토스부분이 가려져. 두줄로 노출하면?") ── */
+@media (max-width: 640px) {
+  .quickbar__bar { flex-wrap: wrap; align-items: center; row-gap: 4px; }
+  .quickbar__title { display: none; }
+  .quickbar__wrap { flex: 1 1 100%; width: 100%; min-width: 0; }
+  .quickbar__wrap::after { display: none; }
+  .quickbar__list {
+    flex-wrap: wrap; overflow-x: visible; row-gap: 4px; column-gap: 4px;
+    padding: 0;
+  }
+  .quickbar__list li { flex: 0 0 auto; }
+  .qlink { min-height: 30px; padding: 2px 8px; gap: 4px; }
+  .qlink__k { font-size: 0.72rem; }
+  .qlink__p { font-size: 0.54rem; padding: 1px 4px; }
+  /* 빠른 바로가기 바가 3줄 높이가 되므로 모바일 앵커 여백을 그만큼 확보 */
+  .deal { scroll-margin-top: 116px; }
+  .sub-sec { scroll-margin-top: 120px; }
+}
