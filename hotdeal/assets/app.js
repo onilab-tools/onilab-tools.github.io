@@ -1,6 +1,8 @@
-/* 오늘핫딜 v9 — 상단 내비·카테고리 칩 페이드 힌트 + 실제 조회수 배지(외부 공개 카운터, 같은 기기 KST 하루 1회 hit)
+/* 오늘핫딜 v12 — 상단 내비·카테고리 칩 페이드 힌트 + 실제 조회수 배지(외부 공개 카운터, 같은 기기 KST 하루 1회 hit)
    + 메인 허브 실시간 검색·카테고리(세부 포함)·플랫폼 필터 + 번호 바로 찾기(25·025·#25·25번)
-   + 카드 '링크 복사'(#deal-XX) + #deal-XX 앵커 하이라이트 (바닐라 JS, 의존성 없음) */
+   + 카드 '링크 복사'(#deal-XX) + #deal-XX 앵커 하이라이트 (바닐라 JS, 의존성 없음)
+   + v12: 연말연시(2026.12.31~2027.01.03 KST) 은은한 새해 테마 자동 복귀 · 기한 한정 카드(연말 홈파티) KST 날짜 자동 숨김
+          · 가전·디지털 / 홈·인테리어 칩 건수·표시 처리 (v11 ?notrack=1 로직 100% 유지) */
 (function () {
   'use strict';
 
@@ -139,6 +141,69 @@
     }).catch(fail);
   })();
 
+  // ---- v12: 연말연시 은은한 새해 테마 — KST 2026-12-31 ~ 2027-01-03 에만 켜지고 2027-01-04 00:00 KST 에 자동으로 평소 톤 복귀
+  //   · <html class="is-newyear"> 로 CSS 의 헤더·히어로 배경(샴페인 골드·미드나잇)이 켜진다. 카드·가격·버튼·툴바는 건드리지 않는다.
+  //   · 히어로 상단에 한 줄 인사 배지 + 반짝임 SVG 를 이 시기에만 붙이고, 지나면 붙이지 않는다(팝업·오버레이·소리 없음).
+  //   · prefers-reduced-motion 에서는 CSS 가 반짝임을 정지한다.
+  (function seasonalTheme() {
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    var kd = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    var today = kd.getUTCFullYear() + '-' + p2(kd.getUTCMonth() + 1) + '-' + p2(kd.getUTCDate());
+    var START = '2026-12-31', END = '2027-01-03';
+    var root = document.documentElement;
+    var on = today >= START && today <= END;
+    root.classList.toggle('is-newyear', on);
+    root.setAttribute('data-newyear', on ? '1' : '0');
+    if (!on) return;
+    var hero = document.querySelector('.hero');
+    if (!hero) return;
+    var copy = hero.querySelector('.hero__copy') || hero.querySelector('.wrap');
+    if (copy && !document.getElementById('ny-badge')) {
+      var row = document.createElement('p');
+      row.className = 'ny-badge-row';
+      row.id = 'ny-badge';
+      var pill = document.createElement('span');
+      pill.className = 'ny-badge';
+      pill.textContent = '✨ 2027 새해 복 많이 받으세요 · 2026.12.31 ~ 2027.01.03';
+      row.appendChild(pill);
+      copy.insertBefore(row, copy.firstChild);
+    }
+    if (!hero.querySelector('.ny-sparkles')) {
+      var NS = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'ny-sparkles');
+      svg.setAttribute('viewBox', '0 0 560 120');
+      svg.setAttribute('preserveAspectRatio', 'xMaxYMid meet');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+      var SP = 'M12 0C12.9 7 17 11.1 24 12C17 12.9 12.9 17 12 24C11.1 17 7 12.9 0 12C7 11.1 11.1 7 12 0Z';
+      var stars = [
+        [504, 10, 1.0], [548, 46, 0.56], [446, 62, 0.5], [478, 96, 0.42],
+        [398, 20, 0.36], [538, 102, 0.3], [356, 86, 0.28], [516, 76, 0.24]
+      ];
+      var dots = [[424, 32, 1.7], [527, 28, 1.3], [372, 46, 1.3], [492, 22, 1.1], [410, 104, 1.0]];
+      var i, st, c;
+      for (i = 0; i < stars.length; i++) {
+        st = stars[i];
+        c = document.createElementNS(NS, 'path');
+        c.setAttribute('d', SP);
+        c.setAttribute('class', 'sp');
+        c.setAttribute('transform', 'translate(' + st[0] + ' ' + st[1] + ') scale(' + st[2] + ')');
+        svg.appendChild(c);
+      }
+      for (i = 0; i < dots.length; i++) {
+        st = dots[i];
+        c = document.createElementNS(NS, 'circle');
+        c.setAttribute('cx', String(st[0]));
+        c.setAttribute('cy', String(st[1]));
+        c.setAttribute('r', String(st[2]));
+        c.setAttribute('class', 'dot');
+        svg.appendChild(c);
+      }
+      hero.insertBefore(svg, hero.firstChild);
+    }
+  })();
+
   // ---- 모바일 상단 내비: 가로 스크롤 오른쪽 끝에서 페이드 힌트를 끈다
   var navWrap = document.querySelector('.site-nav-wrap');
   var nav = navWrap ? navWrap.querySelector('.site-nav') : null;
@@ -264,6 +329,25 @@
 
   function getCards() { return Array.prototype.slice.call(grid.querySelectorAll('.deal')); }
 
+  // ---- v12: 기한 한정 카드 자동 숨김 (예: 연말 홈파티 ~2026-12-31)
+  //   · data-expire-kst="2027-01-01" → 2026-12-31 23:59:59 KST 까지 표시, 2027-01-01 00:00 KST 부터 숨김
+  //   · 카드를 지우지 않고 hidden + data-expired="1" 로만 감춰 데이터·SEO 는 그대로 둔다.
+  var expiredAny = (function expireDeals() {
+    var d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    var today = d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+    var list = grid.querySelectorAll('[data-expire-kst]');
+    var changed = false;
+    Array.prototype.forEach.call(list, function (el) {
+      var until = el.getAttribute('data-expire-kst');
+      var expired = !!until && today >= until;
+      el.hidden = expired;
+      if (expired) { el.setAttribute('data-expired', '1'); changed = true; }
+      else el.removeAttribute('data-expired');
+    });
+    document.documentElement.setAttribute('data-expire-day', today);
+    return changed;
+  })();
+
   var catChips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter-cat]'));
   var subChips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter-sub]'));
   var subRow = document.getElementById('sub-filter-row');
@@ -286,6 +370,8 @@
     'daily-essentials': ['daily-essentials'],
     'food-coffee': ['meal-noodles', 'coffee-drinks', 'fresh-produce'],
     'protein-health': ['protein-health'],
+    'appliance-digital': ['appliance-digital'],
+    'home-interior': ['home-interior'],
     'travel-nature': ['travel-nature']
   };
   var SUB_LEAVES = ['meal-noodles', 'coffee-drinks', 'fresh-produce'];
@@ -328,6 +414,7 @@
     var shown = 0;
 
     cards.forEach(function (card) {
+      if (card.getAttribute('data-expired') === '1') { card.classList.add('is-hidden'); return; }
       var cat = card.getAttribute('data-cat');
       var isTravel = card.getAttribute('data-travel') === '1';
       var catOk;
@@ -415,7 +502,6 @@
     });
   }
 
-  // v10: 라이브 로더가 성공했을 때 칩 건수·aria-label 을 실제 카드 기준으로 다시 계산
   function setChipN(sel, n) {
     var chip = document.querySelector(sel);
     if (!chip) return;
@@ -426,62 +512,68 @@
     var chip = document.querySelector(sel);
     if (chip) chip.setAttribute('aria-label', label);
   }
-  function refreshCounts(info) {
-    if (!info || !info.counts) return;
-    var live = info.counts.byCategory || {};
-    var toss = {};
-    var tossTotal = 0;
-    Array.prototype.forEach.call(grid.querySelectorAll('.deal[data-provider="toss"]'), function (c) {
-      var k = c.getAttribute('data-cat') || '';
-      toss[k] = (toss[k] || 0) + 1;
-    });
-    Object.keys(toss).forEach(function (k) { tossTotal += toss[k]; });
-    function liveN(k) { return live[k] || 0; }
-    function sumLeaves(ids) {
-      var n = 0;
-      ids.forEach(function (id) {
-        if (id === 'travel-nature') n += liveN(id);
-        else n += liveN(id) + (toss[id] || 0);
-      });
-      return n;
-    }
-    var travelN = liveN('travel-nature');
-    var livingPlusToss = 0;
-    Object.keys(live).forEach(function (k) { if (k !== 'travel-nature') livingPlusToss += live[k]; });
-    livingPlusToss += tossTotal;
-    var laundry = sumLeaves(['laundry-cleaning']);
-    var daily = sumLeaves(['daily-essentials']);
-    var food = sumLeaves(SUB_LEAVES);
-    var protein = sumLeaves(['protein-health']);
-    var provCoupang = livingPlusToss - tossTotal;
 
-    setChipN('.chip[data-filter-cat="all"]', livingPlusToss);
+  // v10→v12: 칩 건수·aria-label 을 지금 그리드의 카드(라이브+토스 정적, 기한 만료 카드 제외) 기준으로 다시 계산
+  //   · 가전·디지털(appliance-digital)·홈·인테리어(home-interior) 칩은 건수가 0 이면 숨긴다(여행·나들이와 같은 방식).
+  function recountChips() {
+    var byCat = {};
+    var tossTotal = 0, coupangLiving = 0, total = 0, travelN = 0;
+    getCards().forEach(function (card) {
+      if (card.getAttribute('data-expired') === '1') return;
+      var k = card.getAttribute('data-cat') || '';
+      total++;
+      byCat[k] = (byCat[k] || 0) + 1;
+      if (card.getAttribute('data-travel') === '1') { travelN++; return; }
+      if (card.getAttribute('data-provider') === 'toss') tossTotal++;
+      else if (card.getAttribute('data-provider') === 'coupang') coupangLiving++;
+    });
+    var living = total - travelN;
+    function n(k) { return byCat[k] || 0; }
+    var laundry = n('laundry-cleaning');
+    var daily = n('daily-essentials');
+    var meal = n('meal-noodles');
+    var coffee = n('coffee-drinks');
+    var fresh = n('fresh-produce');
+    var food = meal + coffee + fresh;
+    var protein = n('protein-health');
+    var appliance = n('appliance-digital');
+    var home = n('home-interior');
+
+    setChipN('.chip[data-filter-cat="all"]', living);
     setChipN('.chip[data-filter-cat="laundry-cleaning"]', laundry);
     setChipN('.chip[data-filter-cat="daily-essentials"]', daily);
     setChipN('.chip[data-filter-cat="food-coffee"]', food);
     setChipN('.chip[data-filter-cat="protein-health"]', protein);
+    setChipN('.chip[data-filter-cat="appliance-digital"]', appliance);
+    setChipN('.chip[data-filter-cat="home-interior"]', home);
     setChipN('.chip[data-filter-cat="travel-nature"]', travelN);
 
     setAria('.chip[data-filter-cat="laundry-cleaning"]', '세제·청소 ' + laundry + '개만 보기');
     setAria('.chip[data-filter-cat="daily-essentials"]', '욕실·생활 ' + daily + '개만 보기');
-    setAria('.chip[data-filter-cat="food-coffee"]', '간편식·커피 ' + food + '개만 보기 (간편식·라면 ' + sumLeaves(['meal-noodles']) + ' + 커피·음료 ' + sumLeaves(['coffee-drinks']) + ' + 과일·신선식품 ' + sumLeaves(['fresh-produce']) + ')');
+    setAria('.chip[data-filter-cat="food-coffee"]', '간편식·커피 ' + food + '개만 보기 (간편식·라면 ' + meal + ' + 커피·음료 ' + coffee + ' + 과일·신선식품 ' + fresh + ')');
     setAria('.chip[data-filter-cat="protein-health"]', '단백질·건강 ' + protein + '개만 보기');
+    setAria('.chip[data-filter-cat="appliance-digital"]', '가전·디지털 ' + appliance + '개만 보기');
+    setAria('.chip[data-filter-cat="home-interior"]', '홈·인테리어 ' + home + '개만 보기');
     setAria('.chip[data-filter-cat="travel-nature"]', '여행·나들이 ' + travelN + '개만 보기');
 
     setChipN('.chip[data-filter-sub="all"]', food);
-    setChipN('.chip[data-filter-sub="meal-noodles"]', sumLeaves(['meal-noodles']));
-    setChipN('.chip[data-filter-sub="coffee-drinks"]', sumLeaves(['coffee-drinks']));
-    setChipN('.chip[data-filter-sub="fresh-produce"]', sumLeaves(['fresh-produce']));
+    setChipN('.chip[data-filter-sub="meal-noodles"]', meal);
+    setChipN('.chip[data-filter-sub="coffee-drinks"]', coffee);
+    setChipN('.chip[data-filter-sub="fresh-produce"]', fresh);
 
-    setChipN('.chip[data-filter-provider="all"]', livingPlusToss + travelN);
+    setChipN('.chip[data-filter-provider="all"]', total);
     setChipN('.chip[data-filter-provider="toss"]', tossTotal);
-    setChipN('.chip[data-filter-provider="coupang"]', provCoupang);
-    setAria('.chip[data-filter-provider="all"]', '전체 ' + (livingPlusToss + travelN) + '개 보기');
+    setChipN('.chip[data-filter-provider="coupang"]', coupangLiving);
+    setAria('.chip[data-filter-provider="all"]', '전체 ' + total + '개 보기');
     setAria('.chip[data-filter-provider="toss"]', '토스쇼핑 ' + tossTotal + '개만 보기');
-    setAria('.chip[data-filter-provider="coupang"]', '쿠팡 파트너스 ' + provCoupang + '개만 보기');
+    setAria('.chip[data-filter-provider="coupang"]', '쿠팡 파트너스 ' + coupangLiving + '개만 보기');
 
     var travelChip = document.querySelector('.chip[data-filter-cat="travel-nature"]');
     if (travelChip) travelChip.hidden = travelN === 0;
+    var appChip = document.querySelector('.chip[data-filter-cat="appliance-digital"]');
+    if (appChip) appChip.hidden = appliance === 0;
+    var homeChip = document.querySelector('.chip[data-filter-cat="home-interior"]');
+    if (homeChip) homeChip.hidden = home === 0;
   }
 
   catChips.forEach(function (chip) {
@@ -547,10 +639,11 @@
   // v10: 로더가 라이브 카드를 넣고 hotdeal:live 이벤트를 쏘면 칩 건수·필터를 다시 적용
   document.addEventListener('hotdeal:live', function (ev) {
     var d = ev.detail || {};
-    if (d.state === 'live' && d.info) refreshCounts(d.info);
+    if (d.state === 'live') recountChips();
     apply();
     if (d.state === 'live' && window.location.hash) window.setTimeout(flashHash, 60);
   });
 
+  if (expiredAny) recountChips();
   apply();
 })();

@@ -934,3 +934,55 @@ a.tag--cat:hover { background: var(--blue); border-color: var(--blue); color: #f
   .deal { scroll-margin-top: 116px; }
   .sub-sec { scroll-margin-top: 120px; }
 }
+
+/* ================================================================== v12 (2026-12-31)
+   · 연말연시 은은한 새해 톤 — KST 2026-12-31 ~ 2027-01-03 에만 html.is-newyear 로 켜지고 2027-01-04 자동 복귀
+   · 헤더·히어로 배경 + 히어로 상단 인사 배지 + 잔잔한 반짝임 SVG 에만 적용. 카드·가격·버튼·툴바는 무접촉.
+   ======================================================================== */
+html.is-newyear .site-head {
+  background: linear-gradient(90deg, rgba(255,248,231,.95) 0%, rgba(255,255,255,.95) 42%, rgba(250,248,255,.95) 100%);
+  border-bottom-color: #e8d5a8;
+  box-shadow: 0 1px 0 rgba(201,162,74,.16);
+}
+html.is-newyear .hero {
+  border-bottom-color: #ecdfc2;
+  background:
+    radial-gradient(560px 230px at 91% -35%, rgba(214,176,96,.34) 0%, rgba(214,176,96,0) 72%),
+    radial-gradient(460px 210px at 4% -30%, rgba(32,40,92,.07) 0%, rgba(32,40,92,0) 72%),
+    linear-gradient(180deg, #fffdf7 0%, #fbf6ea 58%, #f8f5fb 100%);
+}
+html.is-newyear .hero__in { position: relative; z-index: 1; }
+
+/* 히어로 상단 한 줄 인사 배지 (JS 가 시기에만 삽입) */
+.ny-badge-row { flex: 0 0 100%; margin: 0 0 3px; display: flex; align-items: center; }
+.ny-badge {
+  display: inline-flex; align-items: center; max-width: 100%;
+  padding: 3px 12px; border-radius: 999px; border: 1px solid #e6cf9a;
+  background: linear-gradient(90deg, #fff7e2 0%, #fdf0cf 55%, #f4efff 100%);
+  color: #4b3a1a; font-size: 0.72rem; font-weight: 800; line-height: 1.45;
+  letter-spacing: -0.01em; word-break: keep-all;
+  box-shadow: 0 8px 18px -16px rgba(160,120,30,.8);
+}
+
+/* 히어로 배경 반짝임 SVG — 헤더/히어로 뒤에만, 클릭·스크롤 방해 없음 */
+.ny-sparkles {
+  position: absolute; top: 0; right: 0; height: 100%; width: min(46%, 560px);
+  z-index: 0; pointer-events: none; overflow: visible;
+}
+.ny-sparkles .sp { fill: #c9a24a; opacity: .42; animation: nyTwinkle 4.8s ease-in-out infinite; }
+.ny-sparkles .sp:nth-child(3n+1) { animation-duration: 5.6s; animation-delay: -1.2s; }
+.ny-sparkles .sp:nth-child(3n+2) { animation-duration: 6.4s; animation-delay: -2.6s; }
+.ny-sparkles .dot { fill: #e2c47c; opacity: .5; animation: nyTwinkle 5.2s ease-in-out infinite; }
+.ny-sparkles .dot:nth-child(3n) { animation-duration: 6.8s; animation-delay: -3.1s; }
+@keyframes nyTwinkle { 0%, 100% { opacity: .2; } 50% { opacity: .72; } }
+@media (prefers-reduced-motion: reduce) {
+  .ny-sparkles .sp, .ny-sparkles .dot { animation: none !important; opacity: .42; }
+}
+
+@media (max-width: 640px) {
+  .ny-badge { font-size: 0.67rem; padding: 2px 10px; }
+  /* v12: 카테고리 칩(가전·디지털·홈·인테리어 추가로 7개)이 390px에서도 잘림 없이 wrap 되도록 */
+  .chip-row { align-items: flex-start; }
+  .chips { flex-wrap: wrap; overflow-x: visible; row-gap: 5px; }
+  .chips-wrap::after { display: none; }
+}
