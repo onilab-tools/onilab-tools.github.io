@@ -1,4 +1,6 @@
-/* 오늘핫딜 v5.1 — 상단 내비·카테고리 칩 페이드 힌트 + 실제 조회수 배지(외부 공개 카운터, 같은 기기 KST 하루 1회 hit) + 메인 허브 실시간 검색·카테고리 필터·플랫폼 필터 (바닐라 JS, 의존성 없음) */
+/* 오늘핫딜 v9 — 상단 내비·카테고리 칩 페이드 힌트 + 실제 조회수 배지(외부 공개 카운터, 같은 기기 KST 하루 1회 hit)
+   + 메인 허브 실시간 검색·카테고리(세부 포함)·플랫폼 필터 + 번호 바로 찾기(25·025·#25·25번)
+   + 카드 '링크 복사'(#deal-XX) + #deal-XX 앵커 하이라이트 (바닐라 JS, 의존성 없음) */
 (function () {
   'use strict';
 
@@ -138,36 +140,158 @@
     updateChipFade();
   });
 
+  // ---- v9: 빠른 바로가기 칩 가로 스크롤 — 우측 끝까지 스크롤하면 페이드 힌트를 끈다
+  var quickWrap = document.querySelector('.quickbar__wrap');
+  if (quickWrap) {
+    var quickList = quickWrap.querySelector('.quickbar__list');
+    if (quickList) {
+      var updateQuickFade = function () {
+        var atEnd = quickList.scrollLeft + quickList.clientWidth >= quickList.scrollWidth - 2;
+        quickWrap.classList.toggle('is-end', atEnd);
+      };
+      quickList.addEventListener('scroll', updateQuickFade, { passive: true });
+      window.addEventListener('resize', updateQuickFade);
+      updateQuickFade();
+    }
+  }
+
+  // ---- v9: 링크 복사 토스트 + #deal-XX 앵커 하이라이트 (메인·카테고리 페이지 공통)
+  var HUB_URL = 'https://onilab-tools.github.io/hotdeal/';
+  var toastEl = document.getElementById('copy-toast');
+  var toastTimer = null;
+
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 1900);
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.deal__copy'), function (btn) {
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var id = btn.getAttribute('data-copy-id');
+      if (!id) return;
+      var url = HUB_URL + '#' + id;
+      var label = btn.querySelector('.deal__copy-t');
+      copyText(url, function (ok) {
+        if (ok) {
+          btn.classList.add('is-copied');
+          if (label) label.textContent = '복사됨!';
+          showToast('링크 복사 완료 · ' + url);
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function () {
+            btn.classList.remove('is-copied');
+            if (label) label.textContent = '링크 복사';
+          }, 1700);
+        } else {
+          showToast('복사가 막혀 있어요 · 주소창에 ' + url + ' 를 입력해 주세요');
+        }
+      });
+    });
+  });
+
+  function flashHash() {
+    var h = window.location.hash || '';
+    var m = /^#(deal-\d{2})$/.exec(h);
+    if (!m) return;
+    var el = document.getElementById(m[1]);
+    if (!el) return;
+    el.classList.remove('is-flash');
+    void el.offsetWidth; // 애니메이션 재시작
+    el.classList.add('is-flash');
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); }
+    setTimeout(function () { el.classList.remove('is-flash'); }, 2400);
+  }
+  window.addEventListener('hashchange', flashHash);
+  if (window.location.hash) window.setTimeout(flashHash, 80);
+
   var grid = document.getElementById('deals-grid');
   if (!grid) return;
 
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.deal'));
   var catChips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter-cat]'));
+  var subChips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter-sub]'));
+  var subRow = document.getElementById('sub-filter-row');
   var provChips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter-provider]'));
   var input = document.getElementById('q');
   var clearBtn = document.getElementById('q-clear');
   var countEl = document.getElementById('result-count');
   var empty = document.getElementById('empty');
+  var emptyTitle = document.getElementById('empty-title');
+  var emptyDesc = document.getElementById('empty-desc');
   var resetBtn = document.getElementById('reset-filter');
   var total = cards.length;
-  var state = { cat: 'all', provider: 'all', q: '' };
+  var state = { cat: 'all', sub: 'all', provider: 'all', q: '' };
+
+  // 상단 내비의 페이지 카테고리 이름 = 필터 칩 이름.
+  // '간편식·커피'만 세부 칩(간편식·라면 / 커피·음료 / 과일·신선식품)을 연다.
+  var CAT_GROUP = {
+    'laundry-cleaning': ['laundry-cleaning'],
+    'daily-essentials': ['daily-essentials'],
+    'food-coffee': ['meal-noodles', 'coffee-drinks', 'fresh-produce'],
+    'protein-health': ['protein-health']
+  };
 
   function norm(s) {
     return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
   }
 
+  // "25" · "025" · "#25" · "25번" · "#25번" → 25 (번호로 바로 찾기)
+  function numQuery(q) {
+    var m = /^#?\s*0*(\d{1,2})\s*번?$/.exec(q);
+    if (!m) return null;
+    var n = parseInt(m[1], 10);
+    return n > 0 ? n : null;
+  }
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
   function apply() {
     var q = norm(state.q);
-    var terms = q ? q.split(' ').filter(Boolean) : [];
+    var num = q ? numQuery(q) : null;
+    var terms = (q && num === null) ? q.split(' ').filter(Boolean) : [];
+    var allowed = state.cat === 'all' ? null : CAT_GROUP[state.cat];
+    if (allowed && state.cat === 'food-coffee' && state.sub !== 'all') allowed = [state.sub];
     var shown = 0;
 
     cards.forEach(function (card) {
-      var catOk = state.cat === 'all' || card.getAttribute('data-cat') === state.cat;
+      var catOk = !allowed || allowed.indexOf(card.getAttribute('data-cat')) !== -1;
       var provOk = state.provider === 'all' || card.getAttribute('data-provider') === state.provider;
-      var text = card.getAttribute('data-q') || '';
       var qOk = true;
-      for (var i = 0; i < terms.length; i++) {
-        if (text.indexOf(terms[i]) === -1) { qOk = false; break; }
+      if (num !== null) {
+        qOk = card.id === 'deal-' + pad2(num);
+      } else if (terms.length) {
+        var text = card.getAttribute('data-q') || '';
+        for (var i = 0; i < terms.length; i++) {
+          if (text.indexOf(terms[i]) === -1) { qOk = false; break; }
+        }
       }
       var ok = catOk && provOk && qOk;
       card.classList.toggle('is-hidden', !ok);
@@ -178,12 +302,42 @@
     if (empty) empty.hidden = shown !== 0;
     grid.hidden = shown === 0;
     if (clearBtn) clearBtn.hidden = !state.q;
+    if (shown === 0 && emptyTitle && emptyDesc) {
+      if (num !== null) {
+        emptyTitle.textContent = num + '번 상품이 없습니다.';
+        emptyDesc.textContent = '번호는 01~' + pad2(total) + '까지 있어요. 다른 번호나 상품명을 검색해 보세요.';
+      } else {
+        emptyTitle.textContent = '조건에 맞는 상품이 없습니다.';
+        emptyDesc.textContent = '검색어를 줄이거나 다른 카테고리·플랫폼을 골라 보세요.';
+      }
+    }
+  }
+
+  function syncSubRow() {
+    var food = state.cat === 'food-coffee';
+    if (subRow) subRow.hidden = !food;
   }
 
   function selectCat(value) {
     state.cat = value;
+    if (value !== 'food-coffee') state.sub = 'all';
     catChips.forEach(function (c) {
       var on = c.getAttribute('data-filter-cat') === value;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    subChips.forEach(function (c) {
+      var on = c.getAttribute('data-filter-sub') === state.sub;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    syncSubRow();
+  }
+
+  function selectSub(value) {
+    state.sub = value;
+    subChips.forEach(function (c) {
+      var on = c.getAttribute('data-filter-sub') === value;
       c.classList.toggle('is-active', on);
       c.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
@@ -201,6 +355,13 @@
   catChips.forEach(function (chip) {
     chip.addEventListener('click', function () {
       selectCat(chip.getAttribute('data-filter-cat'));
+      apply();
+    });
+  });
+
+  subChips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      selectSub(chip.getAttribute('data-filter-sub'));
       apply();
     });
   });
