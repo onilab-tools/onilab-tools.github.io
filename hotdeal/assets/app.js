@@ -87,6 +87,8 @@
     else if (notrackParam === '0' || notrackParam === 'false') writeNotrackFlag(false);
     var notrack = notrackParam === '1' || notrackParam === 'true' || readNotrackFlag();
     if (notrack) el.setAttribute('data-views-notrack', '1');
+    // v13: 채널·클릭 추적 모듈도 같은 notrack 판정을 쓰도록 html 에 남긴다('1' 이면 어떤 hit 도 금지)
+    document.documentElement.setAttribute('data-hd-notrack', notrack ? '1' : '0');
 
     function readCounter(url) {
       var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
@@ -329,6 +331,429 @@
   }
   window.addEventListener('hashchange', flashHash);
   if (window.location.hash) window.setTimeout(flashHash, 80);
+
+  // ---- v13: 유입 채널·제휴 아웃바운드 클릭 추적(무쿠키·개인정보 0) + 관리자용 읽기 전용 통계(?stats=1)
+  //   · 유입 채널: ?src=(tistory|threads|instagram|search|direct) 우선 → 없으면 document.referrer 자동 판별
+  //       - 같은 세션(sessionStorage 'hotdeal:src-sent')에는 1번만 집계
+  //       - Abacus onilab-hotdeal: src-YYYY-MM-DD-{channel} · src-total-{channel}
+  //   · 제휴 클릭: document 위임 — 쿠팡(*.coupang.com) / 토스(toss.shopping·*.toss.im) 링크 클릭 시
+  //       - click-YYYY-MM-DD-{coupang|toss} · click-total-{coupang|toss} · 카드 안이면 item-{dealId}(카드 id 또는 data-deal-id)
+  //       - Abacus /hit 는 GET 만 지원(POST 는 308) → fetch(keepalive) GET 로 비차단 전송
+  //   · ?notrack=1 또는 localStorage 'hotdeal:notrack'==='1' 이면 어떤 hit 도 보내지 않는다(v11 규칙 그대로)
+  //   · ?stats=1 이면 상단에 읽기 전용 요약 카드(조회·채널별 조회·플랫폼 클릭·전환율, 상품별 클릭은 버튼으로)를 띄운다 — get 만 사용
+  (function v13Tracking() {
+    var el = document.getElementById('site-views');
+    if (!el || typeof fetch !== 'function') return;
+    var ns = el.getAttribute('data-views-ns');
+    var api = el.getAttribute('data-views-api');
+    if (!ns || !api) return;
+
+    var NOTRACK_KEY = 'hotdeal:notrack';
+    var SRC_SENT_KEY = 'hotdeal:src-sent';
+    var TIMEOUT_MS = 7000;
+    var CHANNELS = ['tistory', 'threads', 'instagram', 'search', 'direct'];
+    var CHANNEL_LABEL = { tistory: '티스토리', threads: '스레드', instagram: '인스타그램', search: '검색', direct: '직접·기타' };
+    var CHANNEL_DOT = { tistory: '#e8590c', threads: '#0a1730', instagram: '#c2255c', search: '#2f6bff', direct: '#8a9bb5' };
+
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+    // KST(UTC+9) 기준 오늘 날짜 YYYY-MM-DD
+    function kstDay() {
+      var d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+      return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+    }
+
+    function queryParam(name) {
+      var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(window.location.search || '');
+      if (!m) return null;
+      try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return m[1]; }
+    }
+
+    function delay(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+
+    // v11 규칙과 같은 기준 — viewsCounter 가 html[data-hd-notrack] 에 계산 결과를 남긴다.
+    function isNotrack() {
+      var flag = document.documentElement.getAttribute('data-hd-notrack');
+      if (flag === '1') return true;
+      if (flag === '0') return false;
+      var v = queryParam('notrack');
+      v = v ? v.toLowerCase() : '';
+      if (v === '1' || v === 'true') return true;
+      if (v === '0' || v === 'false') return false;
+      try { return window.localStorage.getItem(NOTRACK_KEY) === '1'; } catch (e) { return false; }
+    }
+
+    // ---- Abacus 공개 카운터 읽기(get) — 404 는 아직 기록 없는 키 = 0회(서비스 오류 아님). 실패는 throw.
+    //      429(레이트리밋: IP당 30회/10초)면 Retry-After 만큼 기다려 retries 번까지 다시 읽는다.
+    function abacusGet(key, retries) {
+      var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS) : null;
+      var opts = { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store' };
+      if (ctrl) opts.signal = ctrl.signal;
+      var url = api + '/get/' + encodeURIComponent(ns) + '/' + encodeURIComponent(key);
+      return fetch(url, opts).then(function (res) {
+        if (timer) clearTimeout(timer);
+        if (res.status === 404) return 0;
+        if (res.status === 429) {
+          var wait = 3;
+          try { var ra = parseInt(res.headers.get('Retry-After'), 10); if (ra > 0 && ra <= 15) wait = ra; } catch (e) {}
+          if (retries > 0) return delay(wait * 1000).then(function () { return abacusGet(key, retries - 1); });
+          throw new Error('counter HTTP 429');
+        }
+        if (!res.ok) throw new Error('counter HTTP ' + res.status);
+        return res.json().then(function (body) {
+          if (!body || typeof body.value !== 'number' || !isFinite(body.value) || body.value < 0) throw new Error('counter bad payload');
+          return Math.floor(body.value);
+        });
+      }, function (err) {
+        if (timer) clearTimeout(timer);
+        throw err;
+      });
+    }
+
+    // ---- Abacus hit — 결과값은 쓰지 않고, 실패해도 조용히 넘어간다(페이지 동작·콘솔 에러 0).
+    function abacusHit(key) {
+      if (isNotrack()) return; // ?notrack=1 → 절대 hit 금지
+      if (!/^[A-Za-z0-9_.-]{3,64}$/.test(key)) return; // Abacus 키 규칙
+      try {
+        var url = api + '/hit/' + encodeURIComponent(ns) + '/' + encodeURIComponent(key);
+        var p = fetch(url, { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store', keepalive: true });
+        if (p && typeof p.then === 'function') p.then(function () {}, function () {});
+      } catch (e) { /* 추적 실패가 페이지를 막지 않는다 */ }
+    }
+
+    // ---- 1) 유입 채널 추적 — ?src= 우선, 없으면 document.referrer 자동 판별
+    function channelFromSrc(raw) {
+      if (!raw) return null;
+      var v = String(raw).toLowerCase().replace(/^\s+|\s+$/g, '');
+      if (v === 'insta' || v === 'ig') v = 'instagram';
+      else if (v === 'thread' || v === 'threads.net' || v === 'threads.com') v = 'threads';
+      else if (v === 'tistory.com' || v === 'blog') v = 'tistory';
+      else if (v === 'naver' || v === 'google' || v === 'daum' || v === 'bing') v = 'search';
+      return CHANNELS.indexOf(v) !== -1 ? v : null;
+    }
+
+    function channelFromReferrer(ref) {
+      if (!ref) return 'direct';
+      var host = '';
+      try { host = new URL(ref).hostname.toLowerCase(); } catch (e) { return 'direct'; }
+      if (!host) return 'direct';
+      var here = String(window.location.hostname || '').toLowerCase();
+      if (host === here || host === 'onilab-tools.github.io') return 'direct'; // 사이트 안 이동은 새 유입이 아님
+      if (host === 'tistory.com' || /\.tistory\.com$/.test(host)) return 'tistory';
+      if (host === 'threads.com' || /\.threads\.com$/.test(host) || host === 'threads.net' || /\.threads\.net$/.test(host)) return 'threads';
+      if (host === 'instagram.com' || /\.instagram\.com$/.test(host)) return 'instagram';
+      if (host === 'naver.com' || /\.naver\.com$/.test(host)) return 'search';
+      if (host === 'daum.net' || /\.daum\.net$/.test(host) || host === 'bing.com' || /\.bing\.com$/.test(host)) return 'search';
+      if (/(^|\.)google\.[a-z]{2,}(\.[a-z]{2,})?$/.test(host)) return 'search';
+      return 'direct';
+    }
+
+    function trackSource() {
+      if (isNotrack()) return; // notrack 이면 채널 집계도 하지 않는다
+      try { if (window.sessionStorage.getItem(SRC_SENT_KEY)) return; } catch (e) { /* sessionStorage 불가 환경은 계속 */ }
+      var ch = channelFromSrc(queryParam('src')) || channelFromReferrer(document.referrer) || 'direct';
+      try { window.sessionStorage.setItem(SRC_SENT_KEY, ch); } catch (e) {}
+      var day = kstDay();
+      abacusHit('src-' + day + '-' + ch);
+      abacusHit('src-total-' + ch);
+    }
+    trackSource();
+
+    // ---- 2) 제휴 아웃바운드 클릭 추적 — document 위임(라이브 로더가 나중에 넣는 카드까지 포함)
+    //       실제 페이지의 토스 링크는 toss.shopping(예: https://toss.shopping/_m/...) 이라 toss.shopping 도 포함한다.
+    function platformFromHref(href) {
+      var u;
+      try { u = new URL(href, window.location.href); } catch (e) { return null; }
+      if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+      var h = u.hostname.toLowerCase();
+      if (h === 'coupang.com' || /\.coupang\.com$/.test(h)) return 'coupang';
+      if (h === 'toss.im' || /\.toss\.im$/.test(h) || h === 'toss.shopping' || /\.toss\.shopping$/.test(h)) return 'toss';
+      return null;
+    }
+
+    function closestDealId(node) {
+      while (node && node !== document) {
+        if (node.nodeType === 1) {
+          if (node.hasAttribute('data-deal-id')) return node.getAttribute('data-deal-id');
+          if (node.classList && node.classList.contains('deal') && node.id) return node.id;
+        }
+        node = node.parentNode;
+      }
+      return null;
+    }
+
+    function trackOutboundClick(ev) {
+      var node = ev.target;
+      var a = null;
+      while (node && node !== document) {
+        if (node.nodeType === 1 && node.tagName === 'A' && node.getAttribute('href')) { a = node; break; }
+        node = node.parentNode;
+      }
+      if (!a) return;
+      var platform = platformFromHref(a.getAttribute('href'));
+      if (!platform) return;
+      if (isNotrack()) return; // ?notrack=1 → 절대 hit 금지
+      var day = kstDay();
+      abacusHit('click-' + day + '-' + platform);
+      abacusHit('click-total-' + platform);
+      var id = closestDealId(a);
+      if (id) abacusHit('item-' + id);
+    }
+
+    document.addEventListener('click', trackOutboundClick, true);
+    document.addEventListener('auxclick', function (ev) { if (ev.button === 1) trackOutboundClick(ev); }, true);
+
+    // ---- 3) 관리자용 통계(?stats=1) — get 만 사용하는 읽기 전용 요약 카드
+    function mountStats() {
+      var main = document.querySelector('main');
+      if (!main || document.getElementById('hd-stats')) return;
+      var day = kstDay();
+      var notrack = isNotrack();
+
+      var css = [
+        '.hdstats-wrap{margin-top:18px}',
+        '.hdstats{background:#fff;border:1px solid var(--line-strong,#c3d1e6);border-left:5px solid var(--blue,#1b54e0);border-radius:18px;box-shadow:0 26px 60px -50px rgba(13,38,92,.6);padding:18px 22px 20px;color:var(--ink,#0a1730)}',
+        '.hdstats__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}',
+        '.hdstats__title{margin:0;font-family:var(--serif,Georgia,serif);font-size:1.2rem;font-weight:800;letter-spacing:-.02em;color:var(--ink,#0a1730);line-height:1.35}',
+        '.hdstats__pill{display:inline-block;margin-left:6px;vertical-align:middle;padding:2px 9px;border-radius:999px;background:var(--blue-tint,#eaf2ff);color:var(--blue-deep,#0f3aa8);font-family:var(--sans,sans-serif);font-size:.68rem;font-weight:800;letter-spacing:.02em}',
+        '.hdstats__sub{margin:4px 0 0;font-size:.76rem;color:var(--muted,#5a6b85);line-height:1.55}',
+        '.hdstats__sub strong{color:var(--ink,#0a1730)}',
+        '.hdstats__btn{appearance:none;border:1.5px solid var(--line-strong,#c3d1e6);background:#fff;color:var(--blue-deep,#0f3aa8);font-size:.78rem;font-weight:800;border-radius:999px;padding:6px 14px;cursor:pointer;white-space:nowrap;line-height:1.4}',
+        '.hdstats__btn:hover{background:var(--blue-tint,#eaf2ff)}',
+        '.hdstats__btn[disabled]{opacity:.55;cursor:default}',
+        '.hdstats__kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 12px}',
+        '.hdstats__kpi{background:var(--paper-soft,#f5f8fd);border:1px solid var(--line,#dde5f1);border-radius:12px;padding:9px 11px;min-width:0}',
+        '.hdstats__kpi-k{display:block;font-size:.68rem;font-weight:700;color:var(--muted,#5a6b85);line-height:1.35;word-break:keep-all}',
+        '.hdstats__kpi-v{display:block;margin-top:2px;font-size:1.28rem;font-weight:800;color:var(--ink,#0a1730);line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.02em}',
+        '.hdstats__kpi--accent{background:var(--blue-tint,#eaf2ff);border-color:#c9dbff}',
+        '.hdstats__kpi--accent .hdstats__kpi-v{color:var(--blue-deep,#0f3aa8)}',
+        '.hdstats__cols{display:grid;grid-template-columns:1.05fr 1fr;gap:12px}',
+        '.hdstats__block{border:1px solid var(--line,#dde5f1);border-radius:14px;padding:12px 14px;min-width:0}',
+        '.hdstats__block--items{margin-top:12px}',
+        '.hdstats__block h3{margin:0 0 8px;font-size:.86rem;font-weight:800;color:var(--ink,#0a1730);letter-spacing:-.01em}',
+        '.hdstats__hint{margin-left:4px;font-size:.66rem;font-weight:700;color:var(--muted,#5a6b85)}',
+        '.hdstats__block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}',
+        '.hdstats__block-head h3{margin:0}',
+        '.hdstats__tbl{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}',
+        '.hdstats__tbl th,.hdstats__tbl td{padding:6px 4px;border-bottom:1px dashed var(--line,#dde5f1);text-align:right;white-space:nowrap}',
+        '.hdstats__tbl thead th{font-size:.68rem;font-weight:800;color:var(--muted,#5a6b85);border-bottom:1px solid var(--line-strong,#c3d1e6)}',
+        '.hdstats__tbl th:first-child,.hdstats__tbl td:first-child{text-align:left;padding-left:0}',
+        '.hdstats__tbl tbody th{font-weight:700;color:var(--text,#1e2b42)}',
+        '.hdstats__tbl tbody td{font-weight:800;color:var(--ink,#0a1730)}',
+        '.hdstats__tbl tbody tr:last-child th,.hdstats__tbl tbody tr:last-child td{border-bottom:0}',
+        '.hdstats__tbl .is-null{color:var(--muted,#5a6b85);font-weight:600}',
+        '.hdstats__dot{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:6px;vertical-align:1px}',
+        '.hdstats__note{margin:8px 0 0;font-size:.7rem;color:var(--muted,#5a6b85);line-height:1.55}',
+        '.hdstats__msg{margin:8px 0 0;font-size:.74rem;color:var(--muted,#5a6b85);line-height:1.55}',
+        '.hdstats__items{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:2px}',
+        '.hdstats__item{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:.8rem;padding:4px 0;border-bottom:1px dashed var(--line,#dde5f1)}',
+        '.hdstats__item:last-child{border-bottom:0}',
+        '.hdstats__rank{font-weight:800;color:var(--blue,#1b54e0);font-variant-numeric:tabular-nums}',
+        '.hdstats__item-n{color:var(--text,#1e2b42);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}',
+        '.hdstats__item-n:hover{text-decoration:underline}',
+        '.hdstats__item-c{font-weight:800;color:var(--ink,#0a1730);font-variant-numeric:tabular-nums;white-space:nowrap}',
+        '@media (max-width:900px){.hdstats__kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.hdstats__cols{grid-template-columns:1fr}}',
+        '@media (max-width:560px){.hdstats{padding:14px 14px 16px}.hdstats__kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hdstats__tbl{font-size:.78rem}.hdstats__tbl th,.hdstats__tbl td{padding:5px 3px}}'
+      ].join('\n');
+      var styleEl = document.createElement('style');
+      styleEl.id = 'hd-stats-style';
+      styleEl.textContent = css;
+      document.head.appendChild(styleEl);
+
+      var chRows = '';
+      for (var c = 0; c < CHANNELS.length; c++) {
+        var ch = CHANNELS[c];
+        chRows += '<tr><th scope="row"><span class="hdstats__dot" style="background:' + CHANNEL_DOT[ch] + '" aria-hidden="true"></span>' + CHANNEL_LABEL[ch] + '</th>' +
+          '<td data-hdst-val="src-today-' + ch + '">—</td><td data-hdst-val="src-total-' + ch + '">—</td></tr>';
+      }
+
+      var wrapEl = document.createElement('div');
+      wrapEl.className = 'wrap hdstats-wrap';
+      wrapEl.innerHTML =
+        '<section class="hdstats" id="hd-stats" role="region" aria-labelledby="hd-stats-title" data-stats-state="loading">' +
+          '<div class="hdstats__head">' +
+            '<div>' +
+              '<h2 class="hdstats__title" id="hd-stats-title">오늘핫딜 통계 <span class="hdstats__pill">관리자 읽기 전용</span></h2>' +
+              '<p class="hdstats__sub">기준 <strong>' + day + '</strong> (KST) · Abacus 공개 카운터 <code>get</code> 값만 읽습니다 · <span data-hdst-note="mode">' + (notrack ? 'notrack 모드 — hit 없음' : '일반 모드 — 이 접속이 조회수에 포함될 수 있음') + '</span></p>' +
+            '</div>' +
+            '<button type="button" class="hdstats__btn" data-hdst-btn="refresh">새로고침</button>' +
+          '</div>' +
+          '<div class="hdstats__kpis">' +
+            '<div class="hdstats__kpi"><span class="hdstats__kpi-k">오늘 조회수</span><span class="hdstats__kpi-v" data-hdst-val="pv-today">—</span></div>' +
+            '<div class="hdstats__kpi"><span class="hdstats__kpi-k">누적 조회수</span><span class="hdstats__kpi-v" data-hdst-val="pv-total">—</span></div>' +
+            '<div class="hdstats__kpi"><span class="hdstats__kpi-k">오늘 클릭 (쿠팡+토스)</span><span class="hdstats__kpi-v" data-hdst-val="click-today">—</span></div>' +
+            '<div class="hdstats__kpi"><span class="hdstats__kpi-k">누적 클릭 (쿠팡+토스)</span><span class="hdstats__kpi-v" data-hdst-val="click-total">—</span></div>' +
+            '<div class="hdstats__kpi hdstats__kpi--accent"><span class="hdstats__kpi-k">오늘 전환율 (클릭÷조회)</span><span class="hdstats__kpi-v" data-hdst-val="conv-today">—</span></div>' +
+            '<div class="hdstats__kpi hdstats__kpi--accent"><span class="hdstats__kpi-k">누적 전환율 (클릭÷조회)</span><span class="hdstats__kpi-v" data-hdst-val="conv-total">—</span></div>' +
+          '</div>' +
+          '<div class="hdstats__cols">' +
+            '<div class="hdstats__block">' +
+              '<h3>유입 채널별 조회수 <span class="hdstats__hint">세션당 1회</span></h3>' +
+              '<table class="hdstats__tbl"><thead><tr><th scope="col">채널</th><th scope="col">오늘</th><th scope="col">누적</th></tr></thead><tbody>' + chRows + '</tbody></table>' +
+            '</div>' +
+            '<div class="hdstats__block">' +
+              '<h3>제휴 클릭 · 전환</h3>' +
+              '<table class="hdstats__tbl"><thead><tr><th scope="col">플랫폼</th><th scope="col">오늘 클릭</th><th scope="col">누적 클릭</th><th scope="col">오늘 전환</th><th scope="col">누적 전환</th></tr></thead><tbody>' +
+                '<tr><th scope="row"><span class="hdstats__dot" style="background:#d9480f" aria-hidden="true"></span>쿠팡</th><td data-hdst-val="click-today-coupang">—</td><td data-hdst-val="click-total-coupang">—</td><td data-hdst-val="conv-today-coupang">—</td><td data-hdst-val="conv-total-coupang">—</td></tr>' +
+                '<tr><th scope="row"><span class="hdstats__dot" style="background:#1b54e0" aria-hidden="true"></span>토스</th><td data-hdst-val="click-today-toss">—</td><td data-hdst-val="click-total-toss">—</td><td data-hdst-val="conv-today-toss">—</td><td data-hdst-val="conv-total-toss">—</td></tr>' +
+              '</tbody></table>' +
+              '<p class="hdstats__note">전환율 = 클릭 ÷ 조회수(오늘 클릭÷오늘 조회수, 누적 클릭÷누적 조회수). 조회수는 기기·브라우저당 하루 1회, 채널 조회는 세션당 1회 집계라 참고 지표입니다.</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="hdstats__block hdstats__block--items">' +
+            '<div class="hdstats__block-head"><h3>상품별 누적 클릭 상위</h3><button type="button" class="hdstats__btn" data-hdst-btn="load-items">상품별 클릭 불러오기</button></div>' +
+            '<p class="hdstats__msg" data-hdst-msg="items" role="status" aria-live="polite">버튼을 누르면 이 페이지의 상품 카드마다 <code>item-{id}</code> 카운터를 get으로 하나씩 읽습니다(카드 수만큼 요청 · 약 0.4초 간격).</p>' +
+            '<ol class="hdstats__items" data-hdst-list="items"></ol>' +
+          '</div>' +
+        '</section>';
+
+      main.insertBefore(wrapEl, main.firstChild);
+      var panel = wrapEl.querySelector('#hd-stats');
+
+      var baseKeys = ['pv-' + day, 'pv-total'];
+      for (var k = 0; k < CHANNELS.length; k++) baseKeys.push('src-' + day + '-' + CHANNELS[k], 'src-total-' + CHANNELS[k]);
+      baseKeys.push('click-' + day + '-coupang', 'click-total-coupang', 'click-' + day + '-toss', 'click-total-toss');
+
+      function fmt(n) { try { return Number(n).toLocaleString('ko-KR'); } catch (e) { return String(n); } }
+      function sum2(a, b) { return (a == null || b == null) ? null : a + b; }
+      function pct(click, view) {
+        if (click == null || view == null || view <= 0) return null;
+        return (Math.round((click / view) * 1000) / 10).toFixed(1) + '%';
+      }
+      function setNum(key, v) {
+        var node = panel.querySelector('[data-hdst-val="' + key + '"]');
+        if (!node) return;
+        if (v == null) { node.textContent = '—'; node.classList.add('is-null'); }
+        else { node.textContent = fmt(v); node.classList.remove('is-null'); }
+      }
+      function setStr(key, s) {
+        var node = panel.querySelector('[data-hdst-val="' + key + '"]');
+        if (!node) return;
+        if (s == null) { node.textContent = '—'; node.classList.add('is-null'); }
+        else { node.textContent = s; node.classList.remove('is-null'); }
+      }
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      var loadSeq = 0;
+      function loadBase() {
+        var seq = ++loadSeq;
+        var btn = panel.querySelector('[data-hdst-btn="refresh"]');
+        if (btn) btn.disabled = true;
+        var jobs = baseKeys.map(function (key) {
+          return abacusGet(key, 0).then(function (v) { return v; }, function () { return null; });
+        });
+        Promise.all(jobs).then(function (vals) {
+          if (seq !== loadSeq) return; // 늦게 온 이전 응답은 버린다
+          var v = {};
+          for (var i = 0; i < baseKeys.length; i++) v[baseKeys[i]] = vals[i];
+          var pvT = v['pv-' + day], pvAll = v['pv-total'];
+          var cqT = v['click-' + day + '-coupang'], cqAll = v['click-total-coupang'];
+          var tsT = v['click-' + day + '-toss'], tsAll = v['click-total-toss'];
+          var cT = sum2(cqT, tsT), cAll = sum2(cqAll, tsAll);
+          setNum('pv-today', pvT); setNum('pv-total', pvAll);
+          setNum('click-today', cT); setNum('click-total', cAll);
+          setStr('conv-today', pct(cT, pvT)); setStr('conv-total', pct(cAll, pvAll));
+          for (var c2 = 0; c2 < CHANNELS.length; c2++) {
+            var chn = CHANNELS[c2];
+            setNum('src-today-' + chn, v['src-' + day + '-' + chn]);
+            setNum('src-total-' + chn, v['src-total-' + chn]);
+          }
+          setNum('click-today-coupang', cqT); setNum('click-total-coupang', cqAll);
+          setNum('click-today-toss', tsT); setNum('click-total-toss', tsAll);
+          setStr('conv-today-coupang', pct(cqT, pvT)); setStr('conv-total-coupang', pct(cqAll, pvAll));
+          setStr('conv-today-toss', pct(tsT, pvT)); setStr('conv-total-toss', pct(tsAll, pvAll));
+          panel.setAttribute('data-stats-state', 'ready');
+          panel.setAttribute('data-stats-day', day);
+          if (btn) btn.disabled = false;
+        }, function () { if (btn) btn.disabled = false; });
+      }
+
+      function collectItems() {
+        var cards = document.querySelectorAll('.deal[id]');
+        var seen = {}, out = [];
+        Array.prototype.forEach.call(cards, function (card) {
+          var id = card.getAttribute('data-deal-id') || card.id || '';
+          if (!id || seen[id]) return;
+          if (!/^[A-Za-z0-9_-]{1,59}$/.test(id)) return; // item-{id} 가 Abacus 키 규칙(3~64자, A-Za-z0-9_.-)을 만족하도록
+          seen[id] = 1;
+          var nameEl = card.querySelector('.deal__name');
+          var noEl = card.querySelector('.deal__no');
+          out.push({
+            id: id,
+            name: nameEl ? String(nameEl.textContent || '').replace(/\s+/g, ' ').trim() : id,
+            no: noEl ? String(noEl.textContent || '').replace(/\s+/g, ' ').trim() : ''
+          });
+        });
+        return out;
+      }
+
+      var itemsRunning = false;
+      function loadItems() {
+        if (itemsRunning) return;
+        var btn = panel.querySelector('[data-hdst-btn="load-items"]');
+        var msg = panel.querySelector('[data-hdst-msg="items"]');
+        var listEl = panel.querySelector('[data-hdst-list="items"]');
+        var items = collectItems();
+        if (!items.length) { msg.textContent = '이 페이지에는 상품 카드가 없습니다.'; return; }
+        itemsRunning = true;
+        if (btn) btn.disabled = true;
+        listEl.innerHTML = '';
+        panel.removeAttribute('data-items-state');
+        var results = [], idx = 0, started = Date.now();
+        var total = items.length;
+        msg.textContent = '0 / ' + total + ' 읽는 중… (약 ' + Math.ceil(total * 0.42) + '초)';
+        function finish() {
+          itemsRunning = false;
+          if (btn) btn.disabled = false;
+          var hits = [], failed = 0;
+          for (var i = 0; i < results.length; i++) {
+            if (results[i].v == null) failed++;
+            else if (results[i].v > 0) hits.push(results[i]);
+          }
+          hits.sort(function (a, b) { return b.v - a.v; });
+          if (!hits.length) {
+            msg.textContent = total + '개 상품 모두 누적 클릭 0회' + (failed ? ' · 읽기 실패 ' + failed + '건' : '') + ' — 클릭이 쌓이면 여기에 표시됩니다.';
+            panel.setAttribute('data-items-state', 'ready');
+            return;
+          }
+          var top = hits.slice(0, 10), html = '';
+          for (var j = 0; j < top.length; j++) {
+            var it = top[j].it;
+            var label = (it.no ? it.no + ' · ' : '') + it.name;
+            html += '<li class="hdstats__item"><span class="hdstats__rank">' + (j + 1) + '</span>' +
+              '<a class="hdstats__item-n" href="#' + esc(it.id) + '" title="' + esc(label) + '">' + esc(label) + '</a>' +
+              '<span class="hdstats__item-c">' + fmt(top[j].v) + '클릭</span></li>';
+          }
+          listEl.innerHTML = html;
+          var secs = Math.round((Date.now() - started) / 100) / 10;
+          msg.textContent = '누적 클릭이 있는 상품 ' + hits.length + '개 / 전체 ' + total + '개' + (failed ? ' · 읽기 실패 ' + failed + '건' : '') + ' · 상위 ' + top.length + '개 · ' + secs + '초';
+          panel.setAttribute('data-items-state', 'ready');
+        }
+        function step() {
+          if (idx >= total) { finish(); return; }
+          var it = items[idx];
+          abacusGet('item-' + it.id, 1).then(function (val) { results.push({ it: it, v: val }); }, function () { results.push({ it: it, v: null }); }).then(function () {
+            idx++;
+            msg.textContent = idx + ' / ' + total + ' 읽는 중…';
+            if (idx >= total) finish(); else setTimeout(step, 380);
+          });
+        }
+        step();
+      }
+
+      var refreshBtn = panel.querySelector('[data-hdst-btn="refresh"]');
+      if (refreshBtn) refreshBtn.addEventListener('click', loadBase);
+      var itemsBtn = panel.querySelector('[data-hdst-btn="load-items"]');
+      if (itemsBtn) itemsBtn.addEventListener('click', loadItems);
+
+      loadBase();
+    }
+
+    if (queryParam('stats') === '1' || queryParam('stats') === 'true') mountStats();
+  })();
 
   var grid = document.getElementById('deals-grid');
   if (!grid) return;
