@@ -14,3 +14,4 @@ Allow: /self-employed-tax-calculator/
 Allow: /assets/
 
 Sitemap: https://onilab-tools.github.io/sitemap.xml
+Sitemap: https://onilab-tools.github.io/hotdeal/sitemap.xml
