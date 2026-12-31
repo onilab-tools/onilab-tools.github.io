@@ -193,33 +193,34 @@
     }
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll('.deal__copy'), function (btn) {
-    btn.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      var id = btn.getAttribute('data-copy-id');
-      if (!id) return;
-      var url = HUB_URL + '#' + id;
-      var label = btn.querySelector('.deal__copy-t');
-      copyText(url, function (ok) {
-        if (ok) {
-          btn.classList.add('is-copied');
-          if (label) label.textContent = '복사됨!';
-          showToast('링크 복사 완료 · ' + url);
-          clearTimeout(btn._copyTimer);
-          btn._copyTimer = setTimeout(function () {
-            btn.classList.remove('is-copied');
-            if (label) label.textContent = '링크 복사';
-          }, 1700);
-        } else {
-          showToast('복사가 막혀 있어요 · 주소창에 ' + url + ' 를 입력해 주세요');
-        }
-      });
+  // v10: 라이브 로더가 나중에 끼워 넣는 카드까지 처리하도록 document 위임
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('.deal__copy') : null;
+    if (!btn) return;
+    ev.preventDefault();
+    var id = btn.getAttribute('data-copy-id');
+    if (!id) return;
+    var url = HUB_URL + '#' + id;
+    var label = btn.querySelector('.deal__copy-t');
+    copyText(url, function (ok) {
+      if (ok) {
+        btn.classList.add('is-copied');
+        if (label) label.textContent = '복사됨!';
+        showToast('링크 복사 완료 · ' + url);
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(function () {
+          btn.classList.remove('is-copied');
+          if (label) label.textContent = '링크 복사';
+        }, 1700);
+      } else {
+        showToast('복사가 막혀 있어요 · 주소창에 ' + url + ' 를 입력해 주세요');
+      }
     });
   });
 
   function flashHash() {
     var h = window.location.hash || '';
-    var m = /^#(deal-\d{2})$/.exec(h);
+    var m = /^#(deal-\d{2}|live-[A-Za-z0-9_-]+)$/.exec(h);
     if (!m) return;
     var el = document.getElementById(m[1]);
     if (!el) return;
@@ -235,10 +236,12 @@
   var grid = document.getElementById('deals-grid');
   if (!grid) return;
 
-  var cards = Array.prototype.slice.call(grid.querySelectorAll('.deal'));
+  function getCards() { return Array.prototype.slice.call(grid.querySelectorAll('.deal')); }
+
   var catChips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter-cat]'));
   var subChips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter-sub]'));
   var subRow = document.getElementById('sub-filter-row');
+  var travelNote = document.getElementById('travel-note');
   var provChips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter-provider]'));
   var input = document.getElementById('q');
   var clearBtn = document.getElementById('q-clear');
@@ -247,23 +250,25 @@
   var emptyTitle = document.getElementById('empty-title');
   var emptyDesc = document.getElementById('empty-desc');
   var resetBtn = document.getElementById('reset-filter');
-  var total = cards.length;
   var state = { cat: 'all', sub: 'all', provider: 'all', q: '' };
 
   // 상단 내비의 페이지 카테고리 이름 = 필터 칩 이름.
   // '간편식·커피'만 세부 칩(간편식·라면 / 커피·음료 / 과일·신선식품)을 연다.
+  // v10: '여행·나들이'(travel-nature) 칩 추가 — 기본 '전체'에서는 숨기고 이 칩에서만 보여 준다.
   var CAT_GROUP = {
     'laundry-cleaning': ['laundry-cleaning'],
     'daily-essentials': ['daily-essentials'],
     'food-coffee': ['meal-noodles', 'coffee-drinks', 'fresh-produce'],
-    'protein-health': ['protein-health']
+    'protein-health': ['protein-health'],
+    'travel-nature': ['travel-nature']
   };
+  var SUB_LEAVES = ['meal-noodles', 'coffee-drinks', 'fresh-produce'];
 
   function norm(s) {
     return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
   }
 
-  // "25" · "025" · "#25" · "25번" · "#25번" → 25 (번호로 바로 찾기)
+  // "25" · "025" · "#25" · "25번" · "#25번" → 25 (저장된 카드 번호로 바로 찾기)
   function numQuery(q) {
     var m = /^#?\s*0*(\d{1,2})\s*번?$/.exec(q);
     if (!m) return null;
@@ -271,22 +276,48 @@
     return n > 0 ? n : null;
   }
 
+  // v10: "L01" · "L5" · "T03" · "t3" → 실시간 카드 번호(.deal__no)로 바로 찾기
+  function liveNoQuery(q) {
+    var m = /^#?\s*([lt])\s*0*(\d{1,2})\s*번?$/i.exec(q);
+    if (!m) return null;
+    var n = parseInt(m[2], 10);
+    if (n <= 0) return null;
+    return m[1].toUpperCase() + pad2(n);
+  }
+
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
 
   function apply() {
     var q = norm(state.q);
     var num = q ? numQuery(q) : null;
-    var terms = (q && num === null) ? q.split(' ').filter(Boolean) : [];
-    var allowed = state.cat === 'all' ? null : CAT_GROUP[state.cat];
-    if (allowed && state.cat === 'food-coffee' && state.sub !== 'all') allowed = [state.sub];
+    var liveNo = (q && num === null) ? liveNoQuery(q) : null;
+    var terms = (q && num === null && liveNo === null) ? q.split(' ').filter(Boolean) : [];
+    var allowed = null;
+    if (state.cat !== 'all') {
+      allowed = CAT_GROUP[state.cat] || null;
+      if (state.cat === 'food-coffee' && state.sub !== 'all') allowed = [state.sub];
+    }
+    var cards = getCards();
+    var pool = 0;
     var shown = 0;
 
     cards.forEach(function (card) {
-      var catOk = !allowed || allowed.indexOf(card.getAttribute('data-cat')) !== -1;
+      var cat = card.getAttribute('data-cat');
+      var isTravel = card.getAttribute('data-travel') === '1';
+      var catOk;
+      if (state.cat === 'all') {
+        // 기본 '전체' = 생활 특가만 (여행·나들이는 '여행·나들이' 칩에서). 단 T번호 검색은 여행 카드도 찾아 준다.
+        catOk = isTravel ? (liveNo !== null && liveNo.charAt(0) === 'T') : true;
+      } else {
+        catOk = !allowed || allowed.indexOf(cat) !== -1;
+      }
       var provOk = state.provider === 'all' || card.getAttribute('data-provider') === state.provider;
       var qOk = true;
       if (num !== null) {
         qOk = card.id === 'deal-' + pad2(num);
+      } else if (liveNo !== null) {
+        var noEl = card.querySelector('.deal__no');
+        qOk = !!noEl && String(noEl.textContent || '').replace(/\s+/g, '').toUpperCase() === liveNo;
       } else if (terms.length) {
         var text = card.getAttribute('data-q') || '';
         for (var i = 0; i < terms.length; i++) {
@@ -294,18 +325,23 @@
         }
       }
       var ok = catOk && provOk && qOk;
+      if (catOk) pool++;
       card.classList.toggle('is-hidden', !ok);
       if (ok) shown++;
     });
 
-    if (countEl) countEl.textContent = total + '개 중 ' + shown + '개 표시';
+    if (countEl) countEl.textContent = pool + '개 중 ' + shown + '개 표시';
     if (empty) empty.hidden = shown !== 0;
     grid.hidden = shown === 0;
     if (clearBtn) clearBtn.hidden = !state.q;
+    if (travelNote) travelNote.hidden = state.cat !== 'travel-nature';
     if (shown === 0 && emptyTitle && emptyDesc) {
       if (num !== null) {
         emptyTitle.textContent = num + '번 상품이 없습니다.';
-        emptyDesc.textContent = '번호는 01~' + pad2(total) + '까지 있어요. 다른 번호나 상품명을 검색해 보세요.';
+        emptyDesc.textContent = '번호는 01~56까지 있어요. 실시간 특가는 L01·T01처럼 입력해 보세요.';
+      } else if (liveNo !== null) {
+        emptyTitle.textContent = liveNo + ' 번호의 실시간 상품이 없습니다.';
+        emptyDesc.textContent = '실시간 번호는 L01부터, 여행·나들이는 T01부터 시작해요.';
       } else {
         emptyTitle.textContent = '조건에 맞는 상품이 없습니다.';
         emptyDesc.textContent = '검색어를 줄이거나 다른 카테고리·플랫폼을 골라 보세요.';
@@ -316,6 +352,7 @@
   function syncSubRow() {
     var food = state.cat === 'food-coffee';
     if (subRow) subRow.hidden = !food;
+    if (travelNote) travelNote.hidden = state.cat !== 'travel-nature';
   }
 
   function selectCat(value) {
@@ -350,6 +387,75 @@
       c.classList.toggle('is-active', on);
       c.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+  }
+
+  // v10: 라이브 로더가 성공했을 때 칩 건수·aria-label 을 실제 카드 기준으로 다시 계산
+  function setChipN(sel, n) {
+    var chip = document.querySelector(sel);
+    if (!chip) return;
+    var c = chip.querySelector('.chip__n');
+    if (c) c.textContent = String(n);
+  }
+  function setAria(sel, label) {
+    var chip = document.querySelector(sel);
+    if (chip) chip.setAttribute('aria-label', label);
+  }
+  function refreshCounts(info) {
+    if (!info || !info.counts) return;
+    var live = info.counts.byCategory || {};
+    var toss = {};
+    var tossTotal = 0;
+    Array.prototype.forEach.call(grid.querySelectorAll('.deal[data-provider="toss"]'), function (c) {
+      var k = c.getAttribute('data-cat') || '';
+      toss[k] = (toss[k] || 0) + 1;
+    });
+    Object.keys(toss).forEach(function (k) { tossTotal += toss[k]; });
+    function liveN(k) { return live[k] || 0; }
+    function sumLeaves(ids) {
+      var n = 0;
+      ids.forEach(function (id) {
+        if (id === 'travel-nature') n += liveN(id);
+        else n += liveN(id) + (toss[id] || 0);
+      });
+      return n;
+    }
+    var travelN = liveN('travel-nature');
+    var livingPlusToss = 0;
+    Object.keys(live).forEach(function (k) { if (k !== 'travel-nature') livingPlusToss += live[k]; });
+    livingPlusToss += tossTotal;
+    var laundry = sumLeaves(['laundry-cleaning']);
+    var daily = sumLeaves(['daily-essentials']);
+    var food = sumLeaves(SUB_LEAVES);
+    var protein = sumLeaves(['protein-health']);
+    var provCoupang = livingPlusToss - tossTotal;
+
+    setChipN('.chip[data-filter-cat="all"]', livingPlusToss);
+    setChipN('.chip[data-filter-cat="laundry-cleaning"]', laundry);
+    setChipN('.chip[data-filter-cat="daily-essentials"]', daily);
+    setChipN('.chip[data-filter-cat="food-coffee"]', food);
+    setChipN('.chip[data-filter-cat="protein-health"]', protein);
+    setChipN('.chip[data-filter-cat="travel-nature"]', travelN);
+
+    setAria('.chip[data-filter-cat="laundry-cleaning"]', '세제·청소 ' + laundry + '개만 보기');
+    setAria('.chip[data-filter-cat="daily-essentials"]', '욕실·생활 ' + daily + '개만 보기');
+    setAria('.chip[data-filter-cat="food-coffee"]', '간편식·커피 ' + food + '개만 보기 (간편식·라면 ' + sumLeaves(['meal-noodles']) + ' + 커피·음료 ' + sumLeaves(['coffee-drinks']) + ' + 과일·신선식품 ' + sumLeaves(['fresh-produce']) + ')');
+    setAria('.chip[data-filter-cat="protein-health"]', '단백질·건강 ' + protein + '개만 보기');
+    setAria('.chip[data-filter-cat="travel-nature"]', '여행·나들이 ' + travelN + '개만 보기');
+
+    setChipN('.chip[data-filter-sub="all"]', food);
+    setChipN('.chip[data-filter-sub="meal-noodles"]', sumLeaves(['meal-noodles']));
+    setChipN('.chip[data-filter-sub="coffee-drinks"]', sumLeaves(['coffee-drinks']));
+    setChipN('.chip[data-filter-sub="fresh-produce"]', sumLeaves(['fresh-produce']));
+
+    setChipN('.chip[data-filter-provider="all"]', livingPlusToss + travelN);
+    setChipN('.chip[data-filter-provider="toss"]', tossTotal);
+    setChipN('.chip[data-filter-provider="coupang"]', provCoupang);
+    setAria('.chip[data-filter-provider="all"]', '전체 ' + (livingPlusToss + travelN) + '개 보기');
+    setAria('.chip[data-filter-provider="toss"]', '토스쇼핑 ' + tossTotal + '개만 보기');
+    setAria('.chip[data-filter-provider="coupang"]', '쿠팡 파트너스 ' + provCoupang + '개만 보기');
+
+    var travelChip = document.querySelector('.chip[data-filter-cat="travel-nature"]');
+    if (travelChip) travelChip.hidden = travelN === 0;
   }
 
   catChips.forEach(function (chip) {
@@ -410,6 +516,14 @@
       state.q = '';
       apply();
     }
+  });
+
+  // v10: 로더가 라이브 카드를 넣고 hotdeal:live 이벤트를 쏘면 칩 건수·필터를 다시 적용
+  document.addEventListener('hotdeal:live', function (ev) {
+    var d = ev.detail || {};
+    if (d.state === 'live' && d.info) refreshCounts(d.info);
+    apply();
+    if (d.state === 'live' && window.location.hash) window.setTimeout(flashHash, 60);
   });
 
   apply();
