@@ -1,4 +1,5 @@
-/* 오늘핫딜 v12 — 상단 내비·카테고리 칩 페이드 힌트 + 실제 조회수 배지(외부 공개 카운터, 같은 기기 KST 하루 1회 hit)
+/* 오늘핫딜 v14 — 히어로 동적 날짜·오늘의 TOP 3·라이브 카드 순위 리본/단위 단가/골드박스 배지·모바일 스티키 카테고리 칩
+   (아래 v12/v13 설명은 그대로 유지) 오늘핫딜 v12 — 상단 내비·카테고리 칩 페이드 힌트 + 실제 조회수 배지(외부 공개 카운터, 같은 기기 KST 하루 1회 hit)
    + 메인 허브 실시간 검색·카테고리(세부 포함)·플랫폼 필터 + 번호 바로 찾기(25·025·#25·25번)
    + 카드 '링크 복사'(#deal-XX) + #deal-XX 앵커 하이라이트 (바닐라 JS, 의존성 없음)
    + v12: 연말연시(2026.12.31~2027.01.03 KST) 은은한 새해 테마 자동 복귀 · 기한 한정 카드(연말 홈파티) KST 날짜 자동 숨김
@@ -791,7 +792,8 @@
   var emptyTitle = document.getElementById('empty-title');
   var emptyDesc = document.getElementById('empty-desc');
   var resetBtn = document.getElementById('reset-filter');
-  var state = { cat: 'all', sub: 'all', provider: 'all', q: '' };
+  var state = { cat: 'all', sub: 'all', provider: 'all', q: '', special: null };
+  var ESSENTIAL_CATS = ['laundry-cleaning', 'daily-essentials'];
 
   // 상단 내비의 페이지 카테고리 이름 = 필터 칩 이름.
   // '간편식·커피'만 세부 칩(간편식·라면 / 커피·음료 / 과일·신선식품)을 연다.
@@ -856,6 +858,9 @@
         catOk = !allowed || allowed.indexOf(cat) !== -1;
       }
       var provOk = state.provider === 'all' || card.getAttribute('data-provider') === state.provider;
+      var specialOk = true;
+      if (state.special === 'goldbox') specialOk = card.getAttribute('data-source') === 'goldbox';
+      else if (state.special === 'essentials') specialOk = ESSENTIAL_CATS.indexOf(cat) !== -1;
       var qOk = true;
       if (num !== null) {
         qOk = card.id === 'deal-' + pad2(num);
@@ -868,8 +873,8 @@
           if (text.indexOf(terms[i]) === -1) { qOk = false; break; }
         }
       }
-      var ok = catOk && provOk && qOk;
-      if (catOk) pool++;
+      var ok = catOk && provOk && qOk && specialOk;
+      if (catOk && specialOk) pool++;
       card.classList.toggle('is-hidden', !ok);
       if (ok) shown++;
     });
@@ -891,6 +896,7 @@
         emptyDesc.textContent = '검색어를 줄이거나 다른 카테고리·플랫폼을 골라 보세요.';
       }
     }
+    syncQuick();
   }
 
   function syncSubRow() {
@@ -899,8 +905,9 @@
     if (travelNote) travelNote.hidden = state.cat !== 'travel-nature';
   }
 
-  function selectCat(value) {
+  function selectCat(value, keepSpecial) {
     state.cat = value;
+    if (!keepSpecial) state.special = null;
     if (value !== 'food-coffee') state.sub = 'all';
     catChips.forEach(function (c) {
       var on = c.getAttribute('data-filter-cat') === value;
@@ -924,8 +931,9 @@
     });
   }
 
-  function selectProvider(value) {
+  function selectProvider(value, keepSpecial) {
     state.provider = value;
+    if (!keepSpecial) state.special = null;
     provChips.forEach(function (c) {
       var on = c.getAttribute('data-filter-provider') === value;
       c.classList.toggle('is-active', on);
@@ -948,13 +956,15 @@
   //   · 가전·디지털(appliance-digital)·홈·인테리어(home-interior) 칩은 건수가 0 이면 숨긴다(여행·나들이와 같은 방식).
   function recountChips() {
     var byCat = {};
-    var tossTotal = 0, coupangLiving = 0, total = 0, travelN = 0;
+    var tossTotal = 0, coupangLiving = 0, total = 0, travelN = 0, goldboxN = 0, essentialsN = 0;
     getCards().forEach(function (card) {
       if (card.getAttribute('data-expired') === '1') return;
       var k = card.getAttribute('data-cat') || '';
       total++;
       byCat[k] = (byCat[k] || 0) + 1;
       if (card.getAttribute('data-travel') === '1') { travelN++; return; }
+      if (card.getAttribute('data-source') === 'goldbox') goldboxN++;
+      if (ESSENTIAL_CATS.indexOf(k) !== -1) essentialsN++;
       if (card.getAttribute('data-provider') === 'toss') tossTotal++;
       else if (card.getAttribute('data-provider') === 'coupang') coupangLiving++;
     });
@@ -1005,6 +1015,7 @@
     if (appChip) appChip.hidden = appliance === 0;
     var homeChip = document.querySelector('.chip[data-filter-cat="home-interior"]');
     if (homeChip) homeChip.hidden = home === 0;
+    updateQuickCounts({ all: living, goldbox: goldboxN, toss: tossTotal, essentials: essentialsN });
   }
 
   catChips.forEach(function (chip) {
@@ -1070,10 +1081,342 @@
   // v10: 로더가 라이브 카드를 넣고 hotdeal:live 이벤트를 쏘면 칩 건수·필터를 다시 적용
   document.addEventListener('hotdeal:live', function (ev) {
     var d = ev.detail || {};
+    v14AfterLive(d);
     if (d.state === 'live') recountChips();
     apply();
     if (d.state === 'live' && window.location.hash) window.setTimeout(flashHash, 60);
   });
+
+  // ================================================================== v14 (2027-01-02)
+  //  · 히어로 날짜·기준 시각·건수 동적 표기(하드코딩 날짜 제거)
+  //  · '오늘의 TOP 3' 스트립(골드박스 1~3위: 썸네일·가격·단위 단가·바로가기 버튼)
+  //  · 라이브 카드: 순위 리본(TOP 1~10)·골드박스 강조 배지·단위 단가·CTA 문구 A/B
+  //  · 모바일 스티키 카테고리 칩(전체 / 쿠팡 골드박스 / 토스 / 생필품)
+  //  · 추적(Abacus·?src=·?notrack=1·?stats=1·클릭)과 실시간 피드 로직은 v13 그대로 둔다.
+  var dealsSection = document.getElementById('deals');
+  var siteHead = document.querySelector('.site-head');
+  var mquick = null;
+
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function fmtWon(n) {
+    var v = parseInt(n, 10);
+    if (!isFinite(v) || v <= 0) return '';
+    return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+  }
+
+  // "2027-01-01 23:04 KST" → "1월 1일 23:04 기준"
+  function fmtUpdatedKo(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(s || ''));
+    if (!m) return '';
+    return parseInt(m[2], 10) + '월 ' + parseInt(m[3], 10) + '일 ' + m[4] + ':' + m[5] + ' 기준';
+  }
+
+  // ---- 단위 단가(100g당·100mL당·1개당·1매당) — 상품명에 수량이 명시된 것만 계산한다(추정·허위 금지).
+  //   · '+'(묶음·사은품) 상품명은 구성이 섞여 있어 계산하지 않는다.
+  //   · 크기만 있고 개수 표기가 없는 상품(예: "핫팩 100g")은 실제 배송이 여러 개일 수 있어 계산하지 않는다.
+  //   · 개수 표기가 2종 이상 섞이면(예: "100매 10팩") 계산하지 않는다.
+  function unitNumber(v) {
+    if (v >= 100) return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+    if (v >= 1) return (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, '') + '원';
+    return (Math.round(v * 100) / 100) + '원';
+  }
+  function calcUnitPrice(name, price) {
+    if (!name || !(price > 0)) return null;
+    var n = String(name).replace(/\s+/g, ' ').trim();
+    if (n.indexOf('+') !== -1) return null;
+    function factor(u) {
+      u = u.toLowerCase();
+      return (u === 'kg' || u === 'l') ? 1000 : 1;
+    }
+    function kindOf(u) {
+      u = u.toLowerCase();
+      return (u === 'kg' || u === 'g') ? 'g' : 'ml';
+    }
+    // 1) 크기×개수 결합: "96g12개", "50g 10개입", "100g×30개", "1L 2개"
+    var combo = /(\d+(?:\.\d+)?)\s*(kg|g|ml|l)(?![a-z])\s*(?:[x×*·,]|\s)?\s*(\d{1,3})\s*(개입|개|입|매|p|포|봉|팩|롤|장)(?![a-z])/i.exec(n);
+    if (combo) {
+      var base = parseFloat(combo[1]) * factor(combo[2]);
+      var cnt = parseInt(combo[3], 10);
+      if (base > 0 && cnt > 0) {
+        var per100 = price / (base * cnt) * 100;
+        if (isFinite(per100) && per100 > 0) {
+          return (kindOf(combo[2]) === 'g' ? '100g당 ' : '100mL당 ') + unitNumber(per100);
+        }
+      }
+    }
+    // 2) 개수만 명시: "150매" · "120매" · "100p" · "10개입"
+    var countRe = /(\d{1,4})\s*(개입|개|입|매|p|포|봉|팩|롤|장)(?![a-z])/gi;
+    var found = [];
+    var m;
+    while ((m = countRe.exec(n))) {
+      found.push({ count: parseInt(m[1], 10), unit: m[2].toLowerCase() });
+    }
+    if (found.length === 1 && found[0].count > 0) {
+      var v = price / found[0].count;
+      if (isFinite(v) && v > 0) {
+        return (found[0].unit === '매' ? '1매당 ' : '1개당 ') + unitNumber(v);
+      }
+    }
+    return null;
+  }
+
+  // ---- 오늘의 TOP 3: 쿠팡 실시간 골드박스 1~3위(feed rank 기준) ----
+  function topThreePicks(state) {
+    if (state !== 'live') return [];
+    var g = Array.prototype.slice.call(grid.querySelectorAll('.deal--live[data-source="goldbox"]'));
+    g.sort(function (a, b) {
+      return (parseInt(a.getAttribute('data-rank'), 10) || 999) - (parseInt(b.getAttribute('data-rank'), 10) || 999);
+    });
+    return g.slice(0, 3);
+  }
+
+  function bestCatName(card) {
+    var tag = card.querySelector('.deal__tagline');
+    var t = tag ? tag.textContent.trim() : '';
+    return t.replace(/\s*인기.*$/, '').trim() || '베스트';
+  }
+
+  function renderTop3(picks, info) {
+    var sec = document.getElementById('today-top3');
+    var list = document.getElementById('top3-list');
+    var note = document.getElementById('top3-note');
+    if (!sec || !list) return;
+    if (!picks || picks.length < 3) { sec.hidden = true; list.innerHTML = ''; return; }
+    var html = '';
+    for (var i = 0; i < picks.length; i++) {
+      var card = picks[i];
+      var id = card.id;
+      var nameEl = card.querySelector('.deal__name');
+      var name = nameEl ? nameEl.textContent.trim() : '';
+      var imgEl = card.querySelector('.deal__img');
+      var imgSrc = imgEl ? (imgEl.getAttribute('src') || '') : '';
+      var ctaEl = card.querySelector('a.btn--cta');
+      var href = ctaEl ? (ctaEl.getAttribute('href') || '') : '';
+      var price = parseInt(card.getAttribute('data-price'), 10) || 0;
+      var tagEl = card.querySelector('.deal__tagline');
+      var tag = tagEl ? tagEl.textContent.trim() : '';
+      var unit = calcUnitPrice(name, price);
+      var nameEsc = escHtml(name);
+      html += '' +
+        '<li class="top3__item top3__item--' + (i + 1) + '">' +
+          '<div class="top3__card">' +
+            '<a class="top3__thumb" href="#' + escHtml(id) + '" aria-label="' + nameEsc + ' — 아래 상품 카드로 이동">' +
+              (imgSrc ? '<img class="top3__img" src="' + escHtml(imgSrc) + '" alt="' + nameEsc + ' 상품 이미지" width="240" height="240" loading="eager" decoding="async" data-top3-img="1">' : '') +
+              '<span class="top3__ribbon" aria-hidden="true">TOP ' + (i + 1) + '</span>' +
+            '</a>' +
+            '<div class="top3__body">' +
+              '<p class="top3__tag">' + escHtml(tag) + '</p>' +
+              '<h3 class="top3__name"><a href="#' + escHtml(id) + '">' + nameEsc + '</a></h3>' +
+              '<p class="top3__price"><strong>' + escHtml(fmtWon(price)) + '</strong>' + (unit ? '<span class="top3__unit">' + escHtml(unit) + '</span>' : '') + '</p>' +
+              '<a class="top3__cta" href="' + escHtml(href) + '" target="_blank" rel="sponsored noopener" data-deal-id="' + escHtml(id) + '" aria-label="' + nameEsc + ' — 오늘 특가 보기 (새 창)">오늘 특가 보기 <span aria-hidden="true">↗</span></a>' +
+            '</div>' +
+          '</div>' +
+        '</li>';
+    }
+    list.innerHTML = html;
+    if (note) {
+      var when = fmtUpdatedKo(info && info.updatedAt);
+      note.textContent = '쿠팡 실시간 골드박스 1~3위' + (when ? ' · ' + when : '');
+    }
+    sec.hidden = false;
+    Array.prototype.forEach.call(list.querySelectorAll('img[data-top3-img]'), function (img) {
+      img.addEventListener('error', function () {
+        var th = img.parentNode;
+        img.style.display = 'none';
+        if (th) th.classList.add('top3__thumb--noimg');
+      });
+    });
+  }
+
+  // TOP 3 의 카드 앵커를 누르면(필터로 카드가 숨어 있지 않도록) 전체 보기로 되돌린다
+  var top3Sec = document.getElementById('today-top3');
+  if (top3Sec) {
+    top3Sec.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      if (state.q === '' && state.cat === 'all' && state.provider === 'all' && state.special === null) return;
+      state.q = '';
+      if (input) input.value = '';
+      state.special = null;
+      selectCat('all', true);
+      selectProvider('all', true);
+      syncQuick();
+      apply();
+    });
+  }
+
+  // ---- 라이브 카드 보강: 골드박스 배지·순위 리본·단위 단가·CTA 문구 ----
+  function enhanceLiveCard(card, isTop) {
+    if (!card || card.getAttribute('data-v14') === '1') return;
+    var rank = parseInt(card.getAttribute('data-rank'), 10);
+    var source = card.getAttribute('data-source') || '';
+    var topRow = card.querySelector('.deal__top');
+    var nameEl = card.querySelector('.deal__name');
+    var name = nameEl ? nameEl.textContent.trim() : '';
+    var price = parseInt(card.getAttribute('data-price'), 10) || 0;
+
+    if (source === 'goldbox') {
+      card.classList.add('deal--goldbox');
+      var liveTag = topRow ? topRow.querySelector('.tag--live') : null;
+      if (liveTag) {
+        // 실시간 태그 자리를 골드박스 강조 배지로 바꾼다(태그 줄이 늘어나지 않게)
+        liveTag.className = 'tag tag--goldbox';
+        liveTag.textContent = '골드박스';
+      } else if (topRow && !topRow.querySelector('.tag--goldbox')) {
+        var gt = document.createElement('span');
+        gt.className = 'tag tag--goldbox';
+        gt.textContent = '골드박스';
+        topRow.appendChild(gt);
+      }
+    }
+    if (rank >= 1 && rank <= 10) {
+      var media = card.querySelector('.deal__media');
+      if (media && !media.querySelector('.deal__ribbon')) {
+        var rb = document.createElement('span');
+        rb.className = 'deal__ribbon' + (source === 'goldbox' ? '' : ' deal__ribbon--best');
+        rb.textContent = (source === 'goldbox' ? '골드박스 TOP ' : bestCatName(card) + ' TOP ') + rank;
+        media.appendChild(rb);
+      }
+    }
+    var unit = calcUnitPrice(name, price);
+    if (unit) {
+      var priceBox = card.querySelector('.deal__price--live');
+      var pv = priceBox ? priceBox.querySelector('.deal__price-value') : null;
+      if (priceBox && pv && !priceBox.querySelector('.deal__unit')) {
+        var u = document.createElement('span');
+        u.className = 'deal__unit';
+        u.textContent = unit;
+        priceBox.insertBefore(u, pv.nextSibling);
+      }
+    }
+    var cta = card.querySelector('a.btn--cta');
+    if (cta) {
+      var label = isTop ? '오늘 특가 보기' : '쿠팡에서 가격 보기';
+      cta.innerHTML = label + ' <span class="btn__arrow" aria-hidden="true">↗</span>';
+      cta.setAttribute('aria-label', name + ' — ' + label + ' (새 창)');
+      if (isTop) cta.classList.add('btn--top3');
+    }
+    if (isTop) card.setAttribute('data-top3', '1');
+    card.setAttribute('data-v14', '1');
+  }
+
+  function v14AfterLive(d) {
+    var state = (d && d.state === 'live') ? 'live' : 'fallback';
+    var picks = topThreePicks(state);
+    var pickIds = {};
+    for (var i = 0; i < picks.length; i++) pickIds[picks[i].id] = true;
+    var liveCards = grid.querySelectorAll('.deal--live[data-live="1"]');
+    Array.prototype.forEach.call(liveCards, function (card) {
+      enhanceLiveCard(card, pickIds[card.id] === true);
+    });
+    if (state === 'live') renderTop3(picks, d.info || {});
+    else {
+      var sec = document.getElementById('today-top3');
+      if (sec) sec.hidden = true;
+    }
+  }
+
+  // ---- 히어로 메타: 오늘 날짜(KST) + 피드 기준 시각·건수 ----
+  (function heroMetaV14() {
+    var el = document.getElementById('hero-meta');
+    if (!el) return;
+    var dateEl = el.querySelector('[data-hero-date]');
+    var liveEl = el.querySelector('[data-hero-live]');
+    var DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
+    function todayKo() {
+      var d = new Date(Date.now() + 9 * 3600 * 1000);
+      return d.getUTCFullYear() + '.' + pad2(d.getUTCMonth() + 1) + '.' + pad2(d.getUTCDate()) + ' (' + DAYS[d.getUTCDay()] + ')';
+    }
+    if (dateEl) dateEl.textContent = todayKo();
+    document.addEventListener('hotdeal:live', function (ev) {
+      var d = ev.detail || {};
+      if (!liveEl) return;
+      var cq = grid.querySelectorAll('.deal[data-provider="coupang"]:not([data-expired="1"])').length;
+      var ts = grid.querySelectorAll('.deal[data-provider="toss"]:not([data-expired="1"])').length;
+      var parts = [];
+      if (d.state === 'live') {
+        var when = fmtUpdatedKo(d.info && d.info.updatedAt);
+        if (when) parts.push(when);
+      } else {
+        parts.push('저장 목록');
+      }
+      parts.push('쿠팡 ' + cq + '건 + 토스 ' + ts + '건');
+      liveEl.textContent = parts.join(' · ');
+      liveEl.hidden = false;
+    });
+  })();
+
+  // ---- 모바일 스티키 카테고리 칩 ----
+  function updateQuickCounts(counts) {
+    if (!mquick) return;
+    Array.prototype.forEach.call(mquick.querySelectorAll('[data-quick-n]'), function (el) {
+      var k = el.getAttribute('data-quick-n');
+      el.textContent = String((counts && counts[k]) || 0);
+    });
+    var gb = mquick.querySelector('[data-quick="goldbox"]');
+    if (gb) gb.hidden = !(counts && counts.goldbox > 0);
+  }
+
+  function syncQuick() {
+    if (!mquick) return;
+    var active = null;
+    if (state.special === 'goldbox') active = 'goldbox';
+    else if (state.special === 'essentials') active = 'essentials';
+    else if (state.provider === 'toss' && state.cat === 'all') active = 'toss';
+    else if (state.cat === 'all' && state.provider === 'all' && state.special === null) active = 'all';
+    Array.prototype.forEach.call(mquick.querySelectorAll('.mquick__chip'), function (b) {
+      var on = b.getAttribute('data-quick') === active;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function applyQuick(kind) {
+    state.q = '';
+    if (input) input.value = '';
+    state.sub = 'all';
+    state.cat = 'all';
+    if (kind === 'goldbox') { state.provider = 'all'; state.special = 'goldbox'; }
+    else if (kind === 'essentials') { state.provider = 'all'; state.special = 'essentials'; }
+    else if (kind === 'toss') { state.provider = 'toss'; state.special = null; }
+    else { state.provider = 'all'; state.special = null; }
+    selectCat(state.cat, true);
+    selectProvider(state.provider, true);
+    syncQuick();
+    apply();
+  }
+
+  function buildQuickBar() {
+    if (!dealsSection) return;
+    mquick = document.createElement('nav');
+    mquick.className = 'mquick';
+    mquick.id = 'mquick';
+    mquick.setAttribute('aria-label', '빠른 카테고리');
+    mquick.innerHTML = '<div class="mquick__in">' +
+      '<button type="button" class="mquick__chip is-active" data-quick="all" aria-pressed="true">전체 <span class="mquick__n" data-quick-n="all">0</span></button>' +
+      '<button type="button" class="mquick__chip" data-quick="goldbox" aria-pressed="false">쿠팡 골드박스 <span class="mquick__n" data-quick-n="goldbox">0</span></button>' +
+      '<button type="button" class="mquick__chip" data-quick="toss" aria-pressed="false">토스 <span class="mquick__n" data-quick-n="toss">0</span></button>' +
+      '<button type="button" class="mquick__chip" data-quick="essentials" aria-pressed="false">생필품 <span class="mquick__n" data-quick-n="essentials">0</span></button>' +
+      '</div>';
+    var toolbar = document.getElementById('toolbar');
+    if (toolbar && toolbar.parentNode === dealsSection) dealsSection.insertBefore(mquick, toolbar.nextSibling);
+    else dealsSection.insertBefore(mquick, dealsSection.firstChild);
+    Array.prototype.forEach.call(mquick.querySelectorAll('.mquick__chip'), function (btn) {
+      btn.addEventListener('click', function () { applyQuick(btn.getAttribute('data-quick')); });
+    });
+  }
+
+  function syncHeadHeight() {
+    if (siteHead) document.documentElement.style.setProperty('--hd-head-h', Math.round(siteHead.getBoundingClientRect().height) + 'px');
+  }
+  buildQuickBar();
+  syncHeadHeight();
+  window.addEventListener('resize', syncHeadHeight);
+  syncQuick();
 
   if (expiredAny) recountChips();
   apply();
